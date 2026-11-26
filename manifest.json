@@ -1,0 +1,17 @@
+{
+  "name": "千屿建筑 Studio OS",
+  "short_name": "千屿工作台",
+  "description": "Thousand Islands Arch · 项目审图、RFI、云端收件箱、ADNZ 报价与 Invoice 管理台",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#275642",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23275642'/%3E%3Cpath d='M20 92 L48 34 L68 74 L82 48 L108 92 M20 104 H108' fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
