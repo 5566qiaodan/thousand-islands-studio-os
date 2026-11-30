@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="theme-color" content="#275642">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="千屿工作台">
   <link rel="manifest" href="manifest.json">
@@ -143,7 +146,7 @@ input[type="file"]{padding:6px}
 input[type="checkbox"]{accent-color:var(--green);width:15px;height:15px;flex-shrink:0}
 input::placeholder,textarea::placeholder{color:#65756f}
 textarea{min-height:75px;resize:vertical}
-.table-wrap{overflow:auto}
+.table-wrap{position:relative;max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:780px}
 th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft);overflow-wrap:anywhere}
 th{color:#41554d;font-weight:700;background:#eef2eb;white-space:nowrap}
@@ -521,8 +524,417 @@ dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:720px){
   .discount-grid{grid-template-columns:1fr}
 }
+
+/* ============================================================================
+   STUDIO OS v3 — ULTRA-CLEAN MINIMALIST LIGHT THEME (VITALY / LINEAR STYLE)
+   ============================================================================ */
+:root{
+  --bg:#ffffff;
+  --rail:#fafafa;
+  --white:#ffffff;
+  --surface-sub:#f9fafb;
+  --ink:#111827;
+  --muted:#6b7280;
+  --subtle:#9ca3af;
+  --line:#eceef2;
+  --line-soft:#f3f4f6;
+  --green:#10966c;
+  --green-dark:#0b7a57;
+  --mint:#ecfdf5;
+  --blue:#eff6ff;
+  --blue-ink:#1d4ed8;
+  --amber:#fffbeb;
+  --amber-ink:#b45309;
+  --rose:#fef2f2;
+  --rose-ink:#dc2626;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(16,24,40,.03);
+  --shadow-pill:0 1px 3px rgba(16,24,40,.06), 0 1px 1px rgba(16,24,40,.03);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --text-small:.75rem;
+  --text-body:.84rem;
+  --text-heading:1.05rem;
+  --edge:clamp(20px,2.8vw,38px);
+}
+body{background:var(--bg);color:var(--ink);font:var(--text-body)/1.55 var(--font);letter-spacing:-0.005em}
+h1{font-size:1.5rem;font-weight:650;letter-spacing:-0.025em;color:var(--ink)}
+h2{font-size:.96rem;font-weight:620;letter-spacing:-0.015em;color:var(--ink)}
+h3{font-size:.875rem;font-weight:600;color:var(--ink)}
+
+/* Sidebar (#FAFAFA airy rail with floating white active pill + ⌘K search) */
+.rail{
+  width:248px;background:var(--rail);border-right:1px solid var(--line);
+  transition:width .18s ease, transform .18s ease;
+}
+.layout.rail-collapsed .rail{width:72px}
+.layout.rail-collapsed .workspace{margin-left:72px}
+.layout.rail-collapsed .brand-text,
+.layout.rail-collapsed .rail-search,
+.layout.rail-collapsed .nav-label,
+.layout.rail-collapsed .nav-item>span,
+.layout.rail-collapsed .rail-foot>span:not(.online-dot){display:none}
+.layout.rail-collapsed .brand{justify-content:center;padding:0 12px}
+.layout.rail-collapsed .nav-item{justify-content:center;padding:0}
+.workspace{margin-left:248px;background:var(--bg);min-height:100vh;transition:margin-left .18s ease}
+.brand{
+  height:58px;padding:0 16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid transparent;
+}
+.brand-mark{
+  width:34px;height:34px;background:#ffffff;border:1px solid var(--line);
+  border-radius:8px;padding:3px;box-shadow:var(--shadow);
+}
+.brand-text{min-width:0;flex:1}
+.brand strong{font-size:.96rem;font-weight:680;color:var(--ink);letter-spacing:-0.02em;line-height:1.2}
+.brand small{font-size:.69rem;color:var(--subtle);margin-top:1px;display:block}
+.rail-collapse-btn{
+  border:1px solid transparent;background:transparent;color:var(--subtle);
+  width:28px;height:28px;border-radius:7px;display:grid;place-items:center;padding:0;flex-shrink:0;
+}
+.rail-collapse-btn:hover{background:#f1f3f5;color:var(--ink)}
+
+.rail-search{padding:6px 14px 10px}
+.cmd-trigger{
+  width:100%;height:36px;padding:0 10px;border-radius:9px;
+  border:1px solid #e5e7eb;background:#ffffff;color:var(--subtle);
+  display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:450;
+  box-shadow:0 1px 1px rgba(16,24,40,.02);transition:border-color .15s,box-shadow .15s;
+}
+.cmd-trigger:hover{border-color:#d1d5db;color:var(--muted)}
+.cmd-kbd{
+  margin-left:auto;font-family:var(--mono);font-size:.68rem;font-weight:600;
+  padding:1px 5px;border-radius:5px;background:#f3f4f6;color:#6b7280;border:1px solid #e5e7eb;
+}
+
+.rail nav{padding:4px 12px 14px}
+.nav-label{
+  padding:0 10px;margin:14px 0 6px;font-size:.67rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);
+}
+.nav-label:first-child{margin-top:4px}
+.nav-label.lower{margin-top:16px}
+.nav-item{
+  height:36px;padding:0 10px;margin-bottom:2px;border-radius:9px;
+  border:1px solid transparent;color:#4b5563;font-size:.825rem;font-weight:500;gap:10px;
+}
+.nav-item svg{width:17px;height:17px;color:#9ca3af;transition:color .15s}
+.nav-item:hover{background:#f3f4f6;color:var(--ink)}
+.nav-item:hover svg{color:#4b5563}
+.nav-item.current{
+  background:#ffffff;color:var(--ink);font-weight:600;
+  border-color:#e5e7eb;box-shadow:var(--shadow-pill);
+}
+.nav-item.current::before{display:none}
+.nav-item.current svg{color:var(--ink)}
+.nav-badge{
+  margin-left:auto;font-size:.68rem;font-weight:600;padding:1px 6px;
+  border-radius:6px;background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb;
+}
+.nav-item.current .nav-badge{background:var(--mint);color:var(--green-dark);border-color:#bbf7d0}
+.rail-foot{
+  margin:auto 12px 12px;padding:12px 8px 4px;border-top:1px solid var(--line);
+  font-size:.73rem;color:var(--muted);
+}
+.online-dot{width:7px;height:7px;background:var(--green)}
+.online-dot.offline{background:#f59e0b}
+
+/* Minimalist 56px Topbar + Cloud Status Popover */
+.topbar{
+  height:56px;padding:0 var(--edge);background:#ffffff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;
+}
+.crumb{font-size:.84rem;gap:7px;color:var(--subtle)}
+.crumb-brand{color:var(--subtle);font-weight:500}
+.crumb-sep{color:#d1d5db;font-size:.9rem}
+.crumb strong{color:var(--ink);font-weight:600}
+.project-picker{
+  border:1px solid #e5e7eb;background:#ffffff;border-radius:8px;
+  height:34px;padding-left:9px;min-width:140px;box-shadow:0 1px 1px rgba(16,24,40,.02);
+}
+.project-picker select{min-height:32px;padding:2px 24px 2px 2px;font-size:.8rem;color:var(--ink);font-weight:500}
+.cloud-menu-wrap{position:relative}
+.cloud-pill-btn{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;
+  border-radius:8px;border:1px solid #e5e7eb;background:#ffffff;color:#374151;
+  font-size:.78rem;font-weight:550;white-space:nowrap;box-shadow:0 1px 1px rgba(16,24,40,.02);
+}
+.cloud-pill-btn:hover{background:#f9fafb;border-color:#d1d5db}
+.cloud-pill-btn .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+.cloud-pill-btn.warn .dot{background:#f59e0b}
+.cloud-popover{
+  position:absolute;top:calc(100% + 6px);right:0;width:290px;z-index:20;
+  background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;
+  box-shadow:0 12px 32px rgba(16,24,40,.12), 0 2px 6px rgba(16,24,40,.04);
+  display:grid;gap:6px;
+}
+.cloud-pop-meta{
+  font-size:.74rem;color:var(--muted);line-height:1.45;
+  padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line-soft);
+}
+.cloud-pop-meta strong{color:var(--ink);display:block;margin-bottom:2px}
+.cloud-pop-item{
+  width:100%;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;
+  border:0;background:transparent;color:#374151;font-size:.8rem;font-weight:520;text-align:left;
+}
+.cloud-pop-item:hover{background:#f3f4f6;color:var(--ink)}
+.cloud-pop-item svg{width:15px;height:15px;color:var(--muted)}
+.cloud-pop-item.accent{color:var(--green-dark);background:var(--mint)}
+.cloud-pop-item.accent svg{color:var(--green)}
+.cloud-pop-div{height:1px;background:var(--line-soft);margin:2px 0}
+
+/* Main container & buttons */
+.main{max-width:1440px;padding:24px var(--edge) 48px}
+.btn{
+  border-radius:8px;min-height:35px;padding:6px 13px;font-size:.81rem;font-weight:560;
+  box-shadow:none;
+}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 1px 2px rgba(16,150,108,.18)}
+.btn.primary:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn.secondary,.btn.timer-btn{background:#ffffff;border-color:#e5e7eb;color:#374151;box-shadow:0 1px 1px rgba(16,24,40,.02)}
+.btn.secondary:hover,.btn.timer-btn:hover{background:#f9fafb;border-color:#d1d5db;color:var(--ink)}
+.btn.timer-btn{height:34px;min-height:34px;padding:0 11px;font-size:.79rem;color:#374151}
+.btn.text{color:var(--green);padding:5px 8px;min-height:30px;font-weight:560}
+.btn.text:hover{background:var(--mint);color:var(--green-dark)}
+
+/* Page Heading (Pure Minimalist Typography — zero bulky banner!) */
+.page-heading,.clean-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  margin-bottom:20px;padding:0;background:none;border:0;
+}
+.clean-heading h1,.page-heading h1{font-size:1.5rem;font-weight:650;line-height:1.2;letter-spacing:-0.025em;color:var(--ink)}
+.clean-heading p,.page-heading p{margin-top:5px;font-size:.83rem;color:var(--muted)}
+
+/* Unified 4-Column Horizontal Sparkline KPI Strip (1:1 Vitaly UI.jpg) */
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px;
+}
+.kpi-cell{
+  display:flex;flex-direction:column;min-width:0;background:#ffffff;
+}
+.kpi-cell:not(:first-child){border-left:1px solid var(--line)}
+.kpi-top{padding:16px 18px 14px;flex:1}
+.kpi-label{
+  display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:550;color:#374151;margin-bottom:12px;
+}
+.kpi-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.kpi-dot.orange{background:#f97316}
+.kpi-dot.amber{background:#f59e0b}
+.kpi-dot.green{background:#10b981}
+.kpi-dot.blue{background:#3b82f6}
+.kpi-dot.purple{background:#a855f7}
+.kpi-dot.rose{background:#ef4444}
+.kpi-dot.gray{background:#d1d5db}
+.kpi-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.kpi-val{font-size:1.8rem;font-weight:650;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi-sub{margin-top:6px;font-size:.74rem;color:var(--subtle)}
+.kpi-spark{width:76px;height:34px;flex-shrink:0;overflow:visible}
+.kpi-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 18px;background:var(--surface-sub);border-top:1px solid var(--line-soft);
+  font-size:.74rem;color:var(--muted);
+}
+.kpi-link{
+  border:0;background:none;padding:0;color:var(--green);font-weight:600;
+  font-size:.74rem;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+}
+.kpi-link:hover{color:var(--green-dark);text-decoration:underline}
+
+/* 2-Column Data Bento: Project Stage Summary + Dot-Matrix Flow Chart */
+.overview-bento{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);
+  gap:18px;margin-bottom:18px;align-items:stretch;
+}
+.clean-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;min-width:0;
+}
+.clean-card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;
+}
+.clean-card-head h2{font-size:.95rem;font-weight:620;color:var(--ink)}
+.clean-card-head p{font-size:.76rem;color:var(--subtle);margin-top:2px}
+.summary-hero{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.summary-hero strong{font-size:1.75rem;font-weight:650;letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.summary-delta{font-size:.76rem;font-weight:600;color:var(--green)}
+.summary-sub{font-size:.77rem;color:var(--subtle);margin-bottom:14px}
+.seg-bar{display:flex;gap:3px;height:10px;border-radius:99px;overflow:hidden;margin-bottom:10px;background:#f3f4f6}
+.seg-part{height:100%;border-radius:3px;min-width:4px;transition:width .3s ease}
+.seg-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;font-size:.72rem;color:var(--muted)}
+.seg-legend span{display:inline-flex;align-items:center;gap:5px}
+.status-mini-tbl{width:100%;border-collapse:collapse;min-width:0;margin-bottom:14px}
+.status-mini-tbl th{
+  background:transparent;color:var(--subtle);font-weight:500;font-size:.72rem;
+  padding:5px 0 7px;border-bottom:1px solid var(--line-soft);
+}
+.status-mini-tbl td{
+  padding:7px 0;font-size:.8rem;border-bottom:1px solid #f7f8fa;vertical-align:middle;
+}
+.status-mini-tbl td:first-child{min-width:0}
+.status-mini-tbl tr:last-child td{border-bottom:0}
+.status-mini-tbl .num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.status-mini-tbl .pct{text-align:right;font-weight:560;font-variant-numeric:tabular-nums;font-size:.76rem}
+.card-full-btn{
+  margin-top:auto;width:100%;height:36px;border-radius:9px;
+  border:1px solid #e5e7eb;background:#ffffff;color:#374151;font-size:.8rem;font-weight:580;
+}
+.card-full-btn:hover{background:#f9fafb;border-color:#d1d5db;color:var(--ink)}
+
+/* Segmented Metric Switcher & Dot-Matrix SVG Chart (Care Flow) */
+.seg-tabs{
+  display:inline-flex;padding:2px;border-radius:8px;background:#f3f4f6;border:1px solid #eceef2;gap:2px;
+}
+.seg-tabs button{
+  border:0;background:transparent;color:var(--muted);font-size:.73rem;font-weight:550;
+  padding:4px 9px;border-radius:6px;white-space:nowrap;
+}
+.seg-tabs button.active{
+  background:#ffffff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.06);
+}
+.flow-kpi-inline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:-4px 0 8px;font-size:.77rem;color:var(--muted)}
+.flow-kpi-inline strong{font-size:1.35rem;font-weight:650;color:var(--ink);letter-spacing:-0.025em;font-variant-numeric:tabular-nums}
+.matrix-wrap{position:relative;flex:1;min-height:255px;display:flex;flex-direction:column;justify-content:flex-end}
+.matrix-svg{width:100%;height:262px;display:block;overflow:visible}
+.matrix-col{cursor:pointer}
+.matrix-col rect.cell{transition:fill .14s ease}
+.matrix-col:hover rect.cell.lit,.matrix-col.active rect.cell.lit{fill:#10966c}
+.matrix-col:hover rect.cell.top,.matrix-col.active rect.cell.top{fill:#065f46}
+.matrix-tip{
+  position:absolute;pointer-events:none;z-index:5;
+  background:#111827;color:#ffffff;padding:8px 11px;border-radius:9px;
+  box-shadow:0 10px 24px rgba(17,24,39,.22);font-size:.73rem;min-width:128px;
+  transform:translate(-50%,-105%);transition:opacity .12s ease;opacity:0;
+}
+.matrix-tip.show{opacity:1}
+.matrix-tip .t-date{color:#9ca3af;font-size:.68rem;margin-bottom:2px}
+.matrix-tip .t-val{font-size:1rem;font-weight:680;line-height:1.2;font-variant-numeric:tabular-nums}
+.matrix-tip .t-sub{color:#34d399;font-size:.7rem;margin-top:2px}
+
+/* Priority Attention Table & Global Panel/Table Harmonization */
+.panel{
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:18px;
+}
+.panel-head{
+  padding:15px 20px;border-bottom:1px solid var(--line-soft);min-height:0;
+}
+.panel-head h2{font-size:.95rem;font-weight:620}
+.panel-head p{font-size:.76rem;color:var(--subtle);margin-top:2px}
+.inline-search{
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;
+  border:1px solid #e5e7eb;border-radius:8px;background:#ffffff;color:var(--subtle);
+  min-width:200px;
+}
+.inline-search input{border:0;min-height:30px;padding:0;font-size:.8rem;background:transparent}
+.inline-search input:focus{outline:none}
+th{
+  background:var(--surface-sub);color:var(--muted);font-weight:550;font-size:.74rem;
+  padding:10px 16px;border-bottom:1px solid var(--line);
+}
+td{padding:12px 16px;border-bottom:1px solid var(--line-soft);font-size:.82rem}
+tr:hover td{background:#fcfcfd}
+.avatar-badge{
+  width:30px;height:30px;border-radius:8px;background:#f3f4f6;color:#374151;
+  border:1px solid #e5e7eb;display:grid;place-items:center;font-size:.72rem;font-weight:680;flex-shrink:0;
+}
+.prio-cell{display:flex;align-items:center;gap:10px;min-width:0}
+
+/* Clean Pills with soft tones */
+.pill{
+  border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:560;
+  border:1px solid transparent;
+}
+.pill.green{background:#ecfdf5;color:#047857;border-color:#d1fae5}
+.pill.blue{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
+.pill.amber{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.pill.red{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.pill.neutral{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb}
+
+/* Clean Project Cards */
+.projects{gap:12px;padding:16px}
+.project-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:11px;padding:15px 16px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.project-card:hover{border-color:#d1d5db;box-shadow:0 3px 10px rgba(16,24,40,.04)}
+.template-icon{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+.prog-wrap{background:#f9fafb;border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
+.prog-bar{height:6px;background:#e5e7eb}
+.prog-fill{background:var(--green)}
+.lock-btn.auto{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.lock-btn.locked{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.project-next{background:#f9fafb;border:1px solid var(--line-soft)}
+
+/* Command Search Modal (⌘K) */
+.cmd-list{display:grid;gap:4px;max-height:52vh;overflow-y:auto;margin-top:10px}
+.cmd-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:8px;border:1px solid transparent;background:transparent;
+  text-align:left;color:var(--ink);
+}
+.cmd-item:hover{background:#f3f4f6;border-color:#e5e7eb}
+.cmd-item small{display:block;color:var(--muted);font-size:.73rem}
+
+/* Other pages harmonizing */
+.metrics{
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.stat{background:#ffffff;padding:14px 18px}
+.stat:hover{background:#f9fafb}
+.stat-icon{border-radius:8px}
+.time-banner{background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius)}
+.time-symbol{background:#ffffff;border:1px solid var(--line);color:var(--green)}
+.inbox-card{border:1px solid var(--line);border-radius:11px;background:#ffffff}
+.inbox-card.highlight{border-color:#a7f3d0;background:#f7fdf9}
+.inbox-snippet{background:#f9fafb;border:1px solid var(--line-soft)}
+.ocr-drop{background:#f9fafb;border:1.5px dashed #cbd5e1}
+.ocr-drop.busy{background:#fffbeb;border-color:#f59e0b}
+.discount-chip{border-color:var(--line);background:#ffffff}
+.discount-chip.active{border-color:var(--green);background:#ecfdf5;color:var(--green-dark)}
+
+/* Responsive breakpoints */
+@media(max-width:1100px){
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-cell:nth-child(3),.kpi-cell:nth-child(4){border-top:1px solid var(--line)}
+  .kpi-cell:nth-child(3){border-left:0}
+  .overview-bento{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .layout.rail-collapsed .rail{width:248px}
+  .layout.rail-collapsed .workspace{margin-left:0}
+  .workspace{margin-left:0}
+  .rail{top:56px}
+  .rail-collapse-btn{display:none}
+}
+@media(max-width:650px){
+  .workspace,.main,.panel,.table-wrap{max-width:100%;min-width:0}
+  .workspace{overflow-x:clip}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .topbar{height:54px;padding-inline:10px}
+  .crumb-brand,.crumb-sep{display:none}
+  .project-picker{min-width:86px;max-width:110px;padding-left:6px}
+  .project-picker select{max-width:96px;font-size:.76rem}
+  .btn.timer-btn{padding:0 8px;font-size:.75rem}
+  .cloud-pill-btn{padding:0 8px}
+  .cloud-pill-btn .cloud-txt{display:none}
+  .cloud-popover{right:-42px;width:min(300px,calc(100vw - 20px))}
+  .clean-heading,.page-heading{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .clean-heading h1,.page-heading h1{font-size:1.3rem}
+  .kpi-strip{grid-template-columns:1fr}
+  .kpi-cell:not(:first-child){border-left:0;border-top:1px solid var(--line)}
+  .kpi-top{padding:13px 14px 11px}
+  .kpi-foot{padding:8px 14px}
+  .clean-card{padding:14px}
+  .inline-search{width:100%;min-width:0}
+  .mobile-dock{
+    background:rgba(255,255,255,.94);border-top:1px solid var(--line);
+    box-shadow:0 -4px 18px rgba(16,24,40,.06);
+  }
+  .mobile-dock button.primary-dock{color:var(--green-dark);background:var(--mint)}
+}
 @media print{
-  .mobile-dock,.cloud-bar{display:none!important}
+  .mobile-dock,.cloud-bar,.cloud-menu-wrap{display:none!important}
 }
 </style>
 
@@ -2009,7 +2421,7 @@ function calcAdnzQuote(){
 }
 
 const paths={
- logo:'<path d="M3 18 9 6l4 8 3-5 5 9M3 21h18"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',project:'<path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18m-11 0v2h4v-2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a6 6 0 0 0-4-5"/>',folder:'<path d="M3 19V5h6l2 2h10v12H3Z"/>',flag:'<path d="M5 21V4m0 1c4-4 10 4 15 0v10c-5 4-11-4-15 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',shield:'<path d="M12 22s-8-3.5-8-10V5l8-3 8 3v7c0 6.5-8 10-8 10Z"/><path d="m9 12 2 2 4-4"/>',split:'<path d="M4 12h6m0 0 5-6h5m-10 6 5 6h5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/>',download:'<path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chevron:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 6h18m-15 6h12m-8 6h4"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/>',alert:'<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>',file:'<path d="M13 3H5v18h14V9Zm0 0v6h6M8 13h8m-8 4h6"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/>',edit:'<path d="m14 6 4 4M4 20l4-1L20 7l-4-4L4 15v5Z"/>',link:'<path d="M10 14l4-4m-7 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(2 0) scale(.85 1)"/>',play:'<path d="m8 5 12 7-12 7V5Z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8m2-14v6h-6"/>',trash:'<path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',cloud:'<path d="M17.5 19H7a5 5 0 0 1-.5-9.98A7 7 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',receipt:'<path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4M2 10h20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/>'
+ logo:'<path d="M3 18 9 6l4 8 3-5 5 9M3 21h18"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',project:'<path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18m-11 0v2h4v-2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a6 6 0 0 0-4-5"/>',folder:'<path d="M3 19V5h6l2 2h10v12H3Z"/>',flag:'<path d="M5 21V4m0 1c4-4 10 4 15 0v10c-5 4-11-4-15 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',shield:'<path d="M12 22s-8-3.5-8-10V5l8-3 8 3v7c0 6.5-8 10-8 10Z"/><path d="m9 12 2 2 4-4"/>',split:'<path d="M4 12h6m0 0 5-6h5m-10 6 5 6h5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/>',download:'<path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chevron:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 6h18m-15 6h12m-8 6h4"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/>',alert:'<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>',file:'<path d="M13 3H5v18h14V9Zm0 0v6h6M8 13h8m-8 4h6"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/>',edit:'<path d="m14 6 4 4M4 20l4-1L20 7l-4-4L4 15v5Z"/>',link:'<path d="M10 14l4-4m-7 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(2 0) scale(.85 1)"/>',play:'<path d="m8 5 12 7-12 7V5Z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8m2-14v6h-6"/>',trash:'<path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',cloud:'<path d="M17.5 19H7a5 5 0 0 1-.5-9.98A7 7 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',receipt:'<path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4M2 10h20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/>',panelLeft:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',arrowRight:'<path d="M5 12h14m-6-6 6 6-6 6"/>'
 };
 const icon=(name,size=19)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.file)+'</svg>';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2043,7 +2455,7 @@ const nav=[
 ];
 let state=emptyState(), revision=0, connected=false, busy=false, activeForm=null, draftImport=null, modalOpener=null, pendingConfirm=null;
 const timerElapsed=t=>!t?0:Math.max(0,(t.accumulated||0)+(t.paused?0:Math.floor((Date.now()-t.started)/1000)));
-const ui={page:'home',project:'',filters:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false};
+const ui={page:'home',project:'',filters:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false,railCollapsed:false,cloudMenu:false,flowMetric:'hours',homeQuery:''};
 const validPage=()=>nav.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'home';
 ui.page=validPage();
 window.addEventListener('hashchange',()=>{ui.page=validPage();render();});
@@ -2140,28 +2552,48 @@ function pendingInboxItems(){
 function render(){
   if(ui.project&&!projectBy(ui.project))ui.project='';
   const current=nav.find(n=>n[0]===ui.page);
-  const modeText = !connected ? '离线存储待连接' : storageMode==='idb' ? '本机离线存储' : storageMode==='localStorage' ? '浏览器缓存（降级）' : '临时会话（请下载备份）';
+  const modeText = !connected ? '离线待连接' : storageMode==='idb' ? '本机离线存储' : storageMode==='localStorage' ? '浏览器缓存' : '临时会话';
   const timerCls = state.timer ? (state.timer.paused ? 'timer-btn paused' : 'timer-btn running') : 'timer-btn';
   const timerTxt = state.timer ? clock(timerElapsed(state.timer))+(state.timer.paused?' 暂停':'') : '工时计时';
-  app.innerHTML='<div class="layout"><div class="rail-backdrop'+(ui.mobile?' open':'')+'" data-action="close-menu"></div><aside id="work-navigation" class="rail'+(ui.mobile?' open':'')+'"><div class="brand"><span class="brand-mark"><img src="'+BRAND_LOGO_MARK+'" alt="千屿建筑 Logo"></span><div><strong>千屿建筑</strong><small>Thousand Islands Arch</small></div></div><nav aria-label="工作台导航"><div class="nav-label">项目工作台</div>'+
+  const cloudOk = cloudStatus.configured && !cloudStatus.error;
+  const cloudLabel = cloudStatus.configured
+    ? (cloudStatus.error ? '同步提示' : (cloudStatus.lastSync ? '已同步 '+cloudStatus.lastSync : '云端已连'))
+    : '配置云端';
+  const cloudPop = ui.cloudMenu ? (
+    '<div class="cloud-popover" role="menu">'+
+      '<div class="cloud-pop-meta"><strong>Studio OS 云端与备份</strong>'+
+      (cloudStatus.configured
+        ? (cloudStatus.error ? '状态：'+esc(cloudStatus.error) : ('Google Drive 双向同步正常'+(cloudInbox.lastScan?'<br>上次扫描：'+esc(cloudInbox.lastScan.slice(0,16).replace('T',' ')):'')))
+        : '尚未连接 Google Apps Script，可点击下方配置打通电脑与手机同步。')+
+      '</div>'+
+      (cloudStatus.configured
+        ? '<button type="button" class="cloud-pop-item accent" data-action="cloud-sync">'+icon('refresh',15)+'<span>立即双向同步</span></button>'+
+          '<button type="button" class="cloud-pop-item" data-action="cloud-scan">'+icon('cloud',15)+'<span>扫描 Drive、项目邮件与发票</span></button>'
+        : '')+
+      '<button type="button" class="cloud-pop-item" data-action="cloud-settings">'+icon('edit',15)+'<span>'+(cloudStatus.configured?'云端与公司设置':'配置云端同步')+'</span></button>'+
+      '<div class="cloud-pop-div"></div>'+
+      (pendingPortable?'<button type="button" class="cloud-pop-item accent" data-action="portable-restore">'+icon('upload',15)+'<span>恢复文件快照</span></button>':'')+
+      '<button type="button" class="cloud-pop-item" data-action="portable-import">'+icon('upload',15)+'<span>导入本地备份文件</span></button>'+
+      '<button type="button" class="cloud-pop-item" data-action="portable-save">'+icon('download',15)+'<span>下载离线备份网页</span></button>'+
+    '</div>'
+  ) : '';
+
+  app.innerHTML='<div class="layout'+(ui.railCollapsed?' rail-collapsed':'')+'"><div class="rail-backdrop'+(ui.mobile?' open':'')+'" data-action="close-menu"></div><aside id="work-navigation" class="rail'+(ui.mobile?' open':'')+'">'+
+    '<div class="brand"><span class="brand-mark"><img src="'+BRAND_LOGO_MARK+'" alt="千屿建筑 Logo"></span><div class="brand-text"><strong>千屿建筑</strong><small>Studio OS</small></div><button type="button" class="rail-collapse-btn" data-action="toggle-rail" title="折叠/展开侧栏" aria-label="折叠侧栏">'+icon('panelLeft',16)+'</button></div>'+
+    '<div class="rail-search"><button type="button" class="cmd-trigger" data-action="open-cmd">'+icon('search',15)+'<span>快速搜索...</span><span class="cmd-kbd">⌘K</span></button></div>'+
+    '<nav aria-label="工作台导航"><div class="nav-label">核心工作台</div>'+
     nav.map(([key,label,i])=>{
       const inboxCnt = key==='inbox' ? pendingInboxItems().total : key==='expenses' ? (state.expenses||[]).filter(x=>x.needsReview).length : 0;
-      return (key==='time'?'<div class="nav-label lower">工作管理</div>':'')+'<button type="button" data-action="nav" data-id="'+key+'" class="nav-item '+(key===ui.page?'current':'')+'"'+(key===ui.page?' aria-current="page"':'')+'>'+icon(i,19)+'<span>'+label+'</span>'+(inboxCnt?'<span class="nav-badge">'+inboxCnt+'</span>':'')+'</button>';
+      const grp = key==='register' ? '<div class="nav-label lower">审图与交付</div>' : key==='time' ? '<div class="nav-label lower">财务与工具</div>' : '';
+      return grp+'<button type="button" data-action="nav" data-id="'+key+'" class="nav-item '+(key===ui.page?'current':'')+'"'+(key===ui.page?' aria-current="page"':'')+' title="'+esc(label)+'">'+icon(i,17)+'<span>'+label+'</span>'+(inboxCnt?'<span class="nav-badge">'+(inboxCnt>99?'99+':inboxCnt)+'</span>':'')+'</button>';
     }).join('')+
-    '</nav><div class="rail-foot"><span class="online-dot '+(connected?'':'offline')+'" aria-hidden="true"></span><span>'+(cloudStatus.configured?(cloudStatus.lastSync?'云端已同步 '+cloudStatus.lastSync:'Google 云端已配置'):(local?modeText:'项目数据已连接'))+'</span></div></aside>'+
-    '<div class="workspace"><div class="topbar"><div class="crumb"><button type="button" class="icon-button menu" data-action="menu" aria-label="导航" aria-controls="work-navigation" aria-expanded="'+ui.mobile+'">'+icon('menu')+'</button>'+icon('project',17)+'<span class="crumb-team">工作台</span><span class="slash">/</span><strong>'+current[1]+'</strong></div><div class="toptools"><div class="project-picker">'+icon('folder',16)+'<label class="sr" for="project-scope">项目范围</label><select id="project-scope" name="project-scope">'+options(pOptions('全部项目'),ui.project)+'</select></div>'+button(timerTxt,'timer-top','clock',timerCls)+'</div></div>'+
+    '</nav><div class="rail-foot"><span class="online-dot '+(connected?'':'offline')+'" aria-hidden="true"></span><span>'+(cloudStatus.configured?(cloudStatus.lastSync?'云端已同步 '+cloudStatus.lastSync:'Google 云端已连'):(local?modeText:'数据已连接'))+'</span></div></aside>'+
+    '<div class="workspace"><div class="topbar"><div class="crumb"><button type="button" class="icon-button menu" data-action="menu" aria-label="导航" aria-controls="work-navigation" aria-expanded="'+ui.mobile+'">'+icon('menu')+'</button><span class="crumb-brand">千屿建筑</span><span class="crumb-sep">›</span><strong>'+current[1]+'</strong></div><div class="toptools">'+
+      '<div class="project-picker">'+icon('folder',15)+'<label class="sr" for="project-scope">项目范围</label><select id="project-scope" name="project-scope">'+options(pOptions('全部项目'),ui.project)+'</select></div>'+
+      '<div class="cloud-menu-wrap"><button type="button" class="cloud-pill-btn'+(cloudOk?'':' warn')+'" data-action="toggle-cloud-menu" aria-expanded="'+ui.cloudMenu+'"><span class="dot"></span><span class="cloud-txt">'+esc(cloudLabel)+'</span>'+icon('chevron',13)+'</button>'+cloudPop+'</div>'+
+      button(timerTxt,'timer-top','clock',timerCls)+
+    '</div></div>'+
     '<main id="main" class="main">'+
-      '<div class="cloud-bar'+(cloudStatus.configured&&!cloudStatus.error?' ok':'')+'">'+icon('cloud',16)+'<span><strong>Studio OS 云端同步</strong> · '+
-      (cloudStatus.configured
-        ? (cloudStatus.error ? '提示：'+esc(cloudStatus.error) : ('已连接 Google Drive'+(cloudStatus.lastSync?' · 上次同步 '+esc(cloudStatus.lastSync):'')+(cloudInbox.lastScan?' · Drive/邮箱扫描 '+esc(cloudInbox.lastScan.slice(0,16).replace('T',' ')):'')))
-        : '配置 Google Apps Script 后即可打通 Windows 与手机双向同步、自动扫描 Drive 项目目录与双 Gmail 邮箱。')+
-      '</span><div class="cloud-bar-actions">'+
-      (cloudStatus.configured?button('立即同步','cloud-sync','refresh','text')+button('扫描 Drive & 邮件','cloud-scan','cloud','text'):'')+
-      button(cloudStatus.configured?'云端与公司设置':'配置云端同步','cloud-settings','edit','secondary')+
-      (pendingPortable?button('恢复文件快照','portable-restore','upload','primary'):'')+
-      button('导入备份','portable-import','upload','text')+
-      button('下载备份网页','portable-save','download','text')+
-      '</div></div>'+
       (!connected?'<div class="notice error">'+icon('alert')+'<span>浏览器暂时无法打开离线数据。条款仍可查看，恢复存储后可继续保存记录。</span>'+button('重试','refresh','refresh')+'</div>':'')+
       ({home,inbox,followups,register,teams,pack,site,time,expenses,quote,templates}[ui.page]())+
     '</main></div>'+
@@ -2181,13 +2613,259 @@ function renderTemplates(list,mini=false){
   const builtinIds = new Set(builtins.map(b=>b.id));
   return '<div class="template-grid'+(mini?' mini':'')+'">'+list.map(t=>'<article class="template-card"><span class="template-icon">'+icon(t.icon||'layers',20)+'</span><div><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p></div><div class="row-actions">'+button('套用','use-template','', 'text',t.id)+(!mini&&!builtinIds.has(t.id)?button('删除','delete-template','trash','danger-text',t.id):'')+'</div></article>').join('')+'</div>';
 }
+function sparklineSvg(vals, stroke='#10966c', fill='#d1fae5'){
+  const pts = (vals && vals.length >= 2) ? vals : [2,3,2,4,3,5,4];
+  const max = Math.max(...pts, 1), min = Math.min(...pts, 0), span = (max - min) || 1;
+  const w = 76, h = 32, pad = 3;
+  const coords = pts.map((v,i)=>[
+    (i/(pts.length-1))*w,
+    h - pad - ((v-min)/span)*(h-pad*2)
+  ]);
+  const line = coords.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area = line + ' L'+w+','+h+' L0,'+h+' Z';
+  return '<svg class="kpi-spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+
+    '<path d="'+area+'" fill="'+fill+'" fill-opacity="0.45"/>'+
+    '<path d="'+line+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '</svg>';
+}
+function buildMatrixSeries(metric){
+  const today = nowDay();
+  const cols = [];
+  if(metric === 'expenses'){
+    // Last 12 months NZ expenses
+    const d = new Date(today+'T00:00:00Z');
+    for(let i=11;i>=0;i--){
+      const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()-i, 1));
+      const ym = dt.toISOString().slice(0,7);
+      const list = (state.expenses||[]).filter(ex=>(!ui.project||ex.project===ui.project)&&String(ex.date||'').startsWith(ym));
+      const sum = list.reduce((n,x)=>n+Number(x.amount||0), 0);
+      cols.push({ key:ym, label:ym.slice(5)+'月', val:Math.round(sum), display:formatNzdDollar(sum), sub:list.length+' 笔支出' });
+    }
+    return { cols, unit:'NZD', maxHint: Math.max(...cols.map(c=>c.val), 100) };
+  }
+  // Last 14 days
+  for(let i=13;i>=0;i--){
+    const day = layoutDay(today, -i);
+    if(metric === 'activity'){
+      const fCnt = state.followups.filter(x=>(!ui.project||x.project===ui.project)&&(x.sentAt===day||x.followAt===day||x.deadline===day)).length;
+      const rCnt = scope().filter(x=>x.due===day || (x.created && nowDay(x.created)===day)).length;
+      const eCnt = (cloudInbox.emails||[]).filter(x=>x.date===day).length;
+      const total = fCnt + rCnt + eCnt;
+      cols.push({ key:day, label:day.slice(5), val:total, display:total+' 项动态', sub:'跟进 '+fCnt+' · 审图 '+rCnt+' · 邮件 '+eCnt });
+    } else {
+      const secs = state.entries.filter(e=>(!ui.project||e.project===ui.project)&&e.date===day).reduce((n,e)=>n+(e.seconds||0), 0);
+      const hrs = Math.round(secs/360)/10;
+      cols.push({ key:day, label:day.slice(5), val:hrs, display:hrs.toFixed(1)+' hr', sub:secs?'已记录工时':'暂无工时记录' });
+    }
+  }
+  return { cols, unit: metric==='activity'?'项':'hr', maxHint: Math.max(...cols.map(c=>c.val), metric==='activity'?6:8) };
+}
+function renderMatrixChart(metric){
+  const { cols, maxHint } = buildMatrixSeries(metric);
+  const rowsCount = 12;
+  const maxVal = Math.max(maxHint, 1);
+  const leftPad = 34, rightPad = 8, topPad = 10, bottomPad = 24;
+  const w = 540, h = 250;
+  const plotW = w - leftPad - rightPad;
+  const plotH = h - topPad - bottomPad;
+  const colStep = plotW / cols.length;
+  const cellW = Math.min(18, Math.max(8, colStep - 8));
+  const cellH = (plotH / rowsCount) - 3;
+
+  // Y axis ticks (0, 25%, 50%, 75%, 100%)
+  let yAxis = '';
+  for(let t=0;t<=4;t++){
+    const v = Math.round(maxVal * t / 4);
+    const y = topPad + plotH - (t/4)*plotH;
+    yAxis += '<text x="'+(leftPad-8)+'" y="'+(y+3)+'" text-anchor="end" fill="#9ca3af" font-size="10" font-family="Inter,sans-serif">'+v+'</text>';
+    yAxis += '<line x1="'+leftPad+'" y1="'+y.toFixed(1)+'" x2="'+(w-rightPad)+'" y2="'+y.toFixed(1)+'" stroke="#f3f4f6" stroke-width="1"/>';
+  }
+
+  let bars = '';
+  cols.forEach((c, ci)=>{
+    const cx = leftPad + ci*colStep + (colStep - cellW)/2;
+    const lit = c.val > 0 ? Math.max(1, Math.min(rowsCount, Math.round((c.val / maxVal) * rowsCount))) : 0;
+    const isLatest = ci === cols.length - 1;
+    let rects = '<rect x="'+(leftPad + ci*colStep).toFixed(1)+'" y="'+topPad+'" width="'+colStep.toFixed(1)+'" height="'+plotH+'" fill="transparent"/>';
+    for(let r=0;r<rowsCount;r++){
+      const ry = topPad + plotH - (r+1)*(plotH/rowsCount) + 1.5;
+      const isLit = r < lit;
+      const isTop = isLit && r === lit - 1;
+      const fill = !isLit ? '#f3f4f6' : (isLatest ? (isTop?'#065f46':'#10966c') : (isTop?'#6ee7b7':'#a7f3d0'));
+      rects += '<rect class="cell'+(isLit?' lit':'')+(isTop?' top':'')+'" x="'+cx.toFixed(1)+'" y="'+ry.toFixed(1)+'" width="'+cellW.toFixed(1)+'" height="'+Math.max(4,cellH).toFixed(1)+'" rx="2.5" fill="'+fill+'"/>';
+    }
+    const showLbl = cols.length <= 12 || ci % 2 === 0 || ci === cols.length - 1;
+    const xLbl = showLbl ? '<text x="'+(cx+cellW/2).toFixed(1)+'" y="'+(h-6)+'" text-anchor="middle" fill="'+(isLatest?'#111827':'#9ca3af')+'" font-weight="'+(isLatest?'600':'400')+'" font-size="10" font-family="Inter,sans-serif">'+esc(c.label)+'</text>' : '';
+    bars += '<g class="matrix-col'+(isLatest?' active':'')+'" data-m-idx="'+ci+'" data-m-date="'+attr(c.key)+'" data-m-val="'+attr(c.display)+'" data-m-sub="'+attr(c.sub)+'">'+rects+xLbl+'</g>';
+  });
+
+  const sumVal = cols.reduce((n,c)=>n+(Number(c.val)||0), 0);
+  const activeCols = cols.filter(c=>c.val>0).length;
+  const sumText = metric==='expenses' ? formatNzdDollar(sumVal) : metric==='activity' ? (sumVal+' 项') : (sumVal.toFixed(1)+' hr');
+  const subText = metric==='expenses' ? ('近 12 个月 · '+activeCols+' 个月有支出') : metric==='activity' ? ('近 14 天 · 活跃 '+activeCols+' 天') : ('近 14 天累计 · 活跃 '+activeCols+' 天');
+  return '<div class="flow-kpi-inline"><strong>'+esc(sumText)+'</strong><span>'+esc(subText)+'</span></div>'+
+    '<div class="matrix-wrap" id="studio-matrix-wrap">'+
+      '<div class="matrix-tip" id="studio-matrix-tip"><div class="t-date"></div><div class="t-val"></div><div class="t-sub"></div></div>'+
+      '<svg class="matrix-svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet">'+yAxis+bars+'</svg>'+
+    '</div>';
+}
+function projectStageGroups(list){
+  const defs = [
+    { key:'design', label:'方案与施工图', color:'#f97316', dot:'orange', test:s=>['方案设计','深化与施工图','待确认','项目行政'].includes(s||U) },
+    { key:'presub', label:'BC / RC 递交准备', color:'#a855f7', dot:'purple', test:s=>['BC 递交前审图','RC 递交前审图','Lodgement pack'].includes(s) },
+    { key:'council', label:'Council 审理中', color:'#3b82f6', dot:'blue', test:s=>['Council Pending / Vetting','Council In Process'].includes(s) },
+    { key:'rfi', label:'RFI 补件回复', color:'#ef4444', dot:'rose', test:s=>s==='Council RFI response' },
+    { key:'build', label:'已获批 / 施工检查', color:'#10b981', dot:'green', test:s=>['Consent Granted / Approved','Construction issue','Site inspection follow-up','施工配合'].includes(s) },
+    { key:'done', label:'已完成 (CCC)', color:'#d1d5db', dot:'gray', test:s=>s==='项目已完成 (CCC Issued)' }
+  ];
+  const total = list.length || 1;
+  return defs.map(d=>{
+    const count = list.filter(p=>d.test(p.stage)).length;
+    return { ...d, count, pct: Math.round(count / total * 100) };
+  });
+}
+function openCommandSearch(){
+  dialog('全局快速搜索','输入关键词实时检索项目、审图/RFI、云端邮件、Invoice 与报销支出（快捷键 ⌘K / Ctrl+K）',
+    '<div class="inline-search" style="width:100%;height:40px">'+icon('search',16)+'<input id="cmd-search-input" type="search" placeholder="例如 1001、Rosedale、RFI、Dyson、ChatGPT、E2…" autofocus></div><div class="cmd-list" id="cmd-search-results"></div>',
+    {size:'large'});
+  renderCommandResults('');
+  setTimeout(()=>document.querySelector('#cmd-search-input')?.focus(), 40);
+}
+function renderCommandResults(q){
+  const box = document.querySelector('#cmd-search-results');
+  if(!box) return;
+  const s = String(q||'').trim().toLowerCase();
+  const hits = [];
+  for(const p of state.projects){
+    if(!s || (p.name+' '+p.address+' '+p.bc+' '+p.rc+' '+p.client).toLowerCase().includes(s)){
+      hits.push({ type:'项目', badge:'green', title:p.name, sub:(p.address||'')+' · '+(p.stage||U), action:'cmd-jump', id:'project:'+p.id });
+    }
+  }
+  for(const r of state.records){
+    if(s && (r.title+' '+r.clause+' '+r.drawing+' '+r.reference).toLowerCase().includes(s)){
+      hits.push({ type:'审图/RFI', badge:'amber', title:r.title, sub:(projectName(r.project)||'')+' · '+(r.clause||'')+' · '+r.status, action:'cmd-jump', id:'record:'+r.id });
+    }
+  }
+  for(const em of (cloudInbox.emails||[])){
+    if(s && (em.subject+' '+em.from+' '+em.matchedProjectName).toLowerCase().includes(s)){
+      hits.push({ type:'邮件', badge:'blue', title:em.subject, sub:em.date+' · '+em.from, action:'cmd-jump', id:'email:'+em.id });
+    }
+  }
+  for(const ex of (state.expenses||[])){
+    if(s && (ex.vendor+' '+ex.desc+' '+ex.category+' '+ex.receiptNo).toLowerCase().includes(s)){
+      hits.push({ type:'支出', badge:'neutral', title:ex.vendor+' · '+formatNzdDollar(ex.amount||0), sub:ex.date+' · '+ex.category, action:'cmd-jump', id:'expense:'+ex.id });
+    }
+  }
+  for(const inv of (state.invoices||[])){
+    if(s && (inv.number+' '+inv.clientName+' '+inv.projectAddress).toLowerCase().includes(s)){
+      hits.push({ type:'Invoice', badge:'green', title:'Invoice #'+inv.number+' · '+formatNzdDollar(inv.total||0), sub:inv.clientName+' · '+inv.invoiceDate, action:'cmd-jump', id:'invoice:'+inv.id });
+    }
+  }
+  if(!hits.length){
+    box.innerHTML = '<p class="queue-empty" style="text-align:center;padding:24px">没有匹配「'+esc(q)+'」的记录。</p>';
+    return;
+  }
+  box.innerHTML = hits.slice(0,18).map(h=>
+    '<button type="button" class="cmd-item" data-action="'+h.action+'" data-id="'+attr(h.id)+'">'+
+      '<div><strong>'+esc(h.title)+'</strong><small>'+esc(h.sub)+'</small></div>'+
+      '<span class="pill '+h.badge+'">'+esc(h.type)+'</span>'+
+    '</button>'
+  ).join('');
+}
+
 function home(){
   const rows=scope(), open=rows.filter(r=>!isClosed(r));
   const chosen=projectBy(ui.project);
-  const top='<header class="desk-heading" data-enter><div class="plan-grid" aria-hidden="true"></div><div><p class="desk-context">'+icon('pin',16)+'<span>Auckland</span><time datetime="'+nowDay()+'">'+nowDay()+'</time></p><h1>'+esc(chosen?chosen.name:'项目总览')+'</h1><p class="desk-sub">'+(chosen?'项目主档、审图与工时':'审图、递交与现场协调')+'</p></div><div class="actions">'+button('导出','exports','download')+button('新建项目','new-project','plus','primary')+'</div></header>';
-  const metrics='<div class="metrics">'+stat('project','项目',projects().length,'project-list','mint')+stat('list','未关闭 RFI',open.filter(r=>r.stage===stages[2]).length,'go-rfi','blue')+stat('alert','高风险事项',open.filter(r=>r.risk==='高').length,'go-risk','amber')+stat('file','需补资料',open.filter(isMissing).length,'go-missing','rose')+'</div>';
-  const header=chosen?'项目摘要':'项目工作区';
-  const work=projects().length?'<div class="projects">'+projects().map(p=>{
+  const allProjs = projects();
+  const pendInbox = pendingInboxItems();
+  const pendingTime = billingTotal(state.entries.filter(entry=>(!ui.project||entry.project===ui.project)&&!entry.invoice));
+  const pendingReimb = (state.expenses||[]).filter(x=>(!ui.project||x.project===ui.project)&&x.payStatus==='个人垫付·待报销').reduce((n,x)=>n+Number(x.amount||0), 0);
+  const openRfi = open.filter(r=>r.stage===stages[2]).length;
+  const highRisk = open.filter(r=>r.risk==='高').length;
+  const overdueCnt = open.filter(overdue).length;
+  const autoCount = allProjs.filter(p=>!p.stageLocked).length;
+  const today = nowDay();
+  const qItems = workQueue(projectFollowups(), open);
+
+  // 1. Minimalist Page Header
+  const top = '<header class="clean-heading"><div>'+
+    '<h1>'+esc(chosen?chosen.name:'项目总览')+'</h1>'+
+    '<p>'+(chosen ? esc(chosen.address||'项目主档、审图进度与工时预算') : '实时掌控项目进度、Council RFI、待办邮件与工作室财务节奏 · Auckland '+today)+'</p>'+
+  '</div><div class="actions">'+
+    button('导出','exports','download','secondary')+
+    button('导入意见','intake','upload','secondary')+
+    button('新建项目','new-project','plus','primary')+
+  '</div></header>';
+
+  // 2. Unified 4-Column Horizontal Sparkline KPI Strip (1:1 Vitaly UI.jpg)
+  const kpiStrip = '<section class="kpi-strip" aria-label="核心指标">'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot green"></span>进行中项目</div><div class="kpi-mid"><div><div class="kpi-val">'+allProjs.length+'</div><div class="kpi-sub">自动追踪 '+autoCount+' 个项目</div></div>'+sparklineSvg([2,3,3,4,4,Math.max(5,allProjs.length),allProjs.length||1],'#10966c','#d1fae5')+'</div></div><div class="kpi-foot"><span>Council 审理 '+allProjs.filter(p=>/Council/i.test(p.stage||'')).length+' 个</span><button type="button" class="kpi-link" data-action="project-list">查看项目 →</button></div></div>'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot orange"></span>未关闭 RFI / 高风险</div><div class="kpi-mid"><div><div class="kpi-val">'+(openRfi + highRisk)+'</div><div class="kpi-sub">RFI '+openRfi+' · 高风险 '+highRisk+'</div></div>'+sparklineSvg([5,4,6,3,4,Math.max(1,highRisk),Math.max(1,openRfi+highRisk)],'#ef4444','#fee2e2')+'</div></div><div class="kpi-foot"><span>逾期未关闭 '+overdueCnt+' 项</span><button type="button" class="kpi-link" data-action="go-rfi">查看审图 →</button></div></div>'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot amber"></span>收件箱 & 今日跟进</div><div class="kpi-mid"><div><div class="kpi-val">'+(pendInbox.total + qItems.now.length)+'</div><div class="kpi-sub">待处理邮件 '+pendInbox.emails.length+' · 今日 '+qItems.now.length+'</div></div>'+sparklineSvg([2,4,3,5,4,3,Math.max(1,pendInbox.total+qItems.now.length)],'#f59e0b','#fef3c7')+'</div></div><div class="kpi-foot"><span>未来 7 天 '+qItems.upcoming.length+' 项</span><button type="button" class="kpi-link" data-action="nav" data-id="inbox">去收件箱 →</button></div></div>'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot blue"></span>待开票工时 & 报销</div><div class="kpi-mid"><div><div class="kpi-val">'+formatHours(pendingTime.seconds)+'<small style="font-size:.85rem;font-weight:500;color:var(--muted)"> h</small></div><div class="kpi-sub">待报销垫付 '+esc(formatNzdDollar(pendingReimb))+'</div></div>'+sparklineSvg([3,5,4,6,7,6,Math.max(2,Math.round(pendingTime.seconds/3600))],'#3b82f6','#dbeafe')+'</div></div><div class="kpi-foot"><span>已记支出 '+(state.expenses||[]).length+' 笔</span><button type="button" class="kpi-link" data-action="go-unbilled">去开票 →</button></div></div>'+
+  '</section>';
+
+  // 3. 2-Column Data Visualization Bento (Project Summary + Dot-Matrix Studio Flow)
+  const stageGroups = projectStageGroups(allProjs);
+  const activeProjs = allProjs.filter(p=>p.stage!=='项目已完成 (CCC Issued)').length;
+  const segBarHtml = allProjs.length
+    ? '<div class="seg-bar">'+stageGroups.filter(g=>g.count>0).map(g=>'<div class="seg-part" style="width:'+Math.max(6,g.pct)+'%;background:'+g.color+'" title="'+esc(g.label+': '+g.count)+'"></div>').join('')+'</div>'
+    : '<div class="seg-bar"><div class="seg-part" style="width:100%;background:#e5e7eb"></div></div>';
+
+  const summaryCard = '<div class="clean-card">'+
+    '<div class="clean-card-head"><div><h2>项目阶段总览</h2><p>全工作室项目实时分布</p></div><span class="pill green">'+autoCount+' 项自动同步</span></div>'+
+    '<div class="summary-hero"><strong>'+allProjs.length+'</strong><span class="summary-delta">个项目</span></div>'+
+    '<div class="summary-sub">'+activeProjs+' 个项目正在推进中 · 含 '+allProjs.filter(p=>p.bc||p.rc).length+' 个已登记 BC/RC 编号</div>'+
+    segBarHtml+
+    '<div class="seg-legend">'+stageGroups.slice(0,5).map(g=>'<span><span class="kpi-dot '+g.dot+'"></span>'+esc(g.label)+'</span>').join('')+'</div>'+
+    '<table class="status-mini-tbl"><thead><tr><th>阶段状态</th><th style="text-align:right">项目数</th><th style="text-align:right">占比</th></tr></thead><tbody>'+
+      stageGroups.map(g=>'<tr><td><span style="display:inline-flex;align-items:center;gap:7px"><span class="kpi-dot '+g.dot+'"></span>'+esc(g.label)+'</span></td><td class="num">'+g.count+'</td><td class="pct" style="color:'+(g.count>0?'var(--green)':'var(--subtle)')+'">'+g.pct+'%</td></tr>').join('')+
+    '</tbody></table>'+
+    '<button type="button" class="card-full-btn" data-action="nav" data-id="register">查看全部审图与 RFI 台账</button>'+
+  '</div>';
+
+  const flowCard = '<div class="clean-card">'+
+    '<div class="clean-card-head"><div><h2>工作室节奏 · Studio Flow</h2><p>按日追踪工时记录、项目动态与财务支出（悬停柱体查看详情）</p></div>'+
+      '<div class="seg-tabs" role="tablist">'+
+        '<button type="button" class="'+(ui.flowMetric==='hours'?'active':'')+'" data-action="set-flow-metric" data-id="hours">近14天工时</button>'+
+        '<button type="button" class="'+(ui.flowMetric==='activity'?'active':'')+'" data-action="set-flow-metric" data-id="activity">项目动态</button>'+
+        '<button type="button" class="'+(ui.flowMetric==='expenses'?'active':'')+'" data-action="set-flow-metric" data-id="expenses">月度支出</button>'+
+      '</div>'+
+    '</div>'+
+    renderMatrixChart(ui.flowMetric||'hours')+
+  '</div>';
+
+  const bento = '<div class="overview-bento">'+summaryCard+flowCard+'</div>';
+
+  // 4. Priority Attention Table (Vitaly Patient Priority style)
+  const prioAll = [...qItems.now, ...qItems.upcoming].filter(item =>
+    !ui.homeQuery || matchText(ui.homeQuery, [item.title, projectName(item.project), item.contact, item.stage].join(' '))
+  );
+  const prioTable = prioAll.length
+    ? '<div class="table-wrap"><table style="min-width:620px"><thead><tr><th>项目 / 优先事项</th><th>阶段与对接人</th><th>状态 / 截止时间</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
+      prioAll.slice(0,8).map(item=>{
+        const pName = projectName(item.project) || '未指派项目';
+        const initials = pName.replace(/[^A-Za-z0-9一-鿿]/g,'').slice(0,2).toUpperCase() || 'TI';
+        const dDate = item.deadline || item.followAt || item.date || '';
+        const isLate = dDate && dDate < today;
+        const daysLate = isLate ? Math.max(1, Math.round((Date.parse(today+'T00:00:00Z') - Date.parse(dDate+'T00:00:00Z'))/86400000)) : 0;
+        return '<tr>'+
+          '<td><div class="prio-cell"><span class="avatar-badge">'+esc(initials)+'</span><div style="min-width:0"><button class="record-link" type="button" data-action="'+item.action+'" data-id="'+attr(item.id)+'">'+esc(item.title)+'</button><small>'+esc(pName)+'</small></div></div></td>'+
+          '<td>'+esc(item.stage&&item.stage!==U?item.stage:'常规跟进')+(item.contact?'<small>'+esc(item.contact)+'</small>':'')+'</td>'+
+          '<td>'+(isLate?'<span class="attention">已逾期 '+daysLate+' 天 ('+esc(dDate)+')</span>':'<span style="color:var(--muted)">'+esc(dDate||U)+'</span>')+'</td>'+
+          '<td style="text-align:right"><button type="button" class="btn text" data-action="'+item.action+'" data-id="'+attr(item.id)+'">处理 →</button></td>'+
+        '</tr>';
+      }).join('')+'</tbody></table></div>'
+    : empty('check','暂无紧急或未来 7 天到期事项','所有跟进和截止日期都在掌控中。',button('新建跟进','new-followup','plus','secondary'));
+
+  const prioritySection = section('需要优先处理 · Priority Attention','今日逾期与未来 7 天内到期的跟进及审图事项',
+    prioTable,
+    '<div class="actions"><div class="inline-search">'+icon('search',14)+'<input name="home-priority-q" value="'+attr(ui.homeQuery||'')+'" placeholder="搜索事项或项目..." aria-label="搜索优先事项"></div>'+button('新建跟进','new-followup','plus','secondary')+'</div>'
+  );
+
+  // 5. Clean Project Workspace (preserving full Auto-Progress + Manual Lock controls!)
+  const header=chosen?'项目主档详情':'项目工作区';
+  const work=allProjs.length?'<div class="projects">'+allProjs.map(p=>{
     const set=rows.filter(r=>r.project===p.id);
     const active=state.followups.filter(item=>item.project===p.id&&openFollowup(item)).sort(orderFollowups);
     const due=[...set.filter(r=>!isClosed(r)).map(r=>r.due),...active.map(item=>item.deadline)].filter(Boolean).sort()[0];
@@ -2195,26 +2873,29 @@ function home(){
     const pm = stageMeta(p.stage);
     const locked = Boolean(p.stageLocked);
     const progHtml = '<div class="prog-wrap"><div class="prog-head"><div class="stage-inline-ctl"><select class="stage-select" data-project-stage="'+attr(p.id)+'" aria-label="调整项目进度">'+options([U,...workStages], p.stage||U)+'</select><button type="button" class="lock-btn '+(locked?'locked':'auto')+'" data-action="toggle-stage-lock" data-id="'+attr(p.id)+'" title="'+(locked?'当前为手动锁定进度，点击恢复邮件/Drive 自动追踪':'当前自动追踪邮件与 Drive 进度，点击手动锁定')+'">'+icon(locked?'lock':'cloud',13)+(locked?'手动锁定':'自动追踪')+'</button></div><strong>'+pm.pct+'%</strong></div><div class="prog-bar"><div class="prog-fill '+pm.color+'" style="width:'+pm.pct+'%"></div></div>'+(p.stageAutoReason?'<div class="prog-reason">'+(locked?'上次自动记录：':'最新依据：')+esc(p.stageAutoReason)+'</div>':'')+'</div>';
-    return '<article class="project-card"><div class="project-name"><span class="template-icon">'+icon('project',20)+'</span><div><h3>'+esc(p.name)+'</h3><p>'+val(p.address)+'</p></div></div>'+progHtml+'<div class="project-meta"><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span><span>下一截止 <b>'+val(due)+'</b></span></div><p class="project-note">'+val(p.notes)+'</p>'+
+    return '<article class="project-card"><div class="project-name"><span class="template-icon">'+icon('project',18)+'</span><div><h3>'+esc(p.name)+'</h3><p>'+val(p.address)+'</p></div></div>'+progHtml+'<div class="project-meta"><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span><span>下一截止 <b>'+val(due)+'</b></span></div><p class="project-note">'+val(p.notes)+'</p>'+
       (chosen&&p.clientContact?'<p class="project-note">客户联系方式 '+esc(p.clientContact)+'</p>':'')+
       (chosen&&safeLink(p.projectLink)?'<p class="project-note">'+emailAnchor(p.projectLink,'打开项目文件链接')+'</p>':'')+
       (next?'<div class="project-next"><span>下一步</span><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(next.id)+'">'+esc(next.title)+'</button><small>'+val(nextDate(next))+'</small></div>':'')+
       '<div class="project-foot"><span>'+active.length+' 项跟进</span>'+(!chosen?button('项目主档','project-hub','','text',p.id):button('新建跟进','new-followup','plus','text'))+button('审图','open-project','', 'text',p.id)+button('开票','project-invoice','receipt','text',p.id)+button('编辑','edit-project','edit','text',p.id)+button('复制','copy-project','copy','text',p.id)+button('删除','delete-project','trash','danger-text',p.id)+'</div></article>';
-  }).join('')+'</div>':empty('project','还没有项目','先建立项目主档，再录入图纸、跟进事项和工时。',button('创建第一个项目','new-project','plus','secondary'));
-  const reminder=(title,count,color,action,i)=>'<button type="button" class="reminder" data-action="'+action+'"><span class="reminder-icon '+color+'">'+icon(i,17)+'</span><span>'+title+'</span><b>'+count+'</b></button>';
+  }).join('')+'</div>':empty('project','还没有项目','先建立项目主档，或点击右上角云端同步自动导入 Google Drive 项目目录。',button('创建第一个项目','new-project','plus','primary'));
+
+  const reminder=(title,count,color,action,i)=>'<button type="button" class="reminder" data-action="'+action+'"><span class="reminder-icon '+color+'">'+icon(i,16)+'</span><span>'+title+'</span><b>'+count+'</b></button>';
   const matches=rows.flatMap(row=>matchCrossChecks([row.title,row.clause,row.changes,row.source].join(' ')));
   const applicable=[...new Map(matches.map(item=>[item.code,item])).values()];
   const common=['B1','E1','E2','E3','F4','G4','G7','H1'];
   const highlights=(applicable.length?applicable:nzbcClauses.filter(item=>common.includes(item.code))).slice(0,12);
-  const pendingTime=billingTotal(state.entries.filter(entry=>(!ui.project||entry.project===ui.project)&&!entry.invoice));
-  const billingCard=section('工时待开票','尚未记录 Invoice 编号',
-    reminder('查看工时',formatHours(pendingTime.seconds)+' h','mint','go-unbilled','clock'));
-  const side=section('审图跟进提醒','按当前项目范围统计',reminder('逾期未关闭',open.filter(overdue).length,'rose','go-overdue','clock')+reminder('待顾问资料',open.filter(r=>(r.assignments||[]).some(a=>[U,'待顾问确认','已发顾问'].includes(a.status))).length,'blue','go-teams','people')+reminder('待 Council 确认',open.filter(r=>r.status==='待 Council 确认'||r.confirmation==='需要').length,'amber','go-council','flag')+reminder('待设计师核对',open.filter(needsReview).length,'mint','go-review','check'));
-  const checkPanel=section('交叉核对','NZBC 全部 '+nzbcClauses.length+' 条主条款'+(applicable.length?' · '+REVIEW:''),
+  const side=section('审图跟进提醒','按当前项目范围统计',reminder('逾期未关闭',overdueCnt,'rose','go-overdue','clock')+reminder('待顾问资料',open.filter(r=>(r.assignments||[]).some(a=>[U,'待顾问确认','已发顾问'].includes(a.status))).length,'blue','go-teams','people')+reminder('待 Council 确认',open.filter(r=>r.status==='待 Council 确认'||r.confirmation==='需要').length,'amber','go-council','flag')+reminder('待设计师核对',open.filter(needsReview).length,'mint','go-review','check'));
+  const checkPanel=section('NZBC 交叉核对','共 '+nzbcClauses.length+' 条主条款'+(applicable.length?' · '+REVIEW:''),
     '<div class="check-chips">'+highlights.map(item=>'<span title="'+attr(item.hint)+'">'+esc(item.code)+'</span>').join('')+'</div>',
     button('查看条款','checks','', 'text'));
-  return top+metrics+todayWork(open)+'<div class="dashboard-grid"><div class="dashboard-main" id="projects">'+section(header,chosen?'当前项目的审批编号、责任人和下一截止日期':'按项目集中跟进 BC、RC 与现场事项',work,chosen?button('新建记录','new-record','plus','text'):button('导入意见','intake','upload','text'))+
-    (chosen?budgetSummary(chosen):'')+section('常用模板','套用后逐项核对适用范围、revision 和关闭证据。',renderTemplates([builtins[0],builtins[1],builtins[2],builtins[3]],true),button('全部模板','nav','', 'text','templates'))+'</div><div class="dashboard-side">'+side+billingCard+checkPanel+'</div></div>';
+
+  return top + kpiStrip + bento + prioritySection +
+    '<div class="dashboard-grid"><div class="dashboard-main" id="projects">'+
+      section(header,chosen?'当前项目的审批编号、责任人和下一截止日期':'按项目集中管理 BC/RC、自动进度追踪与快速开票',work,chosen?button('新建记录','new-record','plus','text'):button('新建项目','new-project','plus','text'))+
+      (chosen?budgetSummary(chosen):'')+
+      section('常用审图模板','套用后逐项核对适用范围、revision 和关闭证据。',renderTemplates([builtins[0],builtins[1],builtins[2],builtins[3]],true),button('全部模板','nav','', 'text','templates'))+
+    '</div><div class="dashboard-side">'+side+checkPanel+'</div></div>';
 }
 const projectFollowups=()=>state.followups.filter(item=>!ui.project||item.project===ui.project);
 const followupBy=key=>state.followups.find(item=>item.id===key);
@@ -3654,7 +4335,39 @@ document.addEventListener('change',async e=>{
   }catch(error){if(isCurrent())note.textContent='已选择附件。'+error.message;}
   finally{if(isCurrent()){draft.extracting=false;formBusy(form,false);}}
 });
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    openCommandSearch();
+  }
+});
+document.addEventListener('pointermove',e=>{
+  const col = e.target.closest?.('.matrix-col');
+  const tip = document.querySelector('#studio-matrix-tip');
+  const wrap = document.querySelector('#studio-matrix-wrap');
+  if(!tip || !wrap) return;
+  if(!col){ tip.classList.remove('show'); return; }
+  const wRect = wrap.getBoundingClientRect();
+  const cRect = col.getBoundingClientRect();
+  tip.querySelector('.t-date').textContent = col.dataset.mDate || '';
+  tip.querySelector('.t-val').textContent = col.dataset.mVal || '';
+  tip.querySelector('.t-sub').textContent = col.dataset.mSub || '';
+  const x = Math.max(70, Math.min(wRect.width - 70, cRect.left - wRect.left + cRect.width/2));
+  const y = Math.max(52, cRect.top - wRect.top + 36);
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+  tip.classList.add('show');
+});
 document.addEventListener('input',e=>{
+  if(e.target.id==='cmd-search-input'){renderCommandResults(e.target.value);return;}
+  if(e.target.name==='home-priority-q'){
+    ui.homeQuery=e.target.value;
+    const pos=e.target.selectionStart;
+    render();
+    const inp=document.querySelector('[name="home-priority-q"]');
+    if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch{}}
+    return;
+  }
   if(e.target.name==='nzbc-query'){filterChecks(e.target.closest('[data-nzbc-index]'));return;}
   const form=e.target.form;
   if(form?.id===forms.record&&['title','clause','changes','source','needs'].includes(e.target.name)){
@@ -3701,12 +4414,29 @@ document.addEventListener('click',async e=>{
     else{const total=Math.round((Number(form.elements.hours.value)||0)*60+(Number(form.elements.minutes.value)||0))+delta;form.elements.hours.value=String(Math.floor(total/60));form.elements.minutes.value=String(total%60);}
     updateTimePreview(); return;
   }
+  // 点击外部自动关闭云端下拉菜单
+  if(ui.cloudMenu && !e.target.closest('.cloud-menu-wrap')){ ui.cloudMenu=false; render(); }
   const el=e.target.closest('[data-action]');
   if(!el) return;
   const a=el.dataset.action, key=el.dataset.id;
+  if(ui.cloudMenu && a!=='toggle-cloud-menu'){ ui.cloudMenu=false; }
   if(quick[a]){ui.filters.register=quick[a];go('register');return;}
   switch(a){
     case 'menu':ui.mobile=!ui.mobile;render();break;
+    case 'toggle-rail': ui.railCollapsed=!ui.railCollapsed; render(); break;
+    case 'toggle-cloud-menu': ui.cloudMenu=!ui.cloudMenu; render(); break;
+    case 'open-cmd': openCommandSearch(); break;
+    case 'set-flow-metric': ui.flowMetric=key||'hours'; render(); break;
+    case 'cmd-jump':{
+      const [kind, targetId] = String(key||'').split(':');
+      close();
+      if(kind==='project'){ ui.project=targetId; go('home'); }
+      else if(kind==='record'){ go('register'); const r=state.records.find(x=>x.id===targetId); if(r) viewRecord(r); }
+      else if(kind==='email'){ go('inbox'); const em=(cloudInbox.emails||[]).find(x=>x.id===targetId); if(em){ const btn=document.querySelector('[data-action="view-email"][data-id="'+CSS.escape(targetId)+'"]'); if(btn) btn.click(); } }
+      else if(kind==='expense'){ go('expenses'); const ex=(state.expenses||[]).find(x=>x.id===targetId); if(ex) expenseForm(ex); }
+      else if(kind==='invoice'){ go('time'); }
+      break;
+    }
     case 'cloud-settings': cloudSettingsForm(); break;
     case 'cloud-sync': await syncFromCloud({ silent:false }); break;
     case 'cloud-scan': await triggerCloudScan(); break;
