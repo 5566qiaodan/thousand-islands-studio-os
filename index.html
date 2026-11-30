@@ -933,6 +933,141 @@ tr:hover td{background:#fcfcfd}
   }
   .mobile-dock button.primary-dock{color:var(--green-dark);background:var(--mint)}
 }
+
+/* ============================================================================
+   STUDIO OS v4 — DRAWER, PROJECT HUB STEPPER, KANBAN, STATUTORY CLOCK & UNDO
+   ============================================================================ */
+dialog.drawer{
+  position:fixed;inset:0 0 0 auto;margin:0;
+  width:min(540px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:none;
+  border:0;border-left:1px solid var(--line);border-radius:0;
+  box-shadow:-12px 0 36px rgba(16,24,40,.12);
+  display:flex;flex-direction:column;background:#ffffff;
+  animation:drawer-in 190ms cubic-bezier(.16,1,.3,1) both;
+}
+dialog.drawer .modal-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@keyframes drawer-in{from{transform:translateX(36px);opacity:.7}to{transform:translateX(0);opacity:1}}
+
+#toast{background:#111827;color:#ffffff;border-radius:10px;padding:10px 14px;gap:10px}
+#toast.error{background:#991b1b}
+.toast-undo{
+  margin-left:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);
+  color:#ffffff;border-radius:6px;padding:3px 9px;font-size:.75rem;font-weight:600;white-space:nowrap;
+}
+.toast-undo:hover{background:rgba(255,255,255,.24)}
+
+.clock-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;
+  font-size:.72rem;font-weight:600;border:1px solid transparent;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.clock-pill.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.clock-pill.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.clock-pill.paused,.clock-pill.over{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+
+.hub-header-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;
+}
+.hub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hub-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hub-title-row h1{font-size:1.35rem;margin:0}
+.hub-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.hub-meta b{color:var(--ink);font-weight:600}
+.stepper-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 6px;margin-bottom:10px}
+.stepper{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:6px;min-width:740px}
+.step-node{
+  display:flex;flex-direction:column;gap:5px;padding:8px 9px;border-radius:9px;
+  border:1px solid var(--line);background:#fafafa;color:var(--muted);
+  text-align:left;transition:all .15s ease;cursor:pointer;
+}
+.step-node:hover{border-color:#cbd5e1;background:#ffffff;color:var(--ink)}
+.step-node .s-bar{height:4px;border-radius:99px;background:#e5e7eb}
+.step-node .s-lbl{font-size:.72rem;font-weight:600;line-height:1.25}
+.step-node.done{background:#ffffff;border-color:#d1fae5;color:#065f46}
+.step-node.done .s-bar{background:#34d399}
+.step-node.current{background:#ecfdf5;border-color:#10966c;color:#065f46;box-shadow:0 1px 3px rgba(16,150,108,.12)}
+.step-node.current .s-bar{background:#10966c}
+.step-node.rfi.current{background:#fef2f2;border-color:#ef4444;color:#b91c1c}
+.step-node.rfi.current .s-bar{background:#ef4444}
+.hub-status-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:10px;border-top:1px solid var(--line-soft);font-size:.76rem;color:var(--muted);
+}
+.hub-tabs{
+  display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:1px;
+}
+.hub-tab{
+  border:0;background:transparent;color:var(--muted);font-size:.82rem;font-weight:560;
+  padding:9px 14px;border-bottom:2px solid transparent;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:-1px;
+}
+.hub-tab:hover{color:var(--ink)}
+.hub-tab.active{color:var(--green-dark);border-bottom-color:var(--green);font-weight:620}
+.hub-tab .cnt{font-size:.7rem;padding:1px 6px;border-radius:99px;background:#f3f4f6;color:#4b5563}
+.hub-tab.active .cnt{background:var(--mint);color:var(--green-dark)}
+
+.cashflow-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 20px;margin-bottom:18px;
+}
+.cashflow-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cashflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.cf-box{padding:11px 13px;border-radius:9px;border:1px solid var(--line-soft);background:#fafafa;min-width:0}
+.cf-box span{display:block;font-size:.73rem;color:var(--muted);margin-bottom:4px}
+.cf-box strong{display:block;font-size:1.15rem;font-weight:660;color:var(--ink);font-variant-numeric:tabular-nums}
+.cf-box small{display:block;font-size:.71rem;color:var(--subtle);margin-top:2px}
+.gst-bar-box{
+  padding:11px 14px;border-radius:9px;border:1px solid var(--line);background:#f9fafb;
+  display:grid;gap:7px;font-size:.78rem;
+}
+.gst-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gst-track{height:8px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+.gst-fill{height:100%;border-radius:99px;background:var(--green);transition:width .3s ease}
+.gst-fill.warn{background:#f59e0b}
+.gst-fill.over{background:#ef4444}
+
+.kanban-board{
+  display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;
+  padding:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:start;
+}
+.kanban-col{
+  background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px;
+  display:grid;gap:8px;min-width:0;
+}
+.kanban-col-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:2px 4px 6px;font-size:.77rem;font-weight:640;color:#374151;
+}
+.kanban-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:9px;padding:10px 11px;
+  box-shadow:0 1px 2px rgba(16,24,40,.03);display:grid;gap:6px;min-width:0;
+}
+.kanban-card:hover{border-color:#cbd5e1}
+.kanban-card-title{
+  border:0;background:none;padding:0;text-align:left;font-size:.8rem;font-weight:620;
+  color:var(--ink);line-height:1.38;cursor:pointer;overflow-wrap:anywhere;
+}
+.kanban-card-title:hover{color:var(--green)}
+.kanban-tags{display:flex;flex-wrap:wrap;gap:4px;font-size:.69rem}
+.kanban-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-top:6px;border-top:1px solid var(--line-soft);font-size:.71rem;color:var(--muted);
+}
+
+.draft-box{display:grid;gap:10px}
+.draft-box textarea{min-height:240px;font-family:var(--font);line-height:1.58;font-size:.82rem}
+
+@media(max-width:960px){
+  .cashflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  dialog.drawer{width:100vw;border-left:0}
+  .hub-header-card{padding:13px 14px}
+  .cashflow-card{padding:13px 14px}
+  .cashflow-grid{grid-template-columns:1fr}
+}
 @media print{
   .mobile-dock,.cloud-bar,.cloud-menu-wrap{display:none!important}
 }
@@ -1429,7 +1564,7 @@ function buildInvoiceHtml(inv){
     '<div class="bar"><button onclick="window.print()">打印 / 另存为 PDF</button></div>'+
     '<div class="sheet">'+
       '<div style="text-align:center;margin-bottom:10px"><img src="'+workflowModule.BRAND_LOGO_FULL+'" alt="Thousand Islands Arch" style="height:86px;width:auto;object-fit:contain"></div>'+
-      '<h1>Tax Invoice # &nbsp;'+escH(inv.number)+'</h1>'+
+      '<h1>'+(inv.includeGst?'Tax Invoice #':'Invoice #')+' &nbsp;'+escH(inv.number)+'</h1>'+
       '<table class="meta">'+
         '<tr><td style="width:52%;color:#595959">To '+escH(inv.clientName)+'</td><td style="width:48%">Invoice Date: '+escH(formatNzLongDate(inv.invoiceDate))+'</td></tr>'+
         '<tr><td></td><td><b>Due Date: '+escH(formatNzLongDate(inv.dueDate))+'</b></td></tr>'+
@@ -1484,7 +1619,7 @@ function invoiceDocx(inv){
   ).join('');
 
   const tbl='<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/></w:tblPr>'+
-    '<w:tr>'+tc(pRun('Tax Invoice #  '+inv.number,{align:'center',bold:true,color:'28403D',sz:32,after:200}),9638,{span:4})+'</w:tr>'+
+    '<w:tr>'+tc(pRun((inv.includeGst?'Tax Invoice #  ':'Invoice #  ')+inv.number,{align:'center',bold:true,color:'28403D',sz:32,after:200}),9638,{span:4})+'</w:tr>'+
     '<w:tr>'+tc(pRun('To '+inv.clientName,{color:'595959'}),5800,{span:2})+tc(pRun('Invoice Date: '+formatNzLongDate(inv.invoiceDate)+'\nDue Date: '+formatNzLongDate(inv.dueDate),{bold:false}),3838,{span:2})+'</w:tr>'+
     '<w:tr>'+tc(pRun('Customer Name',{bold:true,color:'28403D',after:40})+pRun(inv.clientName,{bold:true,after:180}),5800,{span:2})+
              tc(pRun(inv.companyName,{after:40})+pRun(inv.companyEmail+(inv.gstNumber?'\nGST No: '+inv.gstNumber:''),{bold:true,after:180}),3838,{span:2})+'</w:tr>'+
@@ -2358,7 +2493,7 @@ const quoteDraft = {
   feePct: 6.5,
   fixedFee: 35000,
   hourlyRate: 185,
-  includeGst: true,
+  includeGst: false,
   discounts: { single_storey:false, no_split:false, flat_site:false, no_subdiv:false, std_pkg:false, dup_unit:false, no_tender:false, no_ca:false },
   customDiscountPct: 0,
   stages: defaultQuoteStages()
@@ -2421,7 +2556,7 @@ function calcAdnzQuote(){
 }
 
 const paths={
- logo:'<path d="M3 18 9 6l4 8 3-5 5 9M3 21h18"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',project:'<path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18m-11 0v2h4v-2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a6 6 0 0 0-4-5"/>',folder:'<path d="M3 19V5h6l2 2h10v12H3Z"/>',flag:'<path d="M5 21V4m0 1c4-4 10 4 15 0v10c-5 4-11-4-15 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',shield:'<path d="M12 22s-8-3.5-8-10V5l8-3 8 3v7c0 6.5-8 10-8 10Z"/><path d="m9 12 2 2 4-4"/>',split:'<path d="M4 12h6m0 0 5-6h5m-10 6 5 6h5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/>',download:'<path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chevron:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 6h18m-15 6h12m-8 6h4"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/>',alert:'<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>',file:'<path d="M13 3H5v18h14V9Zm0 0v6h6M8 13h8m-8 4h6"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/>',edit:'<path d="m14 6 4 4M4 20l4-1L20 7l-4-4L4 15v5Z"/>',link:'<path d="M10 14l4-4m-7 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(2 0) scale(.85 1)"/>',play:'<path d="m8 5 12 7-12 7V5Z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8m2-14v6h-6"/>',trash:'<path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',cloud:'<path d="M17.5 19H7a5 5 0 0 1-.5-9.98A7 7 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',receipt:'<path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4M2 10h20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/>',panelLeft:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',arrowRight:'<path d="M5 12h14m-6-6 6 6-6 6"/>'
+ logo:'<path d="M3 18 9 6l4 8 3-5 5 9M3 21h18"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',project:'<path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18m-11 0v2h4v-2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a6 6 0 0 0-4-5"/>',folder:'<path d="M3 19V5h6l2 2h10v12H3Z"/>',flag:'<path d="M5 21V4m0 1c4-4 10 4 15 0v10c-5 4-11-4-15 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',shield:'<path d="M12 22s-8-3.5-8-10V5l8-3 8 3v7c0 6.5-8 10-8 10Z"/><path d="m9 12 2 2 4-4"/>',split:'<path d="M4 12h6m0 0 5-6h5m-10 6 5 6h5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/>',download:'<path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chevron:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 6h18m-15 6h12m-8 6h4"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/>',alert:'<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>',file:'<path d="M13 3H5v18h14V9Zm0 0v6h6M8 13h8m-8 4h6"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/>',edit:'<path d="m14 6 4 4M4 20l4-1L20 7l-4-4L4 15v5Z"/>',link:'<path d="M10 14l4-4m-7 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(2 0) scale(.85 1)"/>',play:'<path d="m8 5 12 7-12 7V5Z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8m2-14v6h-6"/>',trash:'<path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',cloud:'<path d="M17.5 19H7a5 5 0 0 1-.5-9.98A7 7 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',receipt:'<path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/>',wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4M2 10h20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/>',panelLeft:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',arrowRight:'<path d="M5 12h14m-6-6 6 6-6 6"/>',calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',kanban:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/>'
 };
 const icon=(name,size=19)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.file)+'</svg>';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2455,12 +2590,18 @@ const nav=[
 ];
 let state=emptyState(), revision=0, connected=false, busy=false, activeForm=null, draftImport=null, modalOpener=null, pendingConfirm=null;
 const timerElapsed=t=>!t?0:Math.max(0,(t.accumulated||0)+(t.paused?0:Math.floor((Date.now()-t.started)/1000)));
-const ui={page:'home',project:'',filters:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false,railCollapsed:false,cloudMenu:false,flowMetric:'hours',homeQuery:''};
+const ui={page:'home',project:'',filters:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false,railCollapsed:false,cloudMenu:false,flowMetric:'hours',homeQuery:'',hubTab:'overview',regView:'table',cfBasis:'payments'};
 const validPage=()=>nav.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'home';
 ui.page=validPage();
 window.addEventListener('hashchange',()=>{ui.page=validPage();render();});
-let toastTimer;
-function notify(message,failure=false){toast.innerHTML=icon(failure?'alert':'check',19)+'<span>'+esc(message)+'</span>';toast.className=failure?'shown error':'shown';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.className='',4200);}
+let toastTimer, pendingUndo=null;
+function notify(message,failure=false,undoOpt=null){
+  pendingUndo = undoOpt?.onUndo || null;
+  toast.innerHTML = icon(failure?'alert':'check',18)+'<span>'+esc(message)+'</span>'+(pendingUndo?'<button type="button" class="toast-undo" data-action="toast-undo">'+esc(undoOpt.label||'撤销')+'</button>':'');
+  toast.className = failure ? 'shown error' : 'shown';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ toast.className=''; pendingUndo=null; }, pendingUndo ? 6000 : 4200);
+}
 async function api(route,init){
   if(local)return localRequest(route,init);
   const response=await fetch(route,init), payload=await response.json();
@@ -2547,6 +2688,188 @@ function pendingInboxItems(){
   }
   const emails = (cloudInbox.emails || []).filter(em => em && em.id && !ack.has(em.id));
   return { driveNew, driveUpdates, emails, total: driveNew.length + driveUpdates.length + emails.length };
+}
+
+
+/* ==================== STUDIO OS v4: NZ STATUTORY CLOCK, CALENDAR, EMAIL DRAFTS & DRAWER ==================== */
+const NZ_AUCKLAND_HOLIDAYS = new Set([
+  '2025-01-01','2025-01-02','2025-01-27','2025-02-06','2025-04-18','2025-04-21','2025-04-25','2025-06-02','2025-06-20','2025-10-27','2025-12-25','2025-12-26',
+  '2026-01-01','2026-01-02','2026-01-26','2026-02-06','2026-04-03','2026-04-06','2026-04-27','2026-06-01','2026-07-10','2026-10-26','2026-12-25','2026-12-28',
+  '2027-01-01','2027-01-04','2027-02-01','2027-02-08','2027-03-26','2027-03-29','2027-04-26','2027-06-07','2027-06-25','2027-10-25','2027-12-27','2027-12-28',
+  '2028-01-03','2028-01-04','2028-01-31','2028-02-07','2028-04-14','2028-04-17','2028-04-25','2028-06-05','2028-07-14','2028-10-23','2028-12-25','2028-12-26'
+]);
+function isNzBuildingActWorkingDay(isoDate){
+  const d = new Date(isoDate + 'T00:00:00Z');
+  if(Number.isNaN(d.getTime())) return false;
+  const dow = d.getUTCDay();
+  if(dow === 0 || dow === 6) return false;
+  const m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  if((m === 12 && day >= 20) || (m === 1 && day <= 10)) return false;
+  if(NZ_AUCKLAND_HOLIDAYS.has(isoDate)) return false;
+  return true;
+}
+function nzWorkingDaysBetween(startIso, endIso=nowDay()){
+  if(!startIso || !endIso || endIso < startIso) return 0;
+  let cur = Date.parse(startIso + 'T00:00:00Z');
+  const end = Date.parse(endIso + 'T00:00:00Z');
+  let count = 0, guard = 0;
+  while(cur < end && guard < 1500){
+    cur += 86400000; guard++;
+    const iso = new Date(cur).toISOString().slice(0,10);
+    if(isNzBuildingActWorkingDay(iso)) count++;
+  }
+  return count;
+}
+function computeStatutoryClock(p){
+  if(!p) return null;
+  const st = p.stage || '';
+  const inCouncil = ['Council Pending / Vetting','Council In Process','Council RFI response'].includes(st);
+  const lodged = p.lodgedDate || (inCouncil ? (p.stageUpdatedAt || '') : '');
+  if(!lodged || !inCouncil) return null;
+  const today = nowDay();
+  const isRfi = st === 'Council RFI response';
+  const pausedHistory = Math.max(0, Number(p.clockPausedDays)||0);
+  const pausedAt = isRfi ? (p.clockPausedAt || p.stageUpdatedAt || today) : '';
+  const currentPause = (isRfi && pausedAt) ? nzWorkingDaysBetween(pausedAt, today) : 0;
+  const totalElapsed = nzWorkingDaysBetween(lodged, today);
+  const used = Math.max(0, totalElapsed - pausedHistory - currentPause);
+  const limit = 20;
+  if(isRfi){
+    return { mode:'paused', used, limit, currentPause, label:'RFI 暂停第 '+currentPause+' 工作日（已用 '+used+'/'+limit+'）', cls:'paused' };
+  }
+  const cls = used > limit ? 'over' : used >= 16 ? 'warn' : 'ok';
+  const prefix = st.includes('Pending') ? 'Vetting' : 'Council 审理';
+  return { mode:'running', used, limit, currentPause:0, label:prefix+' 第 '+used+'/'+limit+' 工作日', cls };
+}
+function clockBadgeHtml(p){
+  const c = computeStatutoryClock(p);
+  if(!c) return '';
+  return '<span class="clock-pill '+c.cls+'" title="按 NZ Building Act 2004 s7 自动剔除周末、奥克兰公共假期及 12/20–1/10 法定排除期">'+icon('clock',12)+' '+esc(c.label)+'</span>';
+}
+
+function downloadIcsEvent({ title, date, desc='' }){
+  if(!date){ notify('该事项尚未设置日期，请先填写日期。', true); return; }
+  const ymd = date.replace(/-/g,'');
+  const nextD = layoutDay(date, 1).replace(/-/g,'');
+  const escIcs = s => String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Thousand Islands Arch//Studio OS//EN',
+    'BEGIN:VEVENT',
+    'UID:tia-'+Date.now()+'@thousandislands.nz',
+    'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    'DTSTART;VALUE=DATE:'+ymd,
+    'DTEND;VALUE=DATE:'+nextD,
+    'SUMMARY:'+escIcs(title),
+    'DESCRIPTION:'+escIcs(desc),
+    'BEGIN:VALARM',
+    'TRIGGER:-P1D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Reminder',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  download(new Blob([ics],{type:'text/calendar;charset=utf-8'}), (title.replace(/[^a-zA-Z0-9\u4e00-\u9fff]+/g,'_').slice(0,36)||'Reminder')+'_'+ymd+'.ics');
+}
+async function syncOrDownloadCalendar({ title, date, desc='' }){
+  if(!date){ notify('请先设置到期日或跟进日期。', true); return; }
+  const cfg = getCloudConfig();
+  if(cfg.url && cfg.token){
+    try{
+      const resp = await cloudFetchPost({ action:'create_calendar_event', title, date, description:desc });
+      if(resp.ok){ notify('📅 已直接同步至您的 Google Calendar：'+title+'（'+date+'）'); return; }
+    }catch(_){}
+  }
+  downloadIcsEvent({ title, date, desc });
+  notify('📅 已生成日历文件 (.ics)，双击即可导入手机/电脑日历！');
+}
+
+function drawer(title, sub, body, { footer='' }={}){
+  if(!modal.querySelector('dialog')) modalOpener = document.activeElement;
+  modal.innerHTML = '<dialog class="drawer" aria-labelledby="dialog-title"><div class="modal-head"><div><h2 id="dialog-title">'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div><button type="button" class="icon-button" data-action="close" aria-label="关闭">'+icon('close')+'</button></div><div class="modal-body">'+body+'</div>'+(footer?'<footer>'+footer+'</footer>':'')+'</dialog>';
+  const dlg = modal.querySelector('dialog');
+  dlg.showModal();
+  dlg.addEventListener('cancel', e=>{ e.preventDefault(); close(); });
+  dlg.addEventListener('click', e=>{
+    if(e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  });
+}
+
+let activeEmailDraft = null;
+function buildEnglishEmailTemplate(kind, ctx={}){
+  const comp = state.company || defaultCompany();
+  const sig = 'Kind regards,\n' + (comp.name || 'THOUSAND ISLANDS ARCH LIMITED') + (comp.email ? '\n' + comp.email : '');
+  if(kind === 'consultant'){
+    const p = ctx.project;
+    const ref = [p?.bc, p?.rc].filter(Boolean).join(' / ');
+    return {
+      title: '催顾问英文邮件草稿（Consultant Chase）',
+      to: ctx.to || '',
+      subject: 'Follow-up: ' + (ctx.discipline || 'Consultant') + ' Documentation – ' + (p?.address || p?.name || 'Project') + (ref ? ' ('+ref+')' : ''),
+      body: 'Hi ' + (ctx.contact || 'Team') + ',\n\n' +
+        'Hope you are well. Following up regarding ' + (p?.address || p?.name || 'the project') + (ref ? ' (' + ref + ')' : '') + '.\n\n' +
+        'Could you please provide an update on the following outstanding item(s):\n' +
+        '• Item: ' + (ctx.itemTitle || 'Consultant documentation') + '\n' +
+        (ctx.deliverable ? '• Required Deliverable: ' + ctx.deliverable + '\n' : '') +
+        (ctx.due ? '• Target Date: ' + ctx.due + '\n' : '') + '\n' +
+        'Please let us know if you need any updated architectural drawings or further clarification from our side to close this out.\n\n' + sig
+    };
+  }
+  if(kind === 'invoice_chase'){
+    const inv = ctx.invoice;
+    const overdueDays = inv?.dueDate && inv.dueDate < nowDay() ? Math.round((Date.parse(nowDay()+'T00:00:00Z') - Date.parse(inv.dueDate+'T00:00:00Z'))/86400000) : 0;
+    return {
+      title: '礼貌催款英文邮件草稿（Invoice Reminder）',
+      to: inv?.clientEmail || '',
+      subject: 'Friendly Reminder: Invoice #' + (inv?.number||'') + (inv?.projectAddress ? ' – ' + inv.projectAddress : ''),
+      body: 'Hi ' + (inv?.clientName || 'there') + ',\n\n' +
+        'Hope you are having a great week.\n\n' +
+        'This is a friendly reminder regarding Invoice #' + (inv?.number||'') +
+        (inv?.projectAddress ? ' for ' + inv.projectAddress : '') +
+        ', which was due on ' + formatNzLongDate(inv?.dueDate) + (overdueDays ? ' (' + overdueDays + ' days ago)' : '') + '.\n\n' +
+        '• Amount Due: ' + formatNzdDollar(inv?.total||0) + (inv?.includeGst ? ' (incl. GST)' : ' (No GST applicable)') + '\n' +
+        '• Reference: ' + (inv?.number||'') + '\n' +
+        '• Account: ' + (inv?.companyName||comp.name) + ' · ' + (inv?.bankName||comp.bankName) + ' ' + (inv?.bankAccount||comp.bankAccount) + '\n\n' +
+        'If you have already arranged payment, please disregard this message. Otherwise, we would greatly appreciate payment at your earliest convenience.\n\n' + sig
+    };
+  }
+  const p = ctx.project;
+  const clk = computeStatutoryClock(p);
+  const openR = state.records.filter(r=>r.project===p?.id && !isClosed(r));
+  const openF = state.followups.filter(f=>f.project===p?.id && openFollowup(f)).sort(orderFollowups);
+  const nextItems = [...openF.slice(0,3).map(f=>'• ' + f.title + (f.deadline?' (Target: '+f.deadline+')':'')), ...openR.slice(0,2).map(r=>'• ' + r.title)].slice(0,4);
+  const clientEmail = (String(p?.clientContact||'').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[''])[0];
+  return {
+    title: '业主进度周报英文邮件草稿（Client Weekly Update）',
+    to: clientEmail,
+    subject: 'Project Progress Update – ' + (p?.address || p?.name || 'Project') + ' (' + nowDay() + ')',
+    body: 'Hi ' + (p?.client || 'there') + ',\n\n' +
+      'Here is a quick progress update for ' + (p?.address || p?.name || 'your project') + ':\n\n' +
+      '• Current Stage: ' + (p?.stage || 'In Progress') + (p?.bc ? ' (BC: '+p.bc+')' : '') + (p?.rc ? ' (RC: '+p.rc+')' : '') + '\n' +
+      (clk ? '• Council Statutory Clock: ' + clk.label + '\n' : '') +
+      (p?.stageAutoReason ? '• Latest Status Note: ' + p.stageAutoReason + '\n' : '') + '\n' +
+      (nextItems.length ? 'Current Focus / Next Steps:\n' + nextItems.join('\n') + '\n\n' : '') +
+      'Please feel free to reply or call if you have any questions.\n\n' + sig
+  };
+}
+function openEmailDraftDrawer(kind, ctx={}){
+  const tpl = buildEnglishEmailTemplate(kind, ctx);
+  activeEmailDraft = { ...tpl };
+  const body = '<div class="draft-box">'+
+    field('收件人邮箱 (To)', input('draftTo', tpl.to, 'name@example.co.nz'))+
+    field('邮件主题 (Subject)', input('draftSubject', tpl.subject, 'Subject'))+
+    field('英文正文（可直接微调）', area('draftBody', tpl.body, '', 'rows="12"'))+
+    '<div class="inline-actions" style="margin-top:4px">'+
+      button('一键复制全文','draft-copy','copy','primary')+
+      button('用本机邮件打开','draft-mailto','mail','secondary')+
+      (cloudStatus.configured ? button('直存 Gmail 草稿箱','draft-save-gmail','cloud','secondary') : '')+
+    '</div>'+
+  '</div>';
+  drawer(esc(tpl.title), '自动带入项目地址、审批编号与最新进度，发送前可自由微调', body);
 }
 
 function render(){
@@ -2773,9 +3096,102 @@ function renderCommandResults(q){
   ).join('');
 }
 
+
+const HUB_STEPS = [
+  { key:'concept', label:'方案设计', stage:'方案设计', match:['方案设计','待确认','项目行政'] },
+  { key:'dd', label:'深化施工图', stage:'深化与施工图', match:['深化与施工图'] },
+  { key:'presub', label:'BC/RC 准备', stage:'BC 递交前审图', match:['BC 递交前审图','RC 递交前审图','Lodgement pack'] },
+  { key:'pending', label:'Pending', stage:'Council Pending / Vetting', match:['Council Pending / Vetting'] },
+  { key:'process', label:'In Process', stage:'Council In Process', match:['Council In Process'] },
+  { key:'rfi', label:'RFI 补件', stage:'Council RFI response', match:['Council RFI response'], isRfi:true },
+  { key:'granted', label:'已获批 / 施工', stage:'Consent Granted / Approved', match:['Consent Granted / Approved','Construction issue','Site inspection follow-up','施工配合'] },
+  { key:'ccc', label:'CCC 完工', stage:'项目已完成 (CCC Issued)', match:['项目已完成 (CCC Issued)'] }
+];
+function renderProjectHub(p){
+  const pRecords = state.records.filter(r=>r.project===p.id);
+  const openR = pRecords.filter(r=>!isClosed(r));
+  const pFollows = state.followups.filter(f=>f.project===p.id).sort(orderFollowups);
+  const pEmails = (cloudInbox.emails||[]).filter(em=>matchEmailToProject(em, p));
+  const pEntries = state.entries.filter(e=>e.project===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+  const pInvoices = (state.invoices||[]).filter(i=>i.project===p.id).sort((a,b)=>(b.created||0)-(a.created||0));
+  const pExpenses = (state.expenses||[]).filter(ex=>ex.project===p.id).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const locked = Boolean(p.stageLocked);
+  const curIdx = Math.max(0, HUB_STEPS.findIndex(s=>s.match.includes(p.stage||U)));
+  const unbilled = billingTotal(pEntries.filter(e=>!e.invoice));
+  const tab = ui.hubTab || 'overview';
+
+  const stepperHtml = '<div class="stepper-wrap"><div class="stepper">'+
+    HUB_STEPS.map((st, idx)=>{
+      const cls = (idx < curIdx ? 'done' : idx === curIdx ? 'current' : '') + (st.isRfi ? ' rfi' : '');
+      return '<button type="button" class="step-node '+cls+'" data-action="hub-set-stage" data-id="'+attr(p.id+'|'+st.stage)+'" title="点击直接切换项目阶段为「'+esc(st.stage)+'」"><span class="s-bar"></span><span class="s-lbl">'+(idx+1)+'. '+esc(st.label)+'</span></button>';
+    }).join('')+
+  '</div></div>';
+
+  const headerCard = '<section class="hub-header-card">'+
+    '<div class="hub-top"><div style="min-width:0;flex:1"><div class="hub-title-row"><h1>'+esc(p.name)+'</h1>'+clockBadgeHtml(p)+'<button type="button" class="lock-btn '+(locked?'locked':'auto')+'" data-action="toggle-stage-lock" data-id="'+attr(p.id)+'">'+icon(locked?'lock':'cloud',13)+(locked?'手动锁定':'自动追踪')+'</button></div>'+
+    '<div class="hub-meta"><span>地址 <b>'+val(p.address)+'</b></span><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span>'+(p.lodgedDate?'<span>递交日 <b>'+esc(p.lodgedDate)+'</b></span>':'')+'</div></div>'+
+    '<div class="actions">'+
+      (safeLink(p.projectLink)?'<a class="btn secondary" href="'+attr(p.projectLink)+'" target="_blank" rel="noopener noreferrer">'+icon('folder',15)+'Drive 目录</a>':'')+
+      button('业主周报草稿','draft-client-update','mail','secondary',p.id)+
+      button('开票','project-invoice','receipt','secondary',p.id)+
+      button('编辑项目','edit-project','edit','primary',p.id)+
+    '</div></div>'+
+    stepperHtml+
+    '<div class="hub-status-bar"><span>'+(p.stageAutoReason ? (locked?'上次自动记录：':'最新进度依据：')+esc(p.stageAutoReason) : '点击上方任意里程碑节点即可快速更新项目阶段（手动切换后将自动锁定）')+'</span>'+button('← 返回全部项目总览','clear-project-scope','','text')+'</div>'+
+  '</section>';
+
+  const tabsDef = [
+    ['overview','概览与预算',0],
+    ['rfi','审图与 RFI',openR.length],
+    ['emails','相关邮件',pEmails.length],
+    ['followups','跟进与顾问',pFollows.filter(openFollowup).length],
+    ['finance','工时与开票',pInvoices.length],
+    ['expenses','相关支出',pExpenses.length]
+  ];
+  const tabsHtml = '<div class="hub-tabs" role="tablist">'+
+    tabsDef.map(([k,l,c])=>'<button type="button" class="hub-tab'+(tab===k?' active':'')+'" data-action="set-hub-tab" data-id="'+k+'">'+esc(l)+(c?'<span class="cnt">'+c+'</span>':'')+'</button>').join('')+
+  '</div>';
+
+  let tabBody = '';
+  if(tab === 'overview'){
+    const invSum = pInvoices.reduce((n,x)=>n+Number(x.total||0), 0);
+    const expSum = pExpenses.reduce((n,x)=>n+Number(x.amount||0), 0);
+    const kpis = '<section class="kpi-strip">'+
+      '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot orange"></span>未关闭审图 / RFI</div><div class="kpi-val">'+openR.length+'</div><div class="kpi-sub">高风险 '+openR.filter(r=>r.risk==='高').length+' · 逾期 '+openR.filter(overdue).length+'</div></div><div class="kpi-foot"><span>共 '+pRecords.length+' 条记录</span><button type="button" class="kpi-link" data-action="set-hub-tab" data-id="rfi">查看审图 →</button></div></div>'+
+      '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot amber"></span>待办跟进 & 邮件</div><div class="kpi-val">'+pFollows.filter(openFollowup).length+'</div><div class="kpi-sub">关联邮件 '+pEmails.length+' 封</div></div><div class="kpi-foot"><span>点击切换查看</span><button type="button" class="kpi-link" data-action="set-hub-tab" data-id="emails">看邮件 →</button></div></div>'+
+      '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot blue"></span>未开票工时</div><div class="kpi-val">'+formatHours(unbilled.seconds)+' <small style="font-size:.85rem;color:var(--muted)">h</small></div><div class="kpi-sub">已开票 '+esc(formatNzdDollar(invSum))+'</div></div><div class="kpi-foot"><span>共 '+pInvoices.length+' 张发票</span><button type="button" class="kpi-link" data-action="set-hub-tab" data-id="finance">看开票 →</button></div></div>'+
+      '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot green"></span>项目关联支出</div><div class="kpi-val">'+esc(formatNzdDollar(expSum))+'</div><div class="kpi-sub">共 '+pExpenses.length+' 笔费用记录</div></div><div class="kpi-foot"><span>自动计入年底报税</span><button type="button" class="kpi-link" data-action="set-hub-tab" data-id="expenses">看支出 →</button></div></div>'+
+    '</section>';
+    tabBody = kpis + budgetSummary(p) + (p.notes ? section('项目摘要与备注','', '<p class="project-note" style="padding:16px 20px">'+esc(p.notes)+'</p>') : '');
+  } else if(tab === 'rfi'){
+    tabBody = section('本项目审图与 RFI（'+pRecords.length+'）','点击事项标题在右侧抽屉查看完整详情',recordTable(pRecords),
+      '<div class="actions">'+button('导入意见','intake','upload','secondary')+button('新建审图项','new-record','plus','primary')+'</div>');
+  } else if(tab === 'emails'){
+    tabBody = section('本项目关联邮件（'+pEmails.length+'）','点击任意邮件在右侧滑出抽屉阅读全文',
+      pEmails.length ? '<div class="inbox-grid">'+pEmails.map(em=>'<article class="inbox-card"><div class="inbox-head"><div><h3><button type="button" class="inbox-subject-btn" data-action="view-email" data-id="'+attr(em.id)+'">'+esc(em.subject)+'</button></h3><div class="inbox-meta"><span class="pill '+(em.category==='Council RFI'?'red':em.isCouncil?'amber':'blue')+'">'+esc(em.category)+'</span><span>'+esc(em.date)+'</span><span>'+esc(em.from)+'</span></div></div><a class="text-link" href="'+attr(em.gmailUrl)+'" target="_blank" rel="noopener noreferrer">在 Gmail 打开</a></div><div class="inbox-snippet" data-action="view-email" data-id="'+attr(em.id)+'" style="cursor:pointer">'+esc(em.snippet)+'</div><div class="inbox-foot">'+button('查看全文','view-email','mail','secondary',em.id)+button('转为跟进','email-to-followup','flag','secondary',em.id)+button('送入 RFI 拆条','email-to-rfi','split','secondary',em.id)+'</div></article>').join('')+'</div>' : empty('mail','暂无已匹配的本项目邮件','点击右上角云端胶囊 →「扫描 Drive 与邮件」即可抓取。'));
+  } else if(tab === 'followups'){
+    const assigns = pRecords.flatMap(r=>(r.assignments||[]).map(a=>({r,a})));
+    const aHtml = assigns.length ? '<div class="table-wrap"><table><thead><tr><th>审图事项</th><th>顾问专业 / 联系人</th><th>进度</th><th>截止</th><th>所需资料</th><th>操作</th></tr></thead><tbody>'+
+      assigns.map(({r,a})=>'<tr><td><button type="button" class="record-link" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button></td><td>'+val(a.discipline)+'<small>'+val(a.name)+'</small></td><td>'+pill(a.status)+'</td><td>'+val(a.due)+'</td><td>'+val(a.deliverable)+'</td><td>'+button('催顾问草稿','draft-consultant','mail','text',r.id+'|'+a.discipline)+'</td></tr>').join('')+'</tbody></table></div>' : '<p class="queue-empty" style="padding:14px 20px">暂无顾问分派。</p>';
+    tabBody = section('项目跟进待办（'+pFollows.length+'）','',followupTable(pFollows),button('新建跟进','new-followup','plus','primary')) +
+      section('顾问分派与催件（'+assigns.length+'）','一键生成地道英文催顾问邮件草稿',aHtml);
+  } else if(tab === 'finance'){
+    tabBody = section('本项目 Invoice（'+pInvoices.length+'）','',renderInvoiceTableHtml(pInvoices),button('生成 Invoice','project-invoice','receipt','primary',p.id)) +
+      section('本项目工时记录（'+pEntries.length+'）','未开票 '+formatHours(unbilled.seconds)+' hr',
+        pEntries.length ? '<div class="table-wrap"><table><thead><tr><th>日期</th><th>工作事项</th><th>工时</th><th>Invoice</th></tr></thead><tbody>'+pEntries.map(e=>'<tr><td>'+esc(e.date)+'</td><td><button type="button" class="record-link" data-action="edit-time" data-id="'+attr(e.id)+'">'+esc(e.task)+'</button></td><td>'+formatHours(e.seconds)+' h</td><td>'+val(e.invoice)+'</td></tr>').join('')+'</tbody></table></div>' : empty('clock','暂无本项目工时','点击新建或开始计时。',button('记工时','new-time','plus','secondary')),
+        button('手动记工时','new-time','plus','secondary'));
+  } else if(tab === 'expenses'){
+    tabBody = section('本项目关联支出（'+pExpenses.length+'）','',
+      pExpenses.length ? '<div class="table-wrap"><table><thead><tr><th>日期</th><th>商家 / 摘要</th><th>科目</th><th>金额</th><th>状态</th></tr></thead><tbody>'+pExpenses.map(ex=>'<tr><td>'+esc(ex.date)+'</td><td><button type="button" class="record-link" data-action="edit-expense" data-id="'+attr(ex.id)+'">'+esc(ex.vendor)+'</button><small>'+esc(ex.desc||'')+'</small></td><td><small>'+esc(ex.category)+'</small></td><td><strong>'+esc(formatNzdDollar(ex.amount||0))+'</strong></td><td>'+esc(ex.payStatus)+'</td></tr>').join('')+'</tbody></table></div>' : empty('wallet','暂无关联到本项目的支出','记账或拍发票时选择该项目即可自动汇总至此。',button('拍发票记一笔','new-expense','camera','primary')),
+      button('记一笔支出','new-expense','camera','primary'));
+  }
+  return headerCard + tabsHtml + tabBody;
+}
+
 function home(){
   const rows=scope(), open=rows.filter(r=>!isClosed(r));
   const chosen=projectBy(ui.project);
+  if(chosen) return renderProjectHub(chosen);
   const allProjs = projects();
   const pendInbox = pendingInboxItems();
   const pendingTime = billingTotal(state.entries.filter(entry=>(!ui.project||entry.project===ui.project)&&!entry.invoice));
@@ -2873,7 +3289,8 @@ function home(){
     const pm = stageMeta(p.stage);
     const locked = Boolean(p.stageLocked);
     const progHtml = '<div class="prog-wrap"><div class="prog-head"><div class="stage-inline-ctl"><select class="stage-select" data-project-stage="'+attr(p.id)+'" aria-label="调整项目进度">'+options([U,...workStages], p.stage||U)+'</select><button type="button" class="lock-btn '+(locked?'locked':'auto')+'" data-action="toggle-stage-lock" data-id="'+attr(p.id)+'" title="'+(locked?'当前为手动锁定进度，点击恢复邮件/Drive 自动追踪':'当前自动追踪邮件与 Drive 进度，点击手动锁定')+'">'+icon(locked?'lock':'cloud',13)+(locked?'手动锁定':'自动追踪')+'</button></div><strong>'+pm.pct+'%</strong></div><div class="prog-bar"><div class="prog-fill '+pm.color+'" style="width:'+pm.pct+'%"></div></div>'+(p.stageAutoReason?'<div class="prog-reason">'+(locked?'上次自动记录：':'最新依据：')+esc(p.stageAutoReason)+'</div>':'')+'</div>';
-    return '<article class="project-card"><div class="project-name"><span class="template-icon">'+icon('project',18)+'</span><div><h3>'+esc(p.name)+'</h3><p>'+val(p.address)+'</p></div></div>'+progHtml+'<div class="project-meta"><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span><span>下一截止 <b>'+val(due)+'</b></span></div><p class="project-note">'+val(p.notes)+'</p>'+
+    const clkPill = clockBadgeHtml(p);
+    return '<article class="project-card"><div class="project-name"><span class="template-icon">'+icon('project',18)+'</span><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3>'+esc(p.name)+'</h3>'+clkPill+'</div><p>'+val(p.address)+'</p></div></div>'+progHtml+'<div class="project-meta"><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span><span>下一截止 <b>'+val(due)+'</b></span></div><p class="project-note">'+val(p.notes)+'</p>'+
       (chosen&&p.clientContact?'<p class="project-note">客户联系方式 '+esc(p.clientContact)+'</p>':'')+
       (chosen&&safeLink(p.projectLink)?'<p class="project-note">'+emailAnchor(p.projectLink,'打开项目文件链接')+'</p>':'')+
       (next?'<div class="project-next"><span>下一步</span><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(next.id)+'">'+esc(next.title)+'</button><small>'+val(nextDate(next))+'</small></div>':'')+
@@ -2932,7 +3349,7 @@ function followupTable(items){
       [projectName(item.project),item.kind,item.stage===U?'':item.stage].filter(Boolean).map(esc).join(' · ')+'</small></td><td>'+val(item.contact)+(item.contactType?'<small>'+esc(item.contactType)+'</small>':'')+'</td><td>'+followupPill(item.status)+
       (item.kind==='额外服务'?'<small>'+val(item.approval)+(item.fee!=null?' · '+esc(money(item.fee)):'')+(item.invoice?' · '+esc(item.invoice):'')+'</small>':'')+'</td><td class="'+(openFollowup(item)&&item.followAt&&item.followAt<today?'attention':'')+'">'+val(item.followAt)+'</td>'+
       '<td class="'+(openFollowup(item)&&item.deadline&&item.deadline<today?'attention':'')+'">'+val(item.deadline)+'</td><td>'+ (emailAnchor(item.emailUrl)||(item.emailText||item.emailSubject?'已记录':'—'))+'</td><td>'+
-      '<div class="row-actions">'+button(openFollowup(item)?'完成':'重新打开','toggle-followup','','text',item.id)+button('删除','delete-followup','trash','danger-text',item.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
+      '<div class="row-actions">'+(nextDate(item)?button('日历','cal-followup','calendar','text',item.id):'')+button(openFollowup(item)?'完成':'重新打开','toggle-followup','','text',item.id)+button('删除','delete-followup','trash','danger-text',item.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
 }
 function followups(){
   const f=ui.follow, today=nowDay();
@@ -2993,10 +3410,38 @@ function recordTable(items){
   return '<div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>NZBC / 标准</th><th>图号 / Revision</th><th>责任人 / 顾问</th><th>风险</th><th>状态</th><th>截止</th><th><span class="sr">操作</span></th></tr></thead><tbody>'+
     items.map(r=>'<tr><td><button class="record-link" type="button" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button><small>'+[r.reference,projectName(r.project),r.stage].filter(Boolean).map(esc).join(' · ')+'</small></td><td>'+val(r.clause)+'<small>'+val(r.standard)+'</small></td><td>'+val(r.drawing)+'<small>'+val(r.revision)+'</small></td><td>'+val(r.owner)+'<small>'+val((r.assignments||[]).map(a=>a.discipline))+'</small></td><td>'+pill(r.risk)+'</td><td><select class="inline-status '+tone(r.status)+'" data-quick-status="'+attr(r.id)+'" aria-label="快速更改状态">'+options(r.kind==='doc'?docStatuses:statuses,r.status)+'</select>'+(r.suggestion&&!r.suggestion.reviewed?'<small class="attention">'+REVIEW+'</small>':'')+'</td><td class="'+(overdue(r)?'attention':'')+'">'+val(r.due)+'</td><td><div class="row-actions">'+button('编辑','edit-record','edit','text',r.id)+button('删除','delete-record','trash','danger-text',r.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
 }
+const KANBAN_COLS = [
+  { key:'todo', label:'待确认 / 待启动', statuses:[U,'缺失','无需顾问'], nextStatus:'待顾问确认' },
+  { key:'consultant', label:'顾问处理中', statuses:['待顾问确认','已发顾问','待签字'], nextStatus:'已收到回复' },
+  { key:'drawing', label:'改图落实中', statuses:['已收到回复','已收到待核对','已落实图纸'], nextStatus:'待 Council 确认' },
+  { key:'council', label:'待 Council 确认', statuses:['待 Council 确认'], nextStatus:'已关闭' },
+  { key:'done', label:'已关闭 / 已核对', statuses:['已关闭','已核对','不适用'], nextStatus:'' }
+];
+function recordKanban(items){
+  if(!items.length) return empty('kanban','没有匹配的记录','调整筛选范围，或添加需跟进的事项。');
+  return '<div class="kanban-board">'+KANBAN_COLS.map(col=>{
+    const cards = items.filter(r=>col.statuses.includes(r.status||U));
+    return '<div class="kanban-col"><div class="kanban-col-head"><span>'+esc(col.label)+'</span><span class="pill neutral">'+cards.length+'</span></div>'+
+      (cards.length ? cards.map(r=>{
+        const riskDot = r.risk==='高'?'rose':r.risk==='中'?'amber':r.risk==='低'?'green':'gray';
+        const nextSt = r.kind==='doc' ? (col.key==='done'?'':'已核对') : col.nextStatus;
+        return '<article class="kanban-card">'+
+          '<button type="button" class="kanban-card-title" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button>'+
+          '<div class="kanban-tags"><span class="pill neutral" style="gap:4px"><span class="kpi-dot '+riskDot+'"></span>'+esc(r.risk||U)+'</span>'+(r.clause?'<span class="pill blue">'+esc(r.clause)+'</span>':'')+(r.drawing?'<span class="pill neutral">'+esc(r.drawing)+'</span>':'')+'</div>'+
+          '<div class="kanban-foot"><span class="'+(overdue(r)?'attention':'')+'">'+esc(r.due||projectName(r.project)||'')+'</span>'+(nextSt?button('推进 →','kanban-advance','','text',r.id+'|'+nextSt):'<span class="pill green">已完成</span>')+'</div>'+
+        '</article>';
+      }).join('') : '<p class="queue-empty" style="font-size:.73rem;text-align:center;padding:12px 4px">暂无卡片</p>')+
+    '</div>';
+  }).join('')+'</div>';
+}
 function registerView(page,title,desc,newLabel){
   const rows=filtered(page);
+  const isKanban = page==='register' && ui.regView==='kanban';
+  const viewSwitch = page==='register'
+    ? '<div class="seg-tabs" role="tablist"><button type="button" class="'+(isKanban?'':'active')+'" data-action="set-reg-view" data-id="table">列表</button><button type="button" class="'+(isKanban?'active':'')+'" data-action="set-reg-view" data-id="kanban">看板</button></div>'
+    : '';
   return shell(title,desc,button('导出','exports','download')+button('导入意见','intake','upload')+button(newLabel,'new-record','plus','primary'))+
-    section('行动与资料记录','当前范围 '+rows.length+' 条记录',filters(page)+recordTable(rows));
+    section('行动与资料记录','当前范围 '+rows.length+' 条记录 · 点击标题可在右侧抽屉查看详情',filters(page)+(isKanban?recordKanban(rows):recordTable(rows)),viewSwitch);
 }
 const register=()=>registerView('register','审图与 RFI','追踪 BC / RC 递交前审图、Council RFI 回复和关闭依据。','新建事项');
 const pack=()=>registerView('pack','Lodgement pack','按递交范围核对缺失、签字、revision 和证据。','新建资料项');
@@ -3014,7 +3459,7 @@ function teams(){
   for(const entry of items){const key=entry.a.name||U;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(entry);}
   return shell('顾问与责任人','按责任人查看分派、资料、顾问进度及截止日期。',button('导出','exports','download')+button('新建事项','new-record','plus','primary'))+
     section('顾问资料追踪',items.length+' 条分派', '<form id="team-filter" class="filters">'+control('顾问专业','team',[['','全部'],...disciplines],ui.team)+field('责任人或公司',input('owner',ui.owner,'搜索姓名或公司'))+'<button class="btn primary" type="submit">筛选</button></form>'+
-      (items.length?[...groups].map(([name,entries])=>'<div class="owner-group"><h3>'+val(name)+'</h3><div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>顾问专业</th><th>进度</th><th>截止</th><th>所需资料</th><th>证据</th></tr></thead><tbody>'+entries.map(({r,a})=>'<tr><td><button type="button" class="record-link" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button><small>'+val(projectName(r.project))+'</small></td><td>'+val(a.discipline)+'</td><td>'+pill(a.status)+'</td><td>'+val(a.due)+'</td><td>'+val(a.deliverable)+'</td><td>'+links(a.evidence)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''):empty('people','没有匹配的分派','在事项中记录顾问专业、联系人、交付资料与截止。')))+section('内部责任人','按设计责任人查看未关闭记录',owners.size?[...owners].map(([name,rows])=>'<div class="owner-group"><h3>'+val(name)+'</h3>'+recordTable(rows)+'</div>').join(''):empty('people','没有匹配的内部责任事项','在行动项中填写内部责任人。'))+section('分派待确认',awaiting.length+' 条尚需判断的未关闭事项',recordTable(awaiting));
+      (items.length?[...groups].map(([name,entries])=>'<div class="owner-group"><h3>'+val(name)+'</h3><div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>顾问专业</th><th>进度</th><th>截止</th><th>所需资料</th><th>证据 / 催件</th></tr></thead><tbody>'+entries.map(({r,a})=>'<tr><td><button type="button" class="record-link" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button><small>'+val(projectName(r.project))+'</small></td><td>'+val(a.discipline)+'</td><td>'+pill(a.status)+'</td><td>'+val(a.due)+'</td><td>'+val(a.deliverable)+'</td><td>'+links(a.evidence)+'<div style="margin-top:4px">'+button('催顾问草稿','draft-consultant','mail','text',r.id+'|'+a.discipline)+'</div></td></tr>').join('')+'</tbody></table></div></div>').join(''):empty('people','没有匹配的分派','在事项中记录顾问专业、联系人、交付资料与截止。')))+section('内部责任人','按设计责任人查看未关闭记录',owners.size?[...owners].map(([name,rows])=>'<div class="owner-group"><h3>'+val(name)+'</h3>'+recordTable(rows)+'</div>').join(''):empty('people','没有匹配的内部责任事项','在行动项中填写内部责任人。'))+section('分派待确认',awaiting.length+' 条尚需判断的未关闭事项',recordTable(awaiting));
 }
 function orderedTimeRange(t){
   if(t.from&&t.to&&t.from>t.to){[t.from,t.to]=[t.to,t.from];notify('起止日期已自动对调。');}
@@ -3230,10 +3675,17 @@ function expenses(){
   const catTotals = expenseCategoryTotals(list);
   const fyOpts = [['current','当前财年 '+currentNzFy()+' (4月1日-次年3月31日)'],['','全部财年'],...availableFys().map(x=>[x,x])];
 
+  const isGstReg = Boolean((state.company||defaultCompany()).includeGst);
+  const entertainmentSum = list.filter(x=>String(x.category||'').includes('50%')).reduce((n,x)=>n+Number(x.amount||0), 0);
+  const incomeTaxDeductible = Math.max(0, (isGstReg ? totalNet : totalIncl) - entertainmentSum * 0.5);
   const kpis = '<div class="metrics">'+
-    '<div class="stat"><span class="stat-icon mint">'+icon('wallet',20)+'</span><span class="stat-label">总支出（Incl. GST）</span><strong>'+esc(formatNzdDollar(totalIncl))+'</strong></div>'+
-    '<div class="stat"><span class="stat-icon blue">'+icon('calc',20)+'</span><span class="stat-label">可抵扣 GST（15%）</span><strong>'+esc(formatNzdDollar(totalGst))+'</strong></div>'+
-    '<div class="stat"><span class="stat-icon mint">'+icon('file',20)+'</span><span class="stat-label">税前净支出（Excl. GST）</span><strong>'+esc(formatNzdDollar(totalNet))+'</strong></div>'+
+    '<div class="stat"><span class="stat-icon mint">'+icon('wallet',20)+'</span><span class="stat-label">'+(isGstReg?'总支出（Incl. GST）':'财年总支出（实付全额）')+'</span><strong>'+esc(formatNzdDollar(totalIncl))+'</strong></div>'+
+    (isGstReg
+      ? '<div class="stat"><span class="stat-icon blue">'+icon('calc',20)+'</span><span class="stat-label">可抵扣进项 GST（15%）</span><strong>'+esc(formatNzdDollar(totalGst))+'</strong></div>'
+      : '<div class="stat"><span class="stat-icon blue">'+icon('calc',20)+'</span><span class="stat-label">所得税预计可抵扣额</span><strong>'+esc(formatNzdDollar(incomeTaxDeductible))+'</strong></div>')+
+    (isGstReg
+      ? '<div class="stat"><span class="stat-icon mint">'+icon('file',20)+'</span><span class="stat-label">税前净支出（Excl. GST）</span><strong>'+esc(formatNzdDollar(totalNet))+'</strong></div>'
+      : '<div class="stat"><span class="stat-icon mint">'+icon('file',20)+'</span><span class="stat-label">税务模式（IRD）</span><strong style="font-size:.92rem">未注册 GST · 全额抵扣</strong></div>')+
     '<div class="stat"><span class="stat-icon amber">'+icon('receipt',20)+'</span><span class="stat-label">个人垫付待报销</span><strong>'+esc(formatNzdDollar(pendingReimb))+'</strong></div>'+
   '</div>';
 
@@ -3582,6 +4034,74 @@ async function saveExpense(form, v){
 function timeRows(){
   const f=ui.time;return state.entries.filter(e=>(!ui.project||e.project===ui.project)&&(!f.from||e.date>=f.from)&&(!f.to||e.date<=f.to)&&(!f.invoice||f.invoice==='pending'&&!e.invoice||f.invoice==='issued'&&e.invoice)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
 }
+
+const INVOICE_PAY_STATUSES = ['已发待收','已收款','草稿'];
+function invoiceStatusOf(inv){ return inv.payStatus || '已发待收'; }
+function renderInvoiceTableHtml(invList){
+  if(!invList.length) return empty('receipt','尚未生成 Invoice','点击「生成 Invoice」可结合合同阶段、额外服务与未开票工时，1:1 生成千屿建筑正式发票。',button('生成第一张 Invoice','new-invoice','receipt','secondary'));
+  const today = nowDay();
+  return '<div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>项目 / 客户</th><th>开票日 / 到期日</th><th>金额 (NZD)</th><th>收款状态</th><th>归档</th><th>操作</th></tr></thead><tbody>'+
+    invList.map(inv=>{
+      const st = invoiceStatusOf(inv);
+      const isOverdue = st==='已发待收' && inv.dueDate && inv.dueDate < today;
+      const daysOver = isOverdue ? Math.max(1, Math.round((Date.parse(today+'T00:00:00Z')-Date.parse(inv.dueDate+'T00:00:00Z'))/86400000)) : 0;
+      const stCls = st==='已收款'?'green':isOverdue?'red':st==='草稿'?'neutral':'amber';
+      return '<tr><td><strong>'+esc(inv.number)+'</strong></td>'+
+        '<td>'+esc(projectName(inv.project)||inv.projectAddress||U)+'<small>'+esc(inv.clientName||U)+'</small></td>'+
+        '<td class="'+(isOverdue?'attention':'')+'">'+esc(inv.invoiceDate)+'<small>Due '+esc(inv.dueDate)+(isOverdue?' · 逾期 '+daysOver+' 天':'')+'</small></td>'+
+        '<td><strong>'+esc(formatNzdDollar(inv.total))+'</strong><small>'+(inv.includeGst?'含 15% GST':'未注册 GST / 无 GST')+'</small></td>'+
+        '<td><select class="inline-status '+stCls+'" data-inv-status="'+attr(inv.id)+'" aria-label="收款状态">'+options(INVOICE_PAY_STATUSES, st)+'</select>'+(inv.paidDate&&st==='已收款'?'<small>实收 '+esc(inv.paidDate)+'</small>':'')+'</td>'+
+        '<td>'+(inv.driveUrl?'<a class="text-link" href="'+attr(inv.driveUrl)+'" target="_blank" rel="noopener noreferrer">Drive PDF</a>':'本机')+(inv.draftUrl?' · <a class="text-link" href="'+attr(inv.draftUrl)+'" target="_blank" rel="noopener noreferrer">Gmail 草稿</a>':'')+'</td>'+
+        '<td><div class="row-actions">'+(isOverdue||st==='已发待收'?button('催款草稿','draft-invoice-chase','mail','text',inv.id):'')+(inv.dueDate&&st==='已发待收'?button('日历','cal-invoice','calendar','text',inv.id):'')+button('PDF','reprint-invoice','file','text',inv.id)+button('Word','redocx-invoice','download','text',inv.id)+button('删除','delete-invoice','trash','danger-text',inv.id)+'</div></td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function renderCashflowDashboard(){
+  const fy = currentNzFy();
+  const today = nowDay();
+  const isGstReg = Boolean((state.company||defaultCompany()).includeGst);
+  const fyInvoices = (state.invoices||[]).filter(inv=>(!ui.project||inv.project===ui.project) && nzFinancialYear(inv.invoiceDate)===fy && invoiceStatusOf(inv)!=='草稿');
+  const fyExpenses = (state.expenses||[]).filter(ex=>(!ui.project||ex.project===ui.project) && nzFinancialYear(ex.date)===fy);
+
+  const billed = fyInvoices.reduce((n,x)=>n+Number(x.total||0), 0);
+  const collected = fyInvoices.filter(x=>invoiceStatusOf(x)==='已收款').reduce((n,x)=>n+Number(x.total||0), 0);
+  const overdueAmt = fyInvoices.filter(x=>invoiceStatusOf(x)==='已发待收' && x.dueDate && x.dueDate < today).reduce((n,x)=>n+Number(x.total||0), 0);
+  const spent = fyExpenses.reduce((n,x)=>n+Number(x.amount||0), 0);
+  const netCash = collected - spent;
+
+  const twelveMonthsAgo = layoutDay(today, -365);
+  const rollingRev = (state.invoices||[]).filter(inv=>invoiceStatusOf(inv)!=='草稿' && (inv.invoiceDate||'') >= twelveMonthsAgo).reduce((n,x)=>n+Number(x.total||0), 0);
+  const gstPct = Math.min(100, Math.round(rollingRev / 60000 * 100));
+  const gstCls = rollingRev >= 60000 ? 'over' : rollingRev >= 48000 ? 'warn' : '';
+
+  let bottomBar = '';
+  if(!isGstReg){
+    bottomBar = '<div class="gst-bar-box">'+
+      '<div class="gst-bar-top"><span><strong>NZD $60,000 IRD 强制 GST 注册红线监控</strong>（近 12 个月开票营业额）</span><strong style="color:'+(rollingRev>=60000?'var(--rose-ink)':rollingRev>=48000?'var(--amber-ink)':'var(--green-dark)')+'">'+esc(formatNzdDollar(rollingRev))+' / $60,000 ('+gstPct+'%)</strong></div>'+
+      '<div class="gst-track"><div class="gst-fill '+gstCls+'" style="width:'+gstPct+'%"></div></div>'+
+      '<div style="font-size:.73rem;color:var(--muted)">当前公司为<strong>未注册 GST 模式</strong>：开出发票不含 GST（抬头为 Invoice #），公司支出全额入所得税抵扣。未来注册 GST 后可在「云端与公司设置」一键开启。</div>'+
+    '</div>';
+  } else {
+    const basis = ui.cfBasis || 'payments';
+    const outGst = fyInvoices.filter(x=>basis==='invoice'||invoiceStatusOf(x)==='已收款').reduce((n,x)=>n+Number(x.gst||0), 0);
+    const inGst = fyExpenses.reduce((n,x)=>n+Number(x.gstAmount||0), 0);
+    const netGst = outGst - inGst;
+    bottomBar = '<div class="gst-bar-box">'+
+      '<div class="gst-bar-top"><span><strong>NZ IRD GST 核算（'+fy+'）</strong> · 销项 '+esc(formatNzdDollar(outGst))+' − 进项 '+esc(formatNzdDollar(inGst))+' = <strong style="color:'+(netGst>=0?'var(--ink)':'var(--green-dark)')+'">'+(netGst>=0?'应缴 ':'应退 ')+esc(formatNzdDollar(Math.abs(netGst)))+'</strong></span>'+
+      '<div class="seg-tabs"><button type="button" class="'+(basis==='payments'?'active':'')+'" data-action="set-cf-basis" data-id="payments">收付制 Payments</button><button type="button" class="'+(basis==='invoice'?'active':'')+'" data-action="set-cf-basis" data-id="invoice">权责制 Invoice</button></div></div>'+
+    '</div>';
+  }
+
+  return '<section class="cashflow-card">'+
+    '<div class="cashflow-head"><div><h2>财务与现金流总览（'+fy+'）</h2><p style="font-size:.75rem;color:var(--muted);margin-top:2px">自动联动 Invoice 收款与「报销与支出」台账</p></div><span class="pill '+(isGstReg?'blue':'neutral')+'">'+(isGstReg?'GST 已注册模式':'未注册 GST 模式')+'</span></div>'+
+    '<div class="cashflow-grid">'+
+      '<div class="cf-box"><span>本财年开票总额 (AR)</span><strong>'+esc(formatNzdDollar(billed))+'</strong><small>共 '+fyInvoices.length+' 张有效发票</small></div>'+
+      '<div class="cf-box"><span>已收款实收</span><strong style="color:var(--green-dark)">'+esc(formatNzdDollar(collected))+'</strong><small class="'+(overdueAmt>0?'attention':'')+'">'+(overdueAmt>0?'逾期未收 '+esc(formatNzdDollar(overdueAmt)):'无逾期未收款')+'</small></div>'+
+      '<div class="cf-box"><span>本财年公司支出</span><strong>'+esc(formatNzdDollar(spent))+'</strong><small>共 '+fyExpenses.length+' 笔（所得税可抵扣）</small></div>'+
+      '<div class="cf-box"><span>预估净现金流（实收 − 支出）</span><strong style="color:'+(netCash>=0?'var(--green-dark)':'var(--rose-ink)')+'">'+esc(formatNzdDollar(netCash))+'</strong><small>按实际收付口径</small></div>'+
+    '</div>'+bottomBar+
+  '</section>';
+}
+
 function time(){
   const entries=timeRows(), sum=billingTotal(entries), timer=state.timer;
   const timerBtns = timer
@@ -3590,14 +4110,13 @@ function time(){
       button('放弃', 'discard-time', 'trash', 'danger-text')
     : button('开始计时', 'start-time', 'play', 'primary');
   const invList = (state.invoices||[]).filter(inv=>!ui.project||inv.project===ui.project).sort((a,b)=>(b.created||0)-(a.created||0));
-  const invSection = section('已开具 Invoice 记录（1:1 贵司版式）','共 '+invList.length+' 张，支持重新导出 PDF / Word 或归档至 Google Drive',
-    invList.length
-      ? '<div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>项目 / 客户</th><th>开票日 / 到期日</th><th>金额 (NZD)</th><th>归档</th><th>操作</th></tr></thead><tbody>'+
-        invList.map(inv=>'<tr><td><strong>'+esc(inv.number)+'</strong></td><td>'+esc(projectName(inv.project)||inv.projectAddress||U)+'<small>'+esc(inv.clientName||U)+'</small></td><td>'+esc(inv.invoiceDate)+'<small>Due '+esc(inv.dueDate)+'</small></td><td><strong>'+esc(formatNzdDollar(inv.total))+'</strong>'+(inv.includeGst?'<small>含 15% GST</small>':'<small>不含 GST</small>')+'</td><td>'+(inv.driveUrl?'<a class="text-link" href="'+attr(inv.driveUrl)+'" target="_blank" rel="noopener noreferrer">Drive PDF</a>':'本机')+(inv.draftUrl?' · <a class="text-link" href="'+attr(inv.draftUrl)+'" target="_blank" rel="noopener noreferrer">Gmail 草稿</a>':'')+'</td><td><div class="row-actions">'+button('打印 PDF','reprint-invoice','file','text',inv.id)+button('Word','redocx-invoice','download','text',inv.id)+button('删除','delete-invoice','trash','danger-text',inv.id)+'</div></td></tr>').join('')+'</tbody></table></div>'
-      : empty('receipt','尚未生成 Invoice','点击右上角「生成 Invoice PDF」可结合合同阶段、额外服务与未开票工时，1:1 生成千屿建筑正式发票。',button('生成第一张 Invoice','new-invoice','receipt','secondary')),
+  const invSection = section('已开具 Invoice 与收款追踪（1:1 贵司版式）','共 '+invList.length+' 张，支持一键切换收款状态、逾期标红与生成礼貌催款英文草稿',
+    renderInvoiceTableHtml(invList),
     button('生成 Invoice PDF / Word','new-invoice','receipt','primary')
   );
-  return shell('工时与 Invoice','按项目记录工作时间、费用，并按千屿建筑原版格式一键生成 Invoice PDF / Word。',button('导出工时 Excel','invoice-export','download')+button('生成 Invoice','new-invoice','receipt','secondary')+button('手动录入工时','new-time','plus','primary'))+
+  const cashflowCard = renderCashflowDashboard();
+  return shell('工时、Invoice 与现金流','按项目记录工作时间、追踪收款状态、监控公司现金流与 NZ $60,000 GST 注册线。',button('导出工时 Excel','invoice-export','download')+button('生成 Invoice','new-invoice','receipt','secondary')+button('手动录入工时','new-time','plus','primary'))+
+    cashflowCard+
     '<div class="time-banner'+(timer?.paused?' paused':'')+'"><span class="time-symbol">'+icon('clock',32)+'</span><div><p>'+(timer?(timer.paused?'计时已暂停':'正在计时'):'工作计时器')+'</p><strong data-clock>'+clock(timerElapsed(timer))+'</strong><span>'+ (timer?val(projectName(timer.project))+' · '+val(timer.task):'选择项目和工作事项后开始计时，支持随时暂停或放弃。')+'</span></div><div class="time-banner-actions">'+timerBtns+'</div></div>'+
     '<div class="metrics time-metrics"><div class="stat"><span class="stat-label">已记录工时</span><strong>'+formatHours(sum.seconds)+' <small>hr</small></strong></div><div class="stat"><span class="stat-label">已知金额（NZD）</span><strong>'+money(sum.amount)+'</strong></div><div class="stat"><span class="stat-label">费率待确认</span><strong>'+sum.unknown+'</strong></div></div>'+
     section('工时明细',entries.length+' 条记录','<form id="time-filter" class="filters">'+control('项目（与顶部同步）','project',pOptions('全部项目'),ui.project)+field('起始日期',input('from',ui.time.from,U,'type="date"'))+field('结束日期',input('to',ui.time.to,U,'type="date"'))+control('Invoice','invoice',[['','全部'],['pending','待开票'],['issued','已记录编号']],ui.time.invoice)+'<button class="btn primary" type="submit">筛选</button>'+button('重置','clear-time','', 'text')+'</form>'+
@@ -3707,7 +4226,7 @@ function budgetForm(p){
 function projectForm(p){
   activeForm=p||null;
   dialog(p?'编辑项目':'新建项目','Auckland Council · Building consent / Resource consent',
-    '<div class="fields">'+field('项目名称',input('name',p?.name,'例如 Rosedale Recladding','required maxlength="180"'),true)+field('项目地址',input('address',p?.address),true)+field('Building consent 编号',input('bc',p?.bc))+field('Resource consent 编号',input('rc',p?.rc))+field('项目负责人',input('owner',p?.owner))+control('当前阶段','stage',[U,...workStages],p?.stage||U)+'<label class="check-field"><input type="checkbox" name="stageLocked"'+(p?.stageLocked?' checked':'')+'>锁定手动进度（勾选后，后台扫描邮件/Drive 不会覆盖您手动选的阶段）</label>'+field('客户',input('client',p?.client))+field('客户联系方式',input('clientContact',p?.clientContact))+field('项目文件链接',input('projectLink',p?.projectLink,'例如 SharePoint 或 Google Drive 的 https:// 链接','type="url" maxlength="4096"'),true)+field('项目默认费率（NZD/hr）',input('rate',p?.rate??'',U,'type="number" min="0" max="99999" step=".01"'))+field('项目摘要',area('notes',p?.notes),true)+'</div>',
+    '<div class="fields">'+field('项目名称',input('name',p?.name,'例如 Rosedale Recladding','required maxlength="180"'),true)+field('项目地址',input('address',p?.address),true)+field('Building consent 编号',input('bc',p?.bc))+field('Resource consent 编号',input('rc',p?.rc))+field('项目负责人',input('owner',p?.owner))+control('当前阶段','stage',[U,...workStages],p?.stage||U)+'<label class="check-field"><input type="checkbox" name="stageLocked"'+(p?.stageLocked?' checked':'')+'>锁定手动进度（勾选后，后台扫描邮件/Drive 不会覆盖您手动选的阶段）</label>'+field('客户',input('client',p?.client))+field('客户联系方式',input('clientContact',p?.clientContact))+field('项目文件链接',input('projectLink',p?.projectLink,'例如 SharePoint 或 Google Drive 的 https:// 链接','type="url" maxlength="4096"'),true)+field('项目默认费率（NZD/hr）',input('rate',p?.rate??'',U,'type="number" min="0" max="99999" step=".01"'))+field('Council 递交日（用于 20 工作日法定时钟）',input('lodgedDate',p?.lodgedDate||'',U,'type="date"'))+field('RFI 暂停起算日（仅 RFI 阶段填）',input('clockPausedAt',p?.clockPausedAt||'',U,'type="date"'))+field('历史累计暂停工作日（天）',input('clockPausedDays',p?.clockPausedDays??'','0','type="number" min="0" max="500" step="1"'))+field('项目摘要',area('notes',p?.notes),true)+'</div>',
     {form:forms.project,submit:'保存项目',footerLeft:p?button('删除项目','delete-project','trash','danger-text',p.id):''});
 }
 function copyForm(p){
@@ -3743,11 +4262,17 @@ function recordForm(r){
   dialog(editing?'编辑记录':'新建记录','图纸、顾问意见和确认依据随事项保存。证据支持「说明 | https://...」或纯文字。',suggestionView(r.suggestion,true)+fields+'<div id="context-checks">'+contextualChecks([r.title,r.clause,r.changes,r.source,r.needs].join(' '))+'</div>'+extra,{form:forms.record,submit:'保存记录',size:'large',footerLeft:editing?button('删除记录','delete-record','trash','danger-text',r.id):''});
 }
 function viewRecord(r){
+  if(!r) return;
   const data=[['阶段',val(r.stage)],['状态',pill(r.status)],['风险',pill(r.risk)],['截止',val(r.due)],['责任人',val(r.owner)],['NZBC / 标准',val(r.clause)+' · '+val(r.standard)],['图号 / Revision',val(r.drawing)+' · '+val(r.revision)],['转顾问',val(r.decision)],['Council confirmation',val(r.confirmation)],['所需资料',val(r.needs)],['图纸修改',val(r.changes)],['文字与回函',val(r.wording)],['证据链接',evidence(r)],['备注',val(r.notes)],['原文',val(r.source)]];
-  dialog(esc(r.title),[r.reference,projectName(r.project)].filter(Boolean).map(esc).join(' · '),
-    '<div class="view-actions">'+button('编辑记录','edit-record','edit','primary',r.id)+'</div>'+suggestionView(r.suggestion)+contextualChecks([r.title,r.clause,r.changes,r.source].join(' '))+
-    '<dl class="detail-grid">'+data.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><h3>顾问资料与进度</h3>'+
-    ((r.assignments||[]).length?r.assignments.map(a=>'<div class="assignment-read"><div><strong>'+val(a.discipline)+'</strong> · '+val(a.name)+' '+pill(a.status)+'</div><p>截止 '+val(a.due)+' · '+val(a.deliverable)+'</p><div>'+links(a.evidence)+'</div></div>').join(''):'<p>'+U+'</p>'),{size:'large'});
+  drawer(esc(r.title),[r.reference,projectName(r.project)].filter(Boolean).map(esc).join(' · '),
+    '<div class="inline-actions" style="margin-bottom:12px">'+
+      button('编辑记录','edit-record','edit','primary',r.id)+
+      (r.due?button('加入日历提醒','cal-record','calendar','secondary',r.id):'')+
+      ((r.assignments||[]).length?button('催顾问草稿','draft-consultant','mail','secondary',r.id+'|'+(r.assignments[0].discipline||'')):'')+
+    '</div>'+suggestionView(r.suggestion)+contextualChecks([r.title,r.clause,r.changes,r.source].join(' '))+
+    '<dl class="detail-grid">'+data.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><h3 style="margin-top:14px">顾问资料与进度</h3>'+
+    ((r.assignments||[]).length?r.assignments.map(a=>'<div class="assignment-read"><div><strong>'+val(a.discipline)+'</strong> · '+val(a.name)+' '+pill(a.status)+'</div><p>截止 '+val(a.due)+' · '+val(a.deliverable)+'</p><div>'+links(a.evidence)+'</div><div style="margin-top:6px">'+button('催顾问草稿','draft-consultant','mail','text',r.id+'|'+a.discipline)+'</div></div>').join(''):'<p style="color:var(--muted)">'+U+'</p>')
+  );
 }
 function intakeForm(prefill=null){
   if(!projectRequired())return;
@@ -4004,7 +4529,7 @@ async function saveInvoice(form){
       notify('云端归档异常（仍会保存本地记录）：'+err.message, true);
     }
   }
-  const record = { ...inv, driveUrl, draftUrl };
+  const record = { ...inv, payStatus: '已发待收', paidDate: '', driveUrl, draftUrl };
   const varSet = new Set(activeForm?.varIds||[]);
   const timeSet = new Set(activeForm?.timeIds||[]);
   if(await commit(next=>{
@@ -4094,8 +4619,13 @@ async function toggleFollowup(id){
   const item=followupBy(id);
   if(!item)return;
   const target=openFollowup(item)?'已完成':(item.previousStatus||followupStatuses[0]);
+  const prevStatus = item.status;
   if(await commit(next=>{next.followups=next.followups.map(row=>row.id===id?followupState(row,target):row);})){
-    render();notify(target==='已完成'?'跟进已完成':'跟进已重新打开');
+    render();
+    notify(target==='已完成'?'跟进已标记完成':'跟进已重新打开', false, {
+      label:'撤销',
+      onUndo:async()=>{ if(await commit(next=>{next.followups=next.followups.map(row=>row.id===id?followupState(row,prevStatus):row);})){ render(); notify('已撤销跟进状态变更'); } }
+    });
   }
 }
 async function saveBudget(form){
@@ -4255,6 +4785,19 @@ document.addEventListener('change',async e=>{
   if(target.dataset.quickStatus){
     const rid=target.dataset.quickStatus, st=target.value;
     if(await commit(next=>{next.records=next.records.map(r=>r.id===rid?{...r,status:st}:r);})){render();notify('状态已更新为「'+st+'」');}
+    return;
+  }
+  if(target.dataset.invStatus){
+    const iid=target.dataset.invStatus, st=target.value;
+    const prevInv=(state.invoices||[]).find(x=>x.id===iid);
+    const prevSt=prevInv?invoiceStatusOf(prevInv):'已发待收', prevPaid=prevInv?.paidDate||'';
+    if(await commit(next=>{next.invoices=(next.invoices||[]).map(x=>x.id===iid?{...x,payStatus:st,paidDate:st==='已收款'?nowDay():''}:x);})){
+      render();
+      notify('Invoice #'+(prevInv?.number||'')+' 状态已改为「'+st+'」', false, {
+        label:'撤销',
+        onUndo:async()=>{ if(await commit(next=>{next.invoices=(next.invoices||[]).map(x=>x.id===iid?{...x,payStatus:prevSt,paidDate:prevPaid}:x);})){render();notify('已撤销 Invoice 状态变更');} }
+      });
+    }
     return;
   }
   if(target.dataset.projectStage){
@@ -4423,7 +4966,108 @@ document.addEventListener('click',async e=>{
   if(quick[a]){ui.filters.register=quick[a];go('register');return;}
   switch(a){
     case 'menu':ui.mobile=!ui.mobile;render();break;
+    case 'toast-undo':{
+      const fn = pendingUndo; pendingUndo = null; toast.className = '';
+      if(fn) await fn();
+      break;
+    }
     case 'toggle-rail': ui.railCollapsed=!ui.railCollapsed; render(); break;
+    case 'set-hub-tab': ui.hubTab=key||'overview'; render(); break;
+    case 'clear-project-scope': ui.project=''; ui.hubTab='overview'; render(); break;
+    case 'set-reg-view': ui.regView=key||'table'; render(); break;
+    case 'set-cf-basis': ui.cfBasis=key||'payments'; render(); break;
+    case 'hub-set-stage':{
+      const [pid, st] = String(key||'').split('|');
+      if(!pid||!st) break;
+      const today = nowDay();
+      if(await commit(next=>{
+        next.projects = next.projects.map(p=>{
+          if(p.id!==pid) return p;
+          const patch = { stage:st, stageLocked:true, stageUpdatedAt:today };
+          if(['Council Pending / Vetting','Council In Process'].includes(st) && !p.lodgedDate) patch.lodgedDate = today;
+          if(st==='Council RFI response' && !p.clockPausedAt) patch.clockPausedAt = today;
+          if(p.stage==='Council RFI response' && st!=='Council RFI response' && p.clockPausedAt){
+            patch.clockPausedDays = (Number(p.clockPausedDays)||0) + nzWorkingDaysBetween(p.clockPausedAt, today);
+            patch.clockPausedAt = '';
+          }
+          return { ...p, ...patch };
+        });
+      })){ render(); notify('已推进阶段至「'+st+'」并自动锁定'); }
+      break;
+    }
+    case 'kanban-advance':{
+      const [rid, nextSt] = String(key||'').split('|');
+      if(!rid||!nextSt) break;
+      const prev = state.records.find(r=>r.id===rid)?.status || U;
+      if(await commit(next=>{ next.records=next.records.map(r=>r.id===rid?{...r,status:nextSt}:r); })){
+        render();
+        notify('已推进至「'+nextSt+'」', false, {
+          label:'撤销',
+          onUndo:async()=>{ if(await commit(next=>{ next.records=next.records.map(r=>r.id===rid?{...r,status:prev}:r); })){ render(); notify('已撤销状态推进'); } }
+        });
+      }
+      break;
+    }
+    case 'draft-client-update':{
+      const p = projectBy(key); if(p) openEmailDraftDrawer('client_update', { project:p });
+      break;
+    }
+    case 'draft-invoice-chase':{
+      const inv = (state.invoices||[]).find(x=>x.id===key); if(inv) openEmailDraftDrawer('invoice_chase', { invoice:inv });
+      break;
+    }
+    case 'draft-consultant':{
+      const [rid, disc] = String(key||'').split('|');
+      const r = state.records.find(x=>x.id===rid);
+      const p = projectBy(r?.project);
+      const a = (r?.assignments||[]).find(x=>!disc || x.discipline===disc) || r?.assignments?.[0];
+      openEmailDraftDrawer('consultant', { project:p, discipline:a?.discipline||disc, contact:a?.name||'', itemTitle:r?.title||'', deliverable:a?.deliverable||r?.needs||'', due:a?.due||r?.due||'' });
+      break;
+    }
+    case 'draft-copy':{
+      const to = document.querySelector('[name="draftTo"]')?.value||'';
+      const subj = document.querySelector('[name="draftSubject"]')?.value||'';
+      const bdy = document.querySelector('[name="draftBody"]')?.value||'';
+      const full = (to?'To: '+to+'\n':'')+'Subject: '+subj+'\n\n'+bdy;
+      try{ await navigator.clipboard.writeText(full); notify('已复制英文邮件草稿，可直接粘贴至 Gmail！'); }
+      catch{ notify('请手动全选复制正文。', true); }
+      break;
+    }
+    case 'draft-mailto':{
+      const to = document.querySelector('[name="draftTo"]')?.value||'';
+      const subj = document.querySelector('[name="draftSubject"]')?.value||'';
+      const bdy = document.querySelector('[name="draftBody"]')?.value||'';
+      window.open('mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(bdy), '_blank');
+      break;
+    }
+    case 'draft-save-gmail':{
+      const to = document.querySelector('[name="draftTo"]')?.value||'';
+      const subject = document.querySelector('[name="draftSubject"]')?.value||'';
+      const body = document.querySelector('[name="draftBody"]')?.value||'';
+      try{
+        notify('正在写入 Gmail 草稿箱…');
+        const resp = await cloudFetchPost({ action:'create_email_draft', to, subject, body });
+        if(!resp.ok) throw new Error(resp.error||'请先更新最新 Code_v2.js 脚本');
+        notify('✅ 已存入 Gmail 草稿箱！');
+        if(resp.draftUrl) window.open(resp.draftUrl, '_blank', 'noopener,noreferrer');
+      }catch(err){ notify('直存草稿失败：'+err.message+'（可点「一键复制全文」使用）', true); }
+      break;
+    }
+    case 'cal-followup':{
+      const f = followupBy(key);
+      if(f) await syncOrDownloadCalendar({ title:'[千屿跟进] '+f.title, date:nextDate(f), desc:(projectName(f.project)||'')+' · 对象: '+(f.contact||'')+'\n'+(f.next||'') });
+      break;
+    }
+    case 'cal-record':{
+      const r = state.records.find(x=>x.id===key);
+      if(r) await syncOrDownloadCalendar({ title:'[千屿审图] '+r.title, date:r.due, desc:(projectName(r.project)||'')+' · '+(r.clause||'')+' · '+(r.needs||'') });
+      break;
+    }
+    case 'cal-invoice':{
+      const inv = (state.invoices||[]).find(x=>x.id===key);
+      if(inv) await syncOrDownloadCalendar({ title:'[千屿应收] Invoice #'+inv.number+' 到期 ('+formatNzdDollar(inv.total)+')', date:inv.dueDate, desc:'客户: '+(inv.clientName||'')+' · 项目: '+(inv.projectAddress||'') });
+      break;
+    }
     case 'toggle-cloud-menu': ui.cloudMenu=!ui.cloudMenu; render(); break;
     case 'open-cmd': openCommandSearch(); break;
     case 'set-flow-metric': ui.flowMetric=key||'hours'; render(); break;
@@ -4446,7 +5090,13 @@ document.addEventListener('click',async e=>{
       break;
     }
     case 'inbox-ack':{
-      if(await commit(next=>{ next.ackedInbox = [...new Set([...(next.ackedInbox||[]), key])]; })){ close(); render(); notify('已标记处理'); }
+      if(await commit(next=>{ next.ackedInbox = [...new Set([...(next.ackedInbox||[]), key])]; })){
+        close(); render();
+        notify('已标记为已处理', false, {
+          label:'撤销',
+          onUndo:async()=>{ if(await commit(next=>{ next.ackedInbox=(next.ackedInbox||[]).filter(x=>x!==key); })){ render(); notify('已恢复至收件箱'); } }
+        });
+      }
       break;
     }
     case 'inbox-create-project':{
@@ -4504,7 +5154,7 @@ document.addEventListener('click',async e=>{
             button('标记已处理','inbox-ack','check','text',em.id)+
           '</div>'+
         '</div>';
-      dialog(esc(em.subject||'(无主题)'), esc(em.source||''), bodyHtml, {size:'large'});
+      drawer(esc(em.subject||'(无主题)'), esc(em.source||''), bodyHtml);
       break;
     }
     case 'email-to-followup':{
@@ -4584,11 +5234,23 @@ document.addEventListener('click',async e=>{
     }
     case 'exp-scan-gmail': await triggerExpenseEmailScan(); break;
     case 'verify-expense':{
-      if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,needsReview:false}:x); })){ render(); notify('已确认核对无误'); }
+      if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,needsReview:false}:x); })){
+        render();
+        notify('已确认核对无误', false, {
+          label:'撤销',
+          onUndo:async()=>{ if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,needsReview:true}:x); })){ render(); notify('已恢复为待核对'); } }
+        });
+      }
       break;
     }
     case 'reimburse-expense':{
-      if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,payStatus:'个人垫付·已报销',needsReview:false}:x); })){ render(); notify('已标记为「个人垫付·已报销」'); }
+      if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,payStatus:'个人垫付·已报销',needsReview:false}:x); })){
+        render();
+        notify('已标记为「个人垫付·已报销」', false, {
+          label:'撤销',
+          onUndo:async()=>{ if(await commit(next=>{ next.expenses=(next.expenses||[]).map(x=>x.id===key?{...x,payStatus:'个人垫付·待报销'}:x); })){ render(); notify('已撤销报销状态'); } }
+        });
+      }
       break;
     }
     case 'delete-expense':{
