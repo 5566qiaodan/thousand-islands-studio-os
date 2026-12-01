@@ -1071,6 +1071,248 @@ dialog.drawer .modal-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touc
 @media print{
   .mobile-dock,.cloud-bar,.cloud-menu-wrap{display:none!important}
 }
+
+/* ============================================================================
+   STUDIO OS v5 — VISUAL HIERARCHY & ELEVATION REFINEMENT
+   ============================================================================ */
+:root{
+  --bg:#f7f8fa;
+  --rail:#fbfcfd;
+  --white:#ffffff;
+  --surface-sub:#f9fafb;
+  --line:#e6e9ef;
+  --line-soft:#f1f3f6;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 1px rgba(16,24,40,.02);
+  --shadow-hover:0 4px 12px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.03);
+}
+body,.workspace{background:var(--bg)}
+.rail{background:var(--rail);border-right:1px solid var(--line)}
+.topbar{
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.main{padding:26px var(--edge) 52px}
+.page-heading,.clean-heading{margin-bottom:22px;align-items:center}
+.page-heading>div:first-child,.clean-heading>div:first-child{min-width:0}
+.page-heading .actions,.clean-heading .actions{flex-wrap:nowrap;flex-shrink:0;gap:8px}
+
+/* Consistent Section Spacing Rhythm */
+.kpi-strip,.overview-bento,.panel,.cashflow-card,.hub-header-card,.metrics{
+  margin-bottom:22px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.dashboard-grid{gap:22px}
+
+/* De-Noised Primary Table Links & Crisp Table Typography */
+.record-link{
+  color:var(--ink);font-weight:600;font-size:.84rem;
+  transition:color .12s ease;
+}
+.record-link:hover{color:var(--green);text-decoration:underline;text-decoration-color:rgba(16,150,108,.45)}
+th{
+  background:var(--surface-sub);color:#6b7280;font-weight:600;
+  font-size:.715rem;letter-spacing:.02em;padding:10px 16px;
+  border-bottom:1px solid var(--line);
+}
+td{
+  padding:13px 16px;border-bottom:1px solid var(--line-soft);
+  font-size:.825rem;vertical-align:middle;
+}
+td small{color:#6b7280;font-size:.73rem;margin-top:2px;line-height:1.4}
+.num-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 3-Tier Quiet Action System */
+.btn.ghost-muted{
+  background:transparent;border:1px solid transparent;color:#6b7280;
+  padding:5px 8px;min-height:29px;font-size:.77rem;font-weight:540;border-radius:7px;
+}
+.btn.ghost-muted:hover{background:#f3f4f6;color:var(--ink)}
+.btn.chip-accent{
+  background:#ecfdf5;border:1px solid #ccefe0;color:#047857;
+  padding:4px 10px;min-height:28px;font-size:.75rem;font-weight:600;border-radius:7px;
+}
+.btn.chip-accent:hover{background:#d1fae5;border-color:#a7f3d0;color:#065f46}
+.btn.icon-muted,.btn.icon-danger{
+  width:30px;height:30px;min-height:30px;padding:0;border-radius:7px;
+  border:1px solid transparent;background:transparent;gap:0;flex-shrink:0;
+}
+.btn.icon-muted{color:#6b7280}
+.btn.icon-muted:hover{background:#f3f4f6;color:var(--ink)}
+.btn.icon-danger{color:#9ca3af}
+.btn.icon-danger:hover{background:#fef2f2;color:#dc2626}
+.row-actions{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+
+/* Dropdown Popover for Compact Header Exports */
+.hdr-menu-wrap{position:relative;display:inline-flex}
+.hdr-popover{
+  position:absolute;top:calc(100% + 6px);right:0;min-width:210px;z-index:25;
+  background:#ffffff;border:1px solid var(--line);border-radius:11px;padding:6px;
+  box-shadow:0 12px 28px rgba(16,24,40,.12), 0 2px 6px rgba(16,24,40,.04);
+  display:grid;gap:3px;
+}
+.hdr-popover .cloud-pop-item{padding:8px 10px;font-size:.79rem}
+
+/* Progressive Disclosure Filter Bar */
+.filters{
+  padding:12px 16px;background:var(--surface-sub);
+  border-bottom:1px solid var(--line);gap:8px;align-items:end;
+}
+.filters-primary{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;
+}
+.filters-primary .search-field{flex:1.6 1 220px;min-width:180px;height:36px}
+.filters-primary .search-field input{min-height:32px;padding:4px 6px;font-size:.81rem}
+.filters-primary select{
+  width:auto;min-width:108px;max-width:170px;height:36px;min-height:36px;
+  padding:4px 26px 4px 10px;font-size:.8rem;flex:0 1 auto;
+}
+.filter-more-btn{
+  height:36px;min-height:36px;padding:0 11px;border-radius:8px;
+  border:1px solid #e5e7eb;background:#ffffff;color:#4b5563;
+  font-size:.79rem;font-weight:560;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.filter-more-btn:hover{background:#f3f4f6;color:var(--ink)}
+.filter-more-btn.has-active{border-color:#a7f3d0;background:#ecfdf5;color:#047857}
+.filter-more-btn .adv-cnt{
+  display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
+  border-radius:99px;background:var(--green);color:#ffffff;font-size:.67rem;font-weight:700;
+}
+.filter-advanced{
+  width:100%;margin-top:8px;padding-top:10px;border-top:1px dashed #e2e6ed;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
+}
+.filter-advanced[hidden]{display:none}
+.filter-advanced .field{font-size:.72rem;gap:3px}
+.filter-advanced input,.filter-advanced select{min-height:33px;padding:5px 8px;font-size:.79rem}
+
+/* Expenses Filter Proportions & Category Formatting */
+.filters.exp-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.filters.exp-filters>.field:nth-child(1){flex:1.25 1 215px;min-width:190px}
+.filters.exp-filters>.field:nth-child(2){flex:.85 1 135px;min-width:125px}
+.filters.exp-filters>.field:nth-child(3){flex:1.15 1 180px;min-width:155px}
+.filters.exp-filters>.field:nth-child(4){flex:1.3 1 195px;min-width:165px}
+.cat-zh{display:block;font-weight:580;color:var(--ink);font-size:.8rem;line-height:1.3;white-space:nowrap}
+.cat-en{display:block;color:#6b7280;font-size:.7rem;line-height:1.3;margin-top:1px;overflow-wrap:normal;word-break:normal}
+.exp-table{min-width:720px}
+.exp-table td{vertical-align:middle}
+
+/* 3-Tier Streamlined Project Card */
+.projects{gap:14px;padding:16px}
+.project-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.02);
+  transition:border-color .15s,box-shadow .15s;
+}
+.project-card:hover{border-color:#d1d7e0;box-shadow:var(--shadow-hover)}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.proj-title-wrap{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
+.proj-title-btn{
+  border:0;background:none;padding:0;text-align:left;cursor:pointer;
+  font-size:.95rem;font-weight:660;color:var(--ink);letter-spacing:-0.01em;line-height:1.3;
+}
+.proj-title-btn:hover{color:var(--green)}
+.proj-addr{font-size:.76rem;color:#6b7280;margin-top:2px;line-height:1.35}
+.proj-top-right{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.proj-pct{font-size:.92rem;font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.proj-progress-track{
+  height:5px;border-radius:99px;background:#eef1f5;overflow:hidden;margin:12px 0 11px;
+}
+.proj-progress-track .prog-fill{height:100%;border-radius:99px;transition:width .25s ease}
+.proj-meta-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;
+  padding:9px 0 10px;border-top:1px solid var(--line-soft);font-size:.75rem;
+}
+.proj-kv{min-width:0}
+.proj-kv-k{display:block;font-size:.69rem;color:#9ca3af;font-weight:550;margin-bottom:2px}
+.proj-kv-v{display:block;color:var(--ink);font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-stage-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:7px 0 4px;
+}
+.proj-auto-note{
+  font-size:.72rem;color:#6b7280;flex:1 1 200px;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.proj-next-strip{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:8px;padding:7px 10px;border-radius:8px;
+  background:#f9fafb;border:1px solid var(--line-soft);font-size:.76rem;
+}
+.proj-next-tag{
+  font-size:.68rem;font-weight:650;color:#047857;background:#ecfdf5;
+  padding:1px 6px;border-radius:5px;flex-shrink:0;
+}
+.proj-next-strip .record-link{font-size:.78rem}
+.proj-next-strip small{margin-left:auto;color:#6b7280;font-variant-numeric:tabular-nums}
+.project-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:11px;padding-top:10px;border-top:1px solid var(--line-soft);
+}
+.proj-foot-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proj-foot-right{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-left:auto}
+.proj-count-tag{font-size:.73rem;color:#6b7280;font-variant-numeric:tabular-nums}
+
+/* Quote Summary Hero & Sticky Right Column */
+.quote-layout{grid-template-columns:minmax(0,1.3fr) minmax(320px,.85fr);gap:20px;align-items:start}
+.quote-sticky-col{position:sticky;top:74px}
+.quote-hero{
+  padding:16px 16px 14px;border-radius:11px;
+  background:linear-gradient(180deg,#f2fbf7 0%,#fafdfb 100%);
+  border:1px solid #ccefe0;margin-bottom:4px;
+}
+.quote-hero-k{font-size:.74rem;font-weight:600;color:#047857;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quote-hero-val{
+  font-size:1.78rem;font-weight:700;letter-spacing:-0.03em;color:#064e3b;
+  line-height:1.15;margin:6px 0 8px;font-variant-numeric:tabular-nums;
+}
+.quote-hero-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.73rem;color:#065f46}
+.quote-hero-meta span{
+  background:#ffffff;border:1px solid #d1fae5;border-radius:6px;
+  padding:2px 8px;font-weight:560;font-variant-numeric:tabular-nums;
+}
+.quote-kpi-row{font-size:.8rem;color:#4b5563;padding-bottom:7px}
+.quote-kpi-row b,.quote-kpi-row strong{color:var(--ink);font-variant-numeric:tabular-nums;font-size:.84rem}
+.quote-kpi-row strong{font-size:.92rem;font-weight:660}
+
+/* Sub-page 3-Col & 4-Col Unified Vitaly KPI Strip */
+.kpi-strip.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi-val.sm-val{font-size:1.45rem}
+.kpi-val.text-val{font-size:1.08rem;letter-spacing:-0.01em;line-height:1.3}
+
+@media(max-width:1180px){
+  .filter-advanced{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .proj-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:960px){
+  .quote-sticky-col{position:static}
+  .page-heading .actions,.clean-heading .actions{flex-wrap:wrap}
+}
+@media(max-width:650px){
+  .filter-advanced{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters-primary select{flex:1 1 calc(50% - 4px);max-width:none}
+  .proj-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+  .proj-top{flex-direction:column;gap:8px}
+  .proj-top-right{width:100%;justify-content:space-between}
+  .kpi-strip.cols-3{grid-template-columns:1fr}
+  .page-heading .actions,.clean-heading .actions{width:100%;flex-wrap:wrap}
+}
+
+/* Micro-polish: Quote stage table column proportions, Expense doc link nowrap, Project inline stage select */
+.quote-stage-table{min-width:0;width:100%}
+.quote-stage-table th:first-child,.quote-stage-table td:first-child{min-width:46px;width:46px;padding-inline:10px;text-align:center}
+.quote-stage-table td:nth-child(2){min-width:210px;overflow-wrap:break-word;word-break:normal}
+.quote-stage-table td:nth-child(2) strong{display:block;line-height:1.35}
+.quote-stage-table td:nth-child(2) small{display:block;line-height:1.4;overflow-wrap:break-word;word-break:normal}
+.quote-stage-table th,.quote-stage-table td{padding:11px 10px}
+.quote-stage-table input[type="number"]{width:66px;min-height:31px;padding:4px 6px}
+.exp-table a.text-link{white-space:nowrap}
+.stage-inline-ctl{flex-wrap:nowrap}
+.stage-inline-ctl select.stage-select{width:auto;min-width:170px;max-width:220px;min-height:30px;padding:3px 26px 3px 9px}
+@media(max-width:650px){
+  .stage-inline-ctl{flex-wrap:wrap}
+  .quote-stage-table{min-width:560px}
+}
 </style>
 
 </head>
@@ -2579,6 +2821,7 @@ const input=(name,value='',placeholder=U,extra='')=>'<input name="'+name+'" valu
 const area=(name,value='',placeholder=U,extra='')=>'<textarea name="'+name+'" placeholder="'+attr(placeholder)+'" '+extra+'>'+esc(value)+'</textarea>';
 const control=(label,name,values,selected)=>field(label,select(name,values,selected));
 const button=(label,action,ico='',type='secondary',idValue='')=>'<button type="button" class="btn '+type+'" data-action="'+action+'"'+(idValue?' data-id="'+attr(idValue)+'"':'')+'>'+(ico?icon(ico,17):'')+esc(label)+'</button>';
+const iconBtn=(title,action,ico,type='icon-muted',idValue='')=>'<button type="button" class="btn '+type+'" data-action="'+action+'"'+(idValue?' data-id="'+attr(idValue)+'"':'')+' title="'+attr(title)+'" aria-label="'+attr(title)+'">'+icon(ico,15)+'</button>';
 const tone=s=>['高','缺失','Council RFI response'].includes(s)?'red':['已关闭','已核对','已落实图纸','已取得书面确认','低','Consent Granted / Approved','项目已完成 (CCC Issued)'].includes(s)?'green':['中','已发顾问','待顾问确认','待 Council 确认','待签字','Council Pending / Vetting',REVIEW].includes(s)?'amber':['已收到回复','已收到待核对','需要转顾问','Council In Process'].includes(s)?'blue':'neutral';
 const pill=s=>'<span class="pill '+tone(s)+'">'+val(s)+'</span>';
 const pOptions=(label='选择项目')=>[['',label],...state.projects.map(p=>[p.id,p.name])];
@@ -2590,7 +2833,7 @@ const nav=[
 ];
 let state=emptyState(), revision=0, connected=false, busy=false, activeForm=null, draftImport=null, modalOpener=null, pendingConfirm=null;
 const timerElapsed=t=>!t?0:Math.max(0,(t.accumulated||0)+(t.paused?0:Math.floor((Date.now()-t.started)/1000)));
-const ui={page:'home',project:'',filters:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false,railCollapsed:false,cloudMenu:false,flowMetric:'hours',homeQuery:'',hubTab:'overview',regView:'table',cfBasis:'payments'};
+const ui={page:'home',project:'',filters:{},advFilterOpen:{},time:{from:'',to:'',invoice:''},exp:{fy:'current',status:'',category:'',q:''},expExportMenu:false,team:'',owner:'',follow:{query:'',status:'open',date:'',kind:''},checkOnlyTriggered:false,mobile:false,railCollapsed:false,cloudMenu:false,flowMetric:'hours',homeQuery:'',hubTab:'overview',regView:'table',cfBasis:'payments'};
 const validPage=()=>nav.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'home';
 ui.page=validPage();
 window.addEventListener('hashchange',()=>{ui.page=validPage();render();});
@@ -3268,8 +3511,8 @@ function home(){
         return '<tr>'+
           '<td><div class="prio-cell"><span class="avatar-badge">'+esc(initials)+'</span><div style="min-width:0"><button class="record-link" type="button" data-action="'+item.action+'" data-id="'+attr(item.id)+'">'+esc(item.title)+'</button><small>'+esc(pName)+'</small></div></div></td>'+
           '<td>'+esc(item.stage&&item.stage!==U?item.stage:'常规跟进')+(item.contact?'<small>'+esc(item.contact)+'</small>':'')+'</td>'+
-          '<td>'+(isLate?'<span class="attention">已逾期 '+daysLate+' 天 ('+esc(dDate)+')</span>':'<span style="color:var(--muted)">'+esc(dDate||U)+'</span>')+'</td>'+
-          '<td style="text-align:right"><button type="button" class="btn text" data-action="'+item.action+'" data-id="'+attr(item.id)+'">处理 →</button></td>'+
+          '<td class="num-cell">'+(isLate?'<span class="attention">已逾期 '+daysLate+' 天 ('+esc(dDate)+')</span>':'<span style="color:var(--muted)">'+esc(dDate||U)+'</span>')+'</td>'+
+          '<td style="text-align:right"><button type="button" class="btn ghost-muted" data-action="'+item.action+'" data-id="'+attr(item.id)+'">处理 →</button></td>'+
         '</tr>';
       }).join('')+'</tbody></table></div>'
     : empty('check','暂无紧急或未来 7 天到期事项','所有跟进和截止日期都在掌控中。',button('新建跟进','new-followup','plus','secondary'));
@@ -3279,7 +3522,7 @@ function home(){
     '<div class="actions"><div class="inline-search">'+icon('search',14)+'<input name="home-priority-q" value="'+attr(ui.homeQuery||'')+'" placeholder="搜索事项或项目..." aria-label="搜索优先事项"></div>'+button('新建跟进','new-followup','plus','secondary')+'</div>'
   );
 
-  // 5. Clean Project Workspace (preserving full Auto-Progress + Manual Lock controls!)
+  // 5. Clean 3-Tier Project Workspace (preserving full Auto-Progress + Manual Lock controls!)
   const header=chosen?'项目主档详情':'项目工作区';
   const work=allProjs.length?'<div class="projects">'+allProjs.map(p=>{
     const set=rows.filter(r=>r.project===p.id);
@@ -3288,13 +3531,52 @@ function home(){
     const next=active[0];
     const pm = stageMeta(p.stage);
     const locked = Boolean(p.stageLocked);
-    const progHtml = '<div class="prog-wrap"><div class="prog-head"><div class="stage-inline-ctl"><select class="stage-select" data-project-stage="'+attr(p.id)+'" aria-label="调整项目进度">'+options([U,...workStages], p.stage||U)+'</select><button type="button" class="lock-btn '+(locked?'locked':'auto')+'" data-action="toggle-stage-lock" data-id="'+attr(p.id)+'" title="'+(locked?'当前为手动锁定进度，点击恢复邮件/Drive 自动追踪':'当前自动追踪邮件与 Drive 进度，点击手动锁定')+'">'+icon(locked?'lock':'cloud',13)+(locked?'手动锁定':'自动追踪')+'</button></div><strong>'+pm.pct+'%</strong></div><div class="prog-bar"><div class="prog-fill '+pm.color+'" style="width:'+pm.pct+'%"></div></div>'+(p.stageAutoReason?'<div class="prog-reason">'+(locked?'上次自动记录：':'最新依据：')+esc(p.stageAutoReason)+'</div>':'')+'</div>';
     const clkPill = clockBadgeHtml(p);
-    return '<article class="project-card"><div class="project-name"><span class="template-icon">'+icon('project',18)+'</span><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3>'+esc(p.name)+'</h3>'+clkPill+'</div><p>'+val(p.address)+'</p></div></div>'+progHtml+'<div class="project-meta"><span>BC <b>'+val(p.bc)+'</b></span><span>RC <b>'+val(p.rc)+'</b></span><span>客户 <b>'+val(p.client)+'</b></span><span>负责人 <b>'+val(p.owner)+'</b></span><span>下一截止 <b>'+val(due)+'</b></span></div><p class="project-note">'+val(p.notes)+'</p>'+
+    const bcRc = [p.bc&&p.bc!==U?'BC '+p.bc:'', p.rc&&p.rc!==U?'RC '+p.rc:''].filter(Boolean).join(' · ') || U;
+    const autoTitle = p.stageAutoReason ? (locked?'上次自动记录：':'最新依据：')+p.stageAutoReason : '';
+    return '<article class="project-card">'+
+      '<div class="proj-top">'+
+        '<div class="proj-title-wrap">'+
+          '<span class="template-icon">'+icon('project',18)+'</span>'+
+          '<div style="min-width:0;flex:1">'+
+            '<button type="button" class="proj-title-btn" data-action="project-hub" data-id="'+attr(p.id)+'">'+esc(p.name)+'</button>'+
+            '<div class="proj-addr">'+val(p.address)+'</div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="proj-top-right">'+clkPill+'<span class="proj-pct">'+pm.pct+'%</span></div>'+
+      '</div>'+
+      '<div class="proj-progress-track"><div class="prog-fill '+pm.color+'" style="width:'+pm.pct+'%"></div></div>'+
+      '<div class="proj-stage-row">'+
+        '<div class="stage-inline-ctl">'+
+          '<select class="stage-select" data-project-stage="'+attr(p.id)+'" aria-label="调整项目进度">'+options([U,...workStages], p.stage||U)+'</select>'+
+          '<button type="button" class="lock-btn '+(locked?'locked':'auto')+'" data-action="toggle-stage-lock" data-id="'+attr(p.id)+'" title="'+(locked?'当前为手动锁定进度，点击恢复邮件/Drive 自动追踪':'当前自动追踪邮件与 Drive 进度，点击手动锁定')+'">'+icon(locked?'lock':'cloud',12)+(locked?'手动锁定':'自动追踪')+'</button>'+
+        '</div>'+
+        (autoTitle?'<span class="proj-auto-note" title="'+attr(autoTitle)+'">'+esc(autoTitle)+'</span>':'')+
+      '</div>'+
+      '<div class="proj-meta-grid">'+
+        '<div class="proj-kv"><span class="proj-kv-k">审批编号</span><span class="proj-kv-v" title="'+attr(bcRc)+'">'+esc(bcRc)+'</span></div>'+
+        '<div class="proj-kv"><span class="proj-kv-k">客户</span><span class="proj-kv-v">'+val(p.client)+'</span></div>'+
+        '<div class="proj-kv"><span class="proj-kv-k">负责人</span><span class="proj-kv-v">'+val(p.owner)+'</span></div>'+
+        '<div class="proj-kv"><span class="proj-kv-k">下一截止</span><span class="proj-kv-v num-cell">'+val(due)+'</span></div>'+
+      '</div>'+
+      (p.notes&&p.notes!==U?'<p class="project-note" style="font-size:.75rem;margin-top:2px">'+val(p.notes)+'</p>':'')+
       (chosen&&p.clientContact?'<p class="project-note">客户联系方式 '+esc(p.clientContact)+'</p>':'')+
       (chosen&&safeLink(p.projectLink)?'<p class="project-note">'+emailAnchor(p.projectLink,'打开项目文件链接')+'</p>':'')+
-      (next?'<div class="project-next"><span>下一步</span><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(next.id)+'">'+esc(next.title)+'</button><small>'+val(nextDate(next))+'</small></div>':'')+
-      '<div class="project-foot"><span>'+active.length+' 项跟进</span>'+(!chosen?button('项目主档','project-hub','','text',p.id):button('新建跟进','new-followup','plus','text'))+button('审图','open-project','', 'text',p.id)+button('开票','project-invoice','receipt','text',p.id)+button('编辑','edit-project','edit','text',p.id)+button('复制','copy-project','copy','text',p.id)+button('删除','delete-project','trash','danger-text',p.id)+'</div></article>';
+      (next?'<div class="proj-next-strip"><span class="proj-next-tag">下一步</span><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(next.id)+'">'+esc(next.title)+'</button><small>'+val(nextDate(next))+'</small></div>':'')+
+      '<div class="project-foot">'+
+        '<div class="proj-foot-left">'+
+          (!chosen?button('进入项目主档 →','project-hub','','chip-accent',p.id):button('新建跟进','new-followup','plus','chip-accent'))+
+          '<span class="proj-count-tag">'+active.length+' 项待跟进</span>'+
+        '</div>'+
+        '<div class="proj-foot-right">'+
+          button('审图','open-project','','ghost-muted',p.id)+
+          button('开票','project-invoice','','ghost-muted',p.id)+
+          iconBtn('编辑项目','edit-project','edit','icon-muted',p.id)+
+          iconBtn('复制项目','copy-project','copy','icon-muted',p.id)+
+          iconBtn('删除项目','delete-project','trash','icon-danger',p.id)+
+        '</div>'+
+      '</div>'+
+    '</article>';
   }).join('')+'</div>':empty('project','还没有项目','先建立项目主档，或点击右上角云端同步自动导入 Google Drive 项目目录。',button('创建第一个项目','new-project','plus','primary'));
 
   const reminder=(title,count,color,action,i)=>'<button type="button" class="reminder" data-action="'+action+'"><span class="reminder-icon '+color+'">'+icon(i,16)+'</span><span>'+title+'</span><b>'+count+'</b></button>';
@@ -3305,13 +3587,13 @@ function home(){
   const side=section('审图跟进提醒','按当前项目范围统计',reminder('逾期未关闭',overdueCnt,'rose','go-overdue','clock')+reminder('待顾问资料',open.filter(r=>(r.assignments||[]).some(a=>[U,'待顾问确认','已发顾问'].includes(a.status))).length,'blue','go-teams','people')+reminder('待 Council 确认',open.filter(r=>r.status==='待 Council 确认'||r.confirmation==='需要').length,'amber','go-council','flag')+reminder('待设计师核对',open.filter(needsReview).length,'mint','go-review','check'));
   const checkPanel=section('NZBC 交叉核对','共 '+nzbcClauses.length+' 条主条款'+(applicable.length?' · '+REVIEW:''),
     '<div class="check-chips">'+highlights.map(item=>'<span title="'+attr(item.hint)+'">'+esc(item.code)+'</span>').join('')+'</div>',
-    button('查看条款','checks','', 'text'));
+    button('查看条款','checks','', 'ghost-muted'));
 
   return top + kpiStrip + bento + prioritySection +
     '<div class="dashboard-grid"><div class="dashboard-main" id="projects">'+
-      section(header,chosen?'当前项目的审批编号、责任人和下一截止日期':'按项目集中管理 BC/RC、自动进度追踪与快速开票',work,chosen?button('新建记录','new-record','plus','text'):button('新建项目','new-project','plus','text'))+
+      section(header,chosen?'当前项目的审批编号、责任人和下一截止日期':'按项目集中管理 BC/RC、自动进度追踪与快速开票',work,chosen?button('新建记录','new-record','plus','secondary'):button('新建项目','new-project','plus','secondary'))+
       (chosen?budgetSummary(chosen):'')+
-      section('常用审图模板','套用后逐项核对适用范围、revision 和关闭证据。',renderTemplates([builtins[0],builtins[1],builtins[2],builtins[3]],true),button('全部模板','nav','', 'text','templates'))+
+      section('常用审图模板','套用后逐项核对适用范围、revision 和关闭证据。',renderTemplates([builtins[0],builtins[1],builtins[2],builtins[3]],true),button('全部模板','nav','', 'ghost-muted','templates'))+
     '</div><div class="dashboard-side">'+side+checkPanel+'</div></div>';
 }
 const projectFollowups=()=>state.followups.filter(item=>!ui.project||item.project===ui.project);
@@ -3339,17 +3621,17 @@ function todayWork(open){
   return section('今日工作台','',
     '<div class="work-queue">'+columns.map(([title,items])=>'<div><h3>'+title+' <span class="pill neutral">'+items.length+'</span></h3>'+queueRows(items,today)+'</div>').join('')+'</div>'+
     (missing?'<div class="queue-footer">'+button(missing+' 项等回复未设跟进日','go-unscheduled','clock','text')+'</div>':''),
-    '<div class="actions">'+button('项目跟进','nav','','text','followups')+button('新建跟进','new-followup','plus','secondary')+'</div>');
+    '<div class="actions">'+button('项目跟进','nav','','ghost-muted','followups')+button('新建跟进','new-followup','plus','secondary')+'</div>');
 }
 function followupTable(items){
   if(!items.length)return empty('flag','没有匹配的项目跟进','添加工作待办、待回复邮件或额外服务。',button('新建跟进','new-followup','plus','secondary'));
   const today=nowDay();
-  return '<div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>对象</th><th>状态</th><th>下次跟进</th><th>外部截止</th><th>邮件</th><th>操作</th></tr></thead><tbody>'+
+  return '<div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>对象</th><th>状态</th><th>下次跟进</th><th>外部截止</th><th>邮件</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
     items.map(item=>'<tr><td><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(item.id)+'">'+esc(item.title)+'</button><small>'+
       [projectName(item.project),item.kind,item.stage===U?'':item.stage].filter(Boolean).map(esc).join(' · ')+'</small></td><td>'+val(item.contact)+(item.contactType?'<small>'+esc(item.contactType)+'</small>':'')+'</td><td>'+followupPill(item.status)+
-      (item.kind==='额外服务'?'<small>'+val(item.approval)+(item.fee!=null?' · '+esc(money(item.fee)):'')+(item.invoice?' · '+esc(item.invoice):'')+'</small>':'')+'</td><td class="'+(openFollowup(item)&&item.followAt&&item.followAt<today?'attention':'')+'">'+val(item.followAt)+'</td>'+
-      '<td class="'+(openFollowup(item)&&item.deadline&&item.deadline<today?'attention':'')+'">'+val(item.deadline)+'</td><td>'+ (emailAnchor(item.emailUrl)||(item.emailText||item.emailSubject?'已记录':'—'))+'</td><td>'+
-      '<div class="row-actions">'+(nextDate(item)?button('日历','cal-followup','calendar','text',item.id):'')+button(openFollowup(item)?'完成':'重新打开','toggle-followup','','text',item.id)+button('删除','delete-followup','trash','danger-text',item.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
+      (item.kind==='额外服务'?'<small>'+val(item.approval)+(item.fee!=null?' · '+esc(money(item.fee)):'')+(item.invoice?' · '+esc(item.invoice):'')+'</small>':'')+'</td><td class="num-cell '+(openFollowup(item)&&item.followAt&&item.followAt<today?'attention':'')+'">'+val(item.followAt)+'</td>'+
+      '<td class="num-cell '+(openFollowup(item)&&item.deadline&&item.deadline<today?'attention':'')+'">'+val(item.deadline)+'</td><td>'+ (emailAnchor(item.emailUrl)||(item.emailText||item.emailSubject?'已记录':'—'))+'</td><td style="text-align:right">'+
+      '<div class="row-actions">'+button(openFollowup(item)?'完成':'重开','toggle-followup','',openFollowup(item)?'chip-accent':'ghost-muted',item.id)+(nextDate(item)?iconBtn('导出日历提醒','cal-followup','calendar','icon-muted',item.id):'')+iconBtn('删除跟进','delete-followup','trash','icon-danger',item.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
 }
 function followups(){
   const f=ui.follow, today=nowDay();
@@ -3362,7 +3644,7 @@ function followups(){
     section('项目跟进清单','当前范围 '+visible.length+' 条','<form id="follow-filter" class="filters">'+field('搜索',input('query',f.query,'事项、联系人、邮件主题'))+
       control('状态','status',[['open','所有未完成'],['','全部状态'],...followupStatuses],f.status)+control('类型','kind',[['','全部类型'],...followupKinds],f.kind)+
       control('日期','date',[['','所有日期'],['now','今日与逾期'],['week','未来 7 天'],['undated','未设日期'],['missing-followup','未设跟进日']],f.date)+
-      '<button class="btn primary" type="submit">筛选</button>'+button('重置','clear-follow','','text')+'</form>'+followupTable(visible));
+      '<button class="btn secondary" type="submit">筛选</button>'+button('重置','clear-follow','','ghost-muted')+'</form>'+followupTable(visible));
 }
 function budgetSummary(p){
   const entries=state.entries.filter(entry=>entry.project===p.id);
@@ -3372,7 +3654,7 @@ function budgetSummary(p){
   const cells=phases.map(row=>{
     const amount=row.fee==null?U:money(row.fee);
     const available=row.hours==null?U:row.hours.toFixed(2)+' h';
-    return '<tr><td>'+val(row.stage)+'</td><td>'+esc(amount)+'</td><td>'+esc(available)+'</td><td>'+formatHours(row.seconds)+' h</td><td class="'+(row.hours!=null&&row.hours*3600<row.seconds?'attention':'')+'">'+
+    return '<tr><td>'+val(row.stage)+'</td><td class="num-cell">'+esc(amount)+'</td><td class="num-cell">'+esc(available)+'</td><td class="num-cell">'+formatHours(row.seconds)+' h</td><td class="num-cell '+(row.hours!=null&&row.hours*3600<row.seconds?'attention':'')+'">'+
       (row.hours==null?U:esc((row.hours-row.seconds/3600).toFixed(2))+' h')+'</td></tr>';
   }).join('');
   const body='<div class="budget-summary"><strong>未记录 Invoice 编号</strong><span>'+formatHours(unbilled.seconds)+' h'+
@@ -3380,9 +3662,9 @@ function budgetSummary(p){
     (cells?'<div class="table-wrap"><table class="budget-table"><thead><tr><th>阶段</th><th>报价（NZD）</th><th>工时预算</th><th>已用工时</th><th>剩余工时</th></tr></thead><tbody>'+cells+'</tbody></table></div>':
       '<p class="queue-empty">还没有录入阶段报价、工时预算或工时。</p>')+
     '<div class="budget-variations"><h3>额外服务</h3>'+ (variations.length?'<ul class="queue-list">'+variations.slice(0,5).map(item=>
-      '<li><div><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(item.id)+'">'+esc(item.title)+'</button><small>'+val(item.approval)+(item.invoice?' · '+esc(item.invoice):'')+'</small></div><div>'+ (item.fee==null?U:esc(money(item.fee)))+'</div></li>'
-    ).join('')+'</ul>':'<p class="queue-empty">暂无额外服务记录。</p>')+button('记录额外服务','new-variation','plus','text')+'</div>';
-  return section('报价与工时预算','报价、预算与实际工时按同一个阶段对照。',body,button('编辑预算','edit-budget','edit','text',p.id));
+      '<li><div><button class="record-link" type="button" data-action="edit-followup" data-id="'+attr(item.id)+'">'+esc(item.title)+'</button><small>'+val(item.approval)+(item.invoice?' · '+esc(item.invoice):'')+'</small></div><div class="num-cell">'+ (item.fee==null?U:esc(money(item.fee)))+'</div></li>'
+    ).join('')+'</ul>':'<p class="queue-empty">暂无额外服务记录。</p>')+button('记录额外服务','new-variation','plus','ghost-muted')+'</div>';
+  return section('报价与工时预算','报价、预算与实际工时按同一个阶段对照。',body,button('编辑预算','edit-budget','edit','ghost-muted',p.id));
 }
 function matchText(test,value){return !test||String(show(value)).toLowerCase().includes(test.trim().toLowerCase());}
 function filtered(page=ui.page){
@@ -3399,16 +3681,33 @@ function filtered(page=ui.page){
 const bucketNames={missing:'需补资料',overdue:'逾期未关闭',review:'待设计师核对',open:'未关闭',council:'待 Council 确认'};
 function filters(page){
   const f=ui.filters[page]||{};
-  return '<form id="filters" class="filters"><div class="search-field">'+icon('search',17)+input('q',f.q,'搜索事项、Council 编号或负责人','aria-label="搜索"')+'</div>'+
-    control('顾问','team',[['','全部'],U,...disciplines],f.team||'')+control('风险','risk',[['','全部'],...risks],f.risk||'')+control('状态','status',[['','全部'],...new Set([...statuses,...docStatuses])],f.status||'')+control('阶段','stage',[['','全部'],...stages],f.stage||'')+
-    '<button class="btn primary" type="submit">'+icon('filter',17)+'筛选</button>'+button('重置','clear-filter','', 'text')+
-    '<div class="filter-line">'+field('NZBC 条文',input('clause',f.clause,'例如 E2'))+field('AS/NZS 标准',input('standard',f.standard,'例如 AS/NZS 3500.2'))+field('图纸编号',input('drawing',f.drawing,'例如 7105/4'))+field('Revision',input('revision',f.revision,'例如 C'))+
-    control('提醒','bucket',[['','全部'],...Object.entries(bucketNames)],f.bucket||'')+'</div></form>';
+  const advKeys=['team','clause','standard','drawing','revision','bucket'];
+  const advCount=advKeys.filter(k=>Boolean(f[k])).length;
+  const advOpen=Boolean(ui.advFilterOpen[page]) || advCount>0;
+  const hasAny=Boolean(f.q||f.status||f.risk||f.stage||advCount);
+  return '<form id="filters" class="filters">'+
+    '<div class="filters-primary">'+
+      '<div class="search-field">'+icon('search',15)+input('q',f.q,'搜索事项、Council 编号或负责人','aria-label="搜索"')+'</div>'+
+      select('status',[['','全部状态'],...new Set([...statuses,...docStatuses])],f.status||'')+
+      select('risk',[['','全部风险'],...risks],f.risk||'')+
+      select('stage',[['','全部阶段'],...stages],f.stage||'')+
+      '<button type="button" class="filter-more-btn'+(advCount?' has-active':'')+'" data-action="toggle-adv-filter" data-id="'+attr(page)+'">'+icon('filter',14)+'更多筛选'+(advCount?'<span class="adv-cnt">'+advCount+'</span>':' ▾')+'</button>'+
+      '<button class="btn secondary" type="submit">搜索</button>'+
+      (hasAny?button('重置','clear-filter','','ghost-muted'):'')+
+    '</div>'+
+    '<div class="filter-advanced"'+(advOpen?'':' hidden')+'>'+
+      control('顾问专业','team',[['','全部'],U,...disciplines],f.team||'')+
+      field('NZBC 条文',input('clause',f.clause,'如 E2 / H1'))+
+      field('AS/NZS 标准',input('standard',f.standard,'如 AS/NZS 3500'))+
+      field('图纸编号',input('drawing',f.drawing,'如 A101'))+
+      field('Revision',input('revision',f.revision,'如 Rev D'))+
+      control('跟进提醒','bucket',[['','全部'],...Object.entries(bucketNames)],f.bucket||'')+
+    '</div></form>';
 }
 function recordTable(items){
   if(!items.length)return empty('list','没有匹配的记录','调整筛选范围，或添加需跟进的事项。');
-  return '<div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>NZBC / 标准</th><th>图号 / Revision</th><th>责任人 / 顾问</th><th>风险</th><th>状态</th><th>截止</th><th><span class="sr">操作</span></th></tr></thead><tbody>'+
-    items.map(r=>'<tr><td><button class="record-link" type="button" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button><small>'+[r.reference,projectName(r.project),r.stage].filter(Boolean).map(esc).join(' · ')+'</small></td><td>'+val(r.clause)+'<small>'+val(r.standard)+'</small></td><td>'+val(r.drawing)+'<small>'+val(r.revision)+'</small></td><td>'+val(r.owner)+'<small>'+val((r.assignments||[]).map(a=>a.discipline))+'</small></td><td>'+pill(r.risk)+'</td><td><select class="inline-status '+tone(r.status)+'" data-quick-status="'+attr(r.id)+'" aria-label="快速更改状态">'+options(r.kind==='doc'?docStatuses:statuses,r.status)+'</select>'+(r.suggestion&&!r.suggestion.reviewed?'<small class="attention">'+REVIEW+'</small>':'')+'</td><td class="'+(overdue(r)?'attention':'')+'">'+val(r.due)+'</td><td><div class="row-actions">'+button('编辑','edit-record','edit','text',r.id)+button('删除','delete-record','trash','danger-text',r.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
+  return '<div class="table-wrap"><table><thead><tr><th>事项 / 项目</th><th>NZBC / 标准</th><th>图号 / Revision</th><th>责任人 / 顾问</th><th>风险</th><th>状态</th><th>截止</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
+    items.map(r=>'<tr><td><button class="record-link" type="button" data-action="view-record" data-id="'+attr(r.id)+'">'+esc(r.title)+'</button><small>'+[r.reference,projectName(r.project),r.stage].filter(Boolean).map(esc).join(' · ')+'</small></td><td>'+val(r.clause)+'<small>'+val(r.standard)+'</small></td><td>'+val(r.drawing)+'<small>'+val(r.revision)+'</small></td><td>'+val(r.owner)+'<small>'+val((r.assignments||[]).map(a=>a.discipline))+'</small></td><td>'+pill(r.risk)+'</td><td><select class="inline-status '+tone(r.status)+'" data-quick-status="'+attr(r.id)+'" aria-label="快速更改状态">'+options(r.kind==='doc'?docStatuses:statuses,r.status)+'</select>'+(r.suggestion&&!r.suggestion.reviewed?'<small class="attention">'+REVIEW+'</small>':'')+'</td><td class="num-cell '+(overdue(r)?'attention':'')+'">'+val(r.due)+'</td><td style="text-align:right"><div class="row-actions">'+iconBtn('编辑事项','edit-record','edit','icon-muted',r.id)+iconBtn('删除事项','delete-record','trash','icon-danger',r.id)+'</div></td></tr>').join('')+'</tbody></table></div>';
 }
 const KANBAN_COLS = [
   { key:'todo', label:'待确认 / 待启动', statuses:[U,'缺失','无需顾问'], nextStatus:'待顾问确认' },
@@ -3523,35 +3822,42 @@ function inbox(){
 /* ==================== PAGE: ADNZ 报价计算器 ==================== */
 function renderQuoteSummaryInner(q){
   const underCost = q.feeExcl < q.costFloorTotal;
-  return '<div class="quote-kpi-row"><span>基准设计费（Base Fee, Excl. GST）</span><b>'+esc(formatNzdDollar(q.baseFee))+'</b></div>'+
+  const effRate = q.totalHours ? q.feeExcl / q.totalHours : 0;
+  const heroTotal = quoteDraft.includeGst ? q.feeIncl : q.feeExcl;
+  const heroLabel = quoteDraft.includeGst ? '含税总报价（Incl. 15% GST）' : '最终设计费总报价（不含 GST）';
+  return '<div class="quote-hero">'+
+      '<div class="quote-hero-k"><span>'+heroLabel+'</span><span class="pill '+(underCost?'red':'green')+'">'+(underCost?'低于成本线':'收益健康')+'</span></div>'+
+      '<div class="quote-hero-val">'+esc(formatNzdDollar(heroTotal))+'</div>'+
+      '<div class="quote-hero-meta"><span>有效时薪 '+esc(formatNzdDollar(effRate))+'/hr</span><span>占建造成本 '+q.feePct.toFixed(2)+'%</span><span>预计 '+q.totalHours+' hr</span></div>'+
+    '</div>'+
+    '<div class="quote-kpi-row"><span>基准设计费（Base Fee）</span><b>'+esc(formatNzdDollar(q.baseFee))+'</b></div>'+
     (q.totalDiscountPct>0
       ? '<div class="quote-kpi-row"><span>已选折扣合计（-'+q.totalDiscountPct.toFixed(0)+'%'+(q.capped?'，已触及85%上限':'')+'）</span><b style="color:var(--rose-ink)">-'+esc(formatNzdDollar(q.discountAmount))+'</b></div>'+
         '<div style="font-size:.72rem;color:var(--muted);margin:-4px 0 4px;line-height:1.45">'+q.appliedDiscounts.map(d=>'• '+esc(d.label)+' (-'+d.pct+'% / -'+esc(formatNzdDollar(d.amount))+')').join('<br>')+'</div>'
       : '')+
-    '<div class="quote-kpi-row"><span>折后设计费（Excl. GST）</span><strong>'+esc(formatNzdDollar(q.feeExcl))+'</strong></div>'+
-    (quoteDraft.includeGst?'<div class="quote-kpi-row"><span>GST (15%)</span><strong>'+esc(formatNzdDollar(q.gst))+'</strong></div>':'')+
-    '<div class="quote-kpi-row"><span>含税总报价（Incl. GST）</span><strong>'+esc(formatNzdDollar(q.feeIncl))+'</strong></div>'+
-    '<div class="quote-kpi-row"><span>折后占建造成本比例</span><b>'+q.feePct.toFixed(2)+'%</b></div>'+
-    '<div class="quote-kpi-row"><span>预计总工时 / 保底成本</span><b>'+q.totalHours+' hr · '+esc(formatNzdDollar(q.costFloorTotal))+'</b></div>'+
+    (quoteDraft.includeGst
+      ? '<div class="quote-kpi-row"><span>折后净设计费（Excl. GST）</span><b>'+esc(formatNzdDollar(q.feeExcl))+'</b></div>'+
+        '<div class="quote-kpi-row"><span>GST (15%)</span><b>'+esc(formatNzdDollar(q.gst))+'</b></div>'
+      : '')+
+    '<div class="quote-kpi-row"><span>工时保底成本线（'+q.totalHours+' hr）</span><b>'+esc(formatNzdDollar(q.costFloorTotal))+'</b></div>'+
     (underCost
       ? '<div class="quote-warn">预警：折后报价低于「预估工时 × 时薪」成本线（差额 '+esc(formatNzdDollar(q.costFloorTotal - q.feeExcl))+'），建议核对折扣或缩减服务范围。</div>'
-      : '<div class="quote-ok">工时收益健康：折后报价高于保底成本线 '+esc(formatNzdDollar(q.feeExcl - q.costFloorTotal))+'（折合有效时薪 '+esc(formatNzdDollar(q.totalHours?q.feeExcl/q.totalHours:0))+'/hr）。</div>')+
-    '<div style="padding-top:8px;border-top:1px solid var(--line-soft);font-size:var(--text-small);color:var(--muted)">'+
-      '<strong>注：All prices exclude GST · 第三方规费另计（Exclusions）</strong><br>'+
+      : '<div class="quote-ok">高于成本线 '+esc(formatNzdDollar(q.feeExcl - q.costFloorTotal))+'，利润空间健康。</div>')+
+    '<div style="padding-top:8px;border-top:1px solid var(--line-soft);font-size:var(--text-small);color:var(--muted);line-height:1.5">'+
+      '<strong style="color:var(--ink)">第三方规费另计（Exclusions · All prices exclude GST）</strong><br>'+
       '• MBIE Building Levy (>$65k): 约 '+esc(formatNzdDollar(q.mbieLevy))+'<br>'+
       '• BRANZ Research Levy (>$20k): 约 '+esc(formatNzdDollar(q.branzLevy))+'<br>'+
-      '• Auckland Council RC/BC 审图与检查费、Structural / Civil / Geotech / Fire / Surveyor 等顾问费另计。'+
+      '• Auckland Council RC/BC 审图费及 Structural / Civil / Geotech / Fire / Surveyor 等顾问费另计。'+
     '</div>'+
     '<div class="inline-actions" style="margin-top:6px">'+
       button('写入项目阶段预算','quote-apply-budget','check','primary')+
-      button('导出报价单 Word (.docx)','quote-export-docx','download','secondary')+
+      button('导出 Word 报价单','quote-export-docx','download','secondary')+
     '</div>';
 }
 
 function quote(){
   const q = calcAdnzQuote();
   const preset = adnzPresets[quoteDraft.preset] || adnzPresets.new_res;
-  const underCost = q.feeExcl < q.costFloorTotal;
 
   const controls = '<div class="fields" style="padding:14px">'+
     field('关联项目（可选，用于一键写入预算）',select('qProject',pOptions('不关联 / 新建报价'),quoteDraft.projectId))+
@@ -3566,10 +3872,10 @@ function quote(){
     (quoteDraft.mode==='percent'
       ? field('基准费率（%，参考 '+preset.range+'）',input('qFeePct',String(quoteDraft.feePct),'5.5','type="number" min="0" max="30" step="0.1"'))
       : field('自定义固定总价（Excl. GST, NZD）',input('qFixedFee',String(quoteDraft.fixedFee),'35000','type="number" min="0" step="500"')))+
-    '<label class="check-field wide"><input type="checkbox" name="qGst"'+(quoteDraft.includeGst?' checked':'')+'>报价汇总包含 15% GST（新西兰标准税率）</label>'+
+    '<label class="check-field wide"><input type="checkbox" name="qGst"'+(quoteDraft.includeGst?' checked':'')+'>报价汇总包含 15% GST（如公司已注册 GST 时勾选）</label>'+
   '</div>';
 
-  const stageRows = '<div class="table-wrap"><table class="quote-stage-table"><thead><tr><th>启用</th><th>ADNZ 阶段</th><th>占比 %</th><th>预估工时</th><th>阶段报价 (Excl. GST)</th><th>工时成本线</th></tr></thead><tbody>'+
+  const stageRows = '<div class="table-wrap"><table class="quote-stage-table"><thead><tr><th>启用</th><th>ADNZ 阶段</th><th>占比 %</th><th>预估工时</th><th>阶段报价</th><th>工时成本线</th></tr></thead><tbody>'+
     quoteDraft.stages.map((st,idx)=>{
       const calcSt = q.stages.find(x=>x.id===st.id);
       const low = calcSt && calcSt.fee < calcSt.costFloor;
@@ -3577,8 +3883,8 @@ function quote(){
         '<td><strong>'+esc(st.label)+'</strong><small>'+esc(st.scope)+'</small></td>'+
         '<td><input type="number" data-q-share="'+idx+'" value="'+attr(st.share)+'" min="0" max="100" step="1"'+(st.enabled?'':' disabled')+'></td>'+
         '<td><input type="number" data-q-hours="'+idx+'" value="'+attr(st.hours)+'" min="0" max="1000" step="1"'+(st.enabled?'':' disabled')+'></td>'+
-        '<td data-q-fee="'+idx+'">'+(calcSt?'<b>'+esc(formatNzdDollar(calcSt.fee))+'</b><small>归一化 '+calcSt.share.toFixed(1)+'%</small>':'-')+'</td>'+
-        '<td data-q-floor="'+idx+'" class="'+(low?'attention':'')+'">'+(calcSt?esc(formatNzdDollar(calcSt.costFloor))+(low?' (偏低)':''):'-')+'</td></tr>';
+        '<td class="num-cell" data-q-fee="'+idx+'">'+(calcSt?'<b>'+esc(formatNzdDollar(calcSt.fee))+'</b><small>归一化 '+calcSt.share.toFixed(1)+'%</small>':'-')+'</td>'+
+        '<td class="num-cell '+(low?'attention':'')+'" data-q-floor="'+idx+'">'+(calcSt?esc(formatNzdDollar(calcSt.costFloor))+(low?' (偏低)':''):'-')+'</td></tr>';
     }).join('')+'</tbody></table></div>';
 
   const discountBox = '<div class="discount-grid">'+
@@ -3591,13 +3897,13 @@ function quote(){
 
   const summaryPanel = '<div class="quote-kpi-box" id="quote-summary-box">'+renderQuoteSummaryInner(q)+'</div>';
 
-  return shell('ADNZ 报价计算器','参考新西兰 ADNZ 住宅及小型商业计费框架（含 8 项标准 Additional Discount 折扣），实时测算分阶段费用与工时保底线。',button('导出报价单 Word','quote-export-docx','download')+button('写入项目预算','quote-apply-budget','check','primary'))+
+  return shell('ADNZ 报价计算器','参考新西兰 ADNZ 住宅及小型商业计费框架（含 8 项标准 Additional Discount 折扣），实时测算分阶段费用与工时保底线。',button('导出报价单 Word','quote-export-docx','download','secondary')+button('写入项目预算','quote-apply-budget','check','primary'))+
     '<div class="quote-layout"><div>'+
       section('1. 项目参数与计费基准','修改面积或单价将自动重算 Build Cost',controls)+
       section('2. Additional Discount 折扣选项（已选 -'+q.totalDiscountPct.toFixed(0)+'%）','勾选适用条件自动扣减设计费（All prices exclude GST）',discountBox)+
       section('3. ADNZ 阶段拆分与工时校验','按需勾选包含的阶段，系统自动按已选阶段归一化占比',stageRows)+
-    '</div><div>'+
-      section('报价汇总与盈亏校核','可直接用于生成正式 Fee Proposal 或导入项目预算',summaryPanel)+
+    '</div><div class="quote-sticky-col">'+
+      section('报价汇总与盈亏校核','随页面滚动保持可见，可直接导出正式报价单',summaryPanel)+
     '</div></div>';
 }
 
@@ -3617,6 +3923,13 @@ const EXPENSE_CATEGORIES = [
   '其他公司支出 Other Business Expense'
 ];
 const EXPENSE_PAY_STATUSES = ['个人垫付·待报销','个人垫付·已报销','公司卡直付'];
+
+function formatExpenseCatHtml(cat){
+  const s = String(cat || U);
+  const m = s.match(/^([^\x00-\x7F]+)\s+(.+)$/);
+  if(!m) return '<span class="cat-zh">'+esc(s)+'</span>';
+  return '<span class="cat-zh">'+esc(m[1].trim())+'</span><span class="cat-en">'+esc(m[2].trim())+'</span>';
+}
 
 function nzFinancialYear(dateStr){
   // NZ Financial Year: 1 April to 31 March (e.g., 2026-11-26 -> FY2026-27)
@@ -3672,69 +3985,94 @@ function expenses(){
   const totalGst = list.reduce((n,x)=>n+Number(x.gstAmount||0), 0);
   const totalNet = list.reduce((n,x)=>n+Number(x.netAmount||0), 0);
   const pendingReimb = list.filter(x=>x.payStatus==='个人垫付·待报销').reduce((n,x)=>n+Number(x.amount||0), 0);
+  const pendingCnt = list.filter(x=>x.payStatus==='个人垫付·待报销').length;
+  const reviewCnt = list.filter(x=>x.needsReview).length;
   const catTotals = expenseCategoryTotals(list);
-  const fyOpts = [['current','当前财年 '+currentNzFy()+' (4月1日-次年3月31日)'],['','全部财年'],...availableFys().map(x=>[x,x])];
+  const fyOpts = [['current','当前财年 '+currentNzFy()],['','全部财年'],...availableFys().map(x=>[x,x])];
 
   const isGstReg = Boolean((state.company||defaultCompany()).includeGst);
   const entertainmentSum = list.filter(x=>String(x.category||'').includes('50%')).reduce((n,x)=>n+Number(x.amount||0), 0);
   const incomeTaxDeductible = Math.max(0, (isGstReg ? totalNet : totalIncl) - entertainmentSum * 0.5);
-  const kpis = '<div class="metrics">'+
-    '<div class="stat"><span class="stat-icon mint">'+icon('wallet',20)+'</span><span class="stat-label">'+(isGstReg?'总支出（Incl. GST）':'财年总支出（实付全额）')+'</span><strong>'+esc(formatNzdDollar(totalIncl))+'</strong></div>'+
-    (isGstReg
-      ? '<div class="stat"><span class="stat-icon blue">'+icon('calc',20)+'</span><span class="stat-label">可抵扣进项 GST（15%）</span><strong>'+esc(formatNzdDollar(totalGst))+'</strong></div>'
-      : '<div class="stat"><span class="stat-icon blue">'+icon('calc',20)+'</span><span class="stat-label">所得税预计可抵扣额</span><strong>'+esc(formatNzdDollar(incomeTaxDeductible))+'</strong></div>')+
-    (isGstReg
-      ? '<div class="stat"><span class="stat-icon mint">'+icon('file',20)+'</span><span class="stat-label">税前净支出（Excl. GST）</span><strong>'+esc(formatNzdDollar(totalNet))+'</strong></div>'
-      : '<div class="stat"><span class="stat-icon mint">'+icon('file',20)+'</span><span class="stat-label">税务模式（IRD）</span><strong style="font-size:.92rem">未注册 GST · 全额抵扣</strong></div>')+
-    '<div class="stat"><span class="stat-icon amber">'+icon('receipt',20)+'</span><span class="stat-label">个人垫付待报销</span><strong>'+esc(formatNzdDollar(pendingReimb))+'</strong></div>'+
-  '</div>';
 
-  const filterHtml = '<form id="exp-filter" class="filters">'+
+  const kpis = '<section class="kpi-strip">'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot green"></span>'+(isGstReg?'总支出（Incl. GST）':'财年总支出（实付全额）')+'</div><div class="kpi-val sm-val">'+esc(formatNzdDollar(totalIncl))+'</div><div class="kpi-sub">共 '+list.length+' 笔 · '+(fyActive||'全部财年')+'</div></div></div>'+
+    (isGstReg
+      ? '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot blue"></span>可抵扣进项 GST (15%)</div><div class="kpi-val sm-val">'+esc(formatNzdDollar(totalGst))+'</div><div class="kpi-sub">用于 IRD GST Return 申报</div></div></div>'
+      : '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot blue"></span>所得税预计可抵扣额</div><div class="kpi-val sm-val">'+esc(formatNzdDollar(incomeTaxDeductible))+'</div><div class="kpi-sub">'+(entertainmentSum>0?'已按 IRD 规则对餐饮折半':'全额计入年度公司成本')+'</div></div></div>')+
+    (isGstReg
+      ? '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot purple"></span>税前净支出（Excl. GST）</div><div class="kpi-val sm-val">'+esc(formatNzdDollar(totalNet))+'</div><div class="kpi-sub">不含 GST 净成本</div></div></div>'
+      : '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot purple"></span>IRD 税务口径</div><div class="kpi-val text-val">未注册 GST · 全额抵扣</div><div class="kpi-sub">无需拆分 15% 进项税</div></div></div>')+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot '+(pendingReimb>0?'amber':'gray')+'"></span>个人垫付待报销</div><div class="kpi-val sm-val">'+esc(formatNzdDollar(pendingReimb))+'</div><div class="kpi-sub">'+(pendingCnt?pendingCnt+' 笔待结清':'已全部报销结清')+(reviewCnt?' · '+reviewCnt+' 笔待核对':'')+'</div></div></div>'+
+  '</section>';
+
+  const hasExpFilter = Boolean(f.status||f.category||f.q||(f.fy&&f.fy!=='current'));
+  const filterHtml = '<form id="exp-filter" class="filters exp-filters">'+
     control('新西兰财年 (NZ FY)','fy',fyOpts,f.fy)+
     control('报销状态','status',[['','全部状态'],...EXPENSE_PAY_STATUSES],f.status||'')+
     control('报税科目','category',[['','全部科目'],...EXPENSE_CATEGORIES],f.category||'')+
-    field('搜索商家/发票号/备注',input('q',f.q||'','如 Bunnings、Z、Adobe'))+
-    '<button class="btn primary" type="submit">筛选</button>'+button('重置','clear-exp','','text')+
+    field('搜索商家 / 发票号 / 备注',input('q',f.q||'','如 Dyson、ChatGPT、Adobe'))+
+    '<button class="btn secondary" type="submit">搜索</button>'+
+    (hasExpFilter?button('重置','clear-exp','','ghost-muted'):'')+
   '</form>';
 
   const tableHtml = list.length
-    ? '<div class="table-wrap"><table><thead><tr><th>日期</th><th>商家 / 摘要</th><th>报税科目</th><th>金额 (Incl. GST)</th><th>GST (15%)</th><th>报销状态</th><th>票据</th><th>操作</th></tr></thead><tbody>'+
+    ? '<div class="table-wrap"><table class="exp-table"><thead><tr><th>日期</th><th>商家 / 摘要</th><th>报税科目</th><th>'+(isGstReg?'金额 (Incl. GST)':'实付金额 (NZD)')+'</th>'+(isGstReg?'<th>GST (15%)</th>':'')+'<th>报销状态</th><th>票据</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
       list.map(ex=>{
         const stTone = ex.payStatus==='个人垫付·待报销'?'amber':ex.payStatus==='个人垫付·已报销'?'green':'neutral';
         const thumb = ex.receiptData
           ? '<img class="exp-thumb-sm" src="'+attr(ex.receiptData)+'" data-action="view-receipt" data-id="'+attr(ex.id)+'" alt="票据" title="点击放大查看">'
-          : (ex.receiptUrl ? '<a class="text-link" href="'+attr(ex.receiptUrl)+'" target="_blank" rel="noopener noreferrer">Drive 票据</a>' : '—');
+          : (ex.receiptUrl ? '<a class="text-link" href="'+attr(ex.receiptUrl)+'" target="_blank" rel="noopener noreferrer">Drive</a>' : '—');
         const srcBadge = ex.source==='gmail_auto'
-          ? (ex.needsReview ? ' <span class="pill amber">邮件自动记账·待核对</span>' : ' <span class="pill blue">邮件自动记账</span>')
+          ? (ex.needsReview ? ' <span class="pill amber">自动记账·待核对</span>' : ' <span class="pill blue">自动记账</span>')
           : '';
         const docLinks = [
           thumb !== '—' ? thumb : '',
-          ex.receiptUrl && ex.receiptData ? '<div><a class="text-link" style="font-size:.7rem" href="'+attr(ex.receiptUrl)+'" target="_blank" rel="noopener noreferrer">Drive 票据</a></div>' : '',
+          ex.receiptUrl && ex.receiptData ? '<div><a class="text-link" style="font-size:.7rem" href="'+attr(ex.receiptUrl)+'" target="_blank" rel="noopener noreferrer">Drive</a></div>' : '',
           ex.gmailUrl ? '<div><a class="text-link" style="font-size:.7rem" href="'+attr(ex.gmailUrl)+'" target="_blank" rel="noopener noreferrer">原邮件</a></div>' : ''
         ].filter(Boolean).join('') || '—';
-        return '<tr><td>'+esc(ex.date||U)+'<small>'+esc(nzFinancialYear(ex.date))+'</small></td>'+
+        return '<tr><td class="num-cell">'+esc(ex.date||U)+'<small>'+esc(nzFinancialYear(ex.date))+'</small></td>'+
           '<td><button type="button" class="record-link" data-action="edit-expense" data-id="'+attr(ex.id)+'">'+esc(ex.vendor||U)+'</button>'+srcBadge+'<small>'+[ex.desc, ex.receiptNo?'#'+ex.receiptNo:'', projectName(ex.project)].filter(Boolean).map(esc).join(' · ')+'</small></td>'+
-          '<td><small>'+esc(ex.category||U)+'</small></td>'+
-          '<td><strong>'+esc(formatNzdDollar(ex.amount||0))+'</strong><small>净额 '+esc(formatNzdDollar(ex.netAmount||0))+'</small></td>'+
-          '<td>'+(ex.hasGst?esc(formatNzdDollar(ex.gstAmount||0)):'<small>无 GST</small>')+'</td>'+
+          '<td>'+formatExpenseCatHtml(ex.category)+'</td>'+
+          '<td class="num-cell"><strong>'+esc(formatNzdDollar(ex.amount||0))+'</strong>'+(isGstReg?'<small>净额 '+esc(formatNzdDollar(ex.netAmount||0))+'</small>':'')+'</td>'+
+          (isGstReg?'<td class="num-cell">'+(ex.hasGst?esc(formatNzdDollar(ex.gstAmount||0)):'<small>无 GST</small>')+'</td>':'')+
           '<td><span class="pill '+stTone+'">'+esc(ex.payStatus||U)+'</span></td>'+
           '<td>'+docLinks+'</td>'+
-          '<td><div class="row-actions">'+(ex.needsReview?button('核对无误','verify-expense','check','text',ex.id):'')+(ex.payStatus==='个人垫付·待报销'?button('标记已报销','reimburse-expense','check','text',ex.id):'')+button('编辑','edit-expense','edit','text',ex.id)+button('删除','delete-expense','trash','danger-text',ex.id)+'</div></td></tr>';
+          '<td style="text-align:right"><div class="row-actions">'+
+            (ex.needsReview?button('核对无误','verify-expense','','chip-accent',ex.id):'')+
+            (ex.payStatus==='个人垫付·待报销'?button('已报销','reimburse-expense','','chip-accent',ex.id):'')+
+            iconBtn('编辑支出','edit-expense','edit','icon-muted',ex.id)+
+            iconBtn('删除支出','delete-expense','trash','icon-danger',ex.id)+
+          '</div></td></tr>';
       }).join('')+'</tbody></table></div>'
-    : empty('camera','暂无支出或报销记录','点击右上角「拍发票 / 记一笔」，上传收据或发票照片即可自动 OCR 识别商家、日期与 GST 金额！',button('拍发票自动识别','new-expense','camera','primary'));
+    : empty('camera','暂无支出或报销记录','点击右上角「拍发票 / 记一笔」，上传收据或发票照片即可自动 OCR 识别商家、日期与金额！',button('拍发票自动识别','new-expense','camera','primary'));
 
   const catSummaryHtml = catTotals.length
-    ? '<div class="exp-cat-grid">'+catTotals.map(c=>'<div class="exp-cat-card"><span>'+esc(c.category)+'</span><strong>'+esc(formatNzdDollar(c.total))+'</strong><span>'+c.count+' 笔 · GST '+esc(formatNzdDollar(c.gst))+' · 净额 '+esc(formatNzdDollar(c.net))+'</span></div>').join('')+'</div>'
+    ? '<div class="exp-cat-grid">'+catTotals.map(c=>{
+        const isEnt = String(c.category||'').includes('50%');
+        const sub = isGstReg
+          ? c.count+' 笔 · GST '+esc(formatNzdDollar(c.gst))+' · 净额 '+esc(formatNzdDollar(c.net))
+          : c.count+' 笔 · '+(isEnt?'IRD 50% 可抵扣':'全额所得税可抵扣');
+        return '<div class="exp-cat-card"><div>'+formatExpenseCatHtml(c.category)+'</div><strong style="margin-top:4px">'+esc(formatNzdDollar(c.total))+'</strong><span>'+sub+'</span></div>';
+      }).join('')+'</div>'
     : '<p class="queue-empty" style="padding:14px">当前财年暂无科目汇总。</p>';
 
-  return shell('报销与公司支出（NZ 财年报税）','支持自动读取 Gmail 供应商发票（如 Dyson / ChatGPT / 软件订阅）入账、手机拍照 OCR 识别、自动拆分 15% GST 与归档 Google Drive，年底一键导出给会计师。',
+  const exportMenu = '<div class="hdr-menu-wrap">'+
+    '<button type="button" class="btn secondary" data-action="toggle-exp-export" aria-expanded="'+(ui.expExportMenu?'true':'false')+'">'+icon('download',15)+'导出报税 ▾</button>'+
+    (ui.expExportMenu
+      ? '<div class="hdr-popover">'+
+          '<button type="button" class="cloud-pop-item" data-action="exp-export-xlsx">'+icon('file',15)+'导出 NZ 报税 Excel (.xlsx)</button>'+
+          '<button type="button" class="cloud-pop-item" data-action="exp-export-csv">'+icon('download',15)+'导出 Xero CSV (.csv)</button>'+
+        '</div>'
+      : '')+
+  '</div>';
+
+  return shell('报销与公司支出（NZ 财年报税）','自动读取 Gmail 供应商发票入账、手机拍照 OCR 识别与 Google Drive 票据归档，财年底一键导出给会计师。',
       button('读取邮箱发票','exp-scan-gmail','mail','secondary')+
-      button('导出 CSV (Xero)','exp-export-csv','download')+
-      button('导出报税 Excel','exp-export-xlsx','download')+
+      exportMenu+
       button('拍发票 / 记一笔','new-expense','camera','primary'))+
     kpis+
-    section('支出与报销台账（'+(fyActive||'全部财年')+' · 共 '+list.length+' 笔）','记录公司卡支出与个人垫付报销，所有数据随工作台云端自动备份',filterHtml+tableHtml)+
-    section('按新西兰 IRD 报税科目汇总（'+(fyActive||'全部财年')+'）','方便财年底（3月31日）直接核对 GST Return 与 Income Tax（注：Entertainment 科目按 IRD 规则通常 50% 抵扣）',catSummaryHtml);
+    section('支出与报销台账（'+(fyActive||'全部财年')+' · 共 '+list.length+' 笔）','记录公司卡支出与个人垫付报销，数据随工作台云端自动备份',filterHtml+tableHtml)+
+    section('按新西兰 IRD 报税科目汇总（'+(fyActive||'全部财年')+'）',isGstReg?'方便财年底（3月31日）直接核对 GST Return 与 Income Tax':'未注册 GST 模式下按实付全额汇总所得税可抵扣成本（餐饮招待按 50% 计）',catSummaryHtml);
 }
 
 /* --- Receipt Image Compression + Client-Side OCR (Tesseract.js) --- */
@@ -4040,19 +4378,19 @@ function invoiceStatusOf(inv){ return inv.payStatus || '已发待收'; }
 function renderInvoiceTableHtml(invList){
   if(!invList.length) return empty('receipt','尚未生成 Invoice','点击「生成 Invoice」可结合合同阶段、额外服务与未开票工时，1:1 生成千屿建筑正式发票。',button('生成第一张 Invoice','new-invoice','receipt','secondary'));
   const today = nowDay();
-  return '<div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>项目 / 客户</th><th>开票日 / 到期日</th><th>金额 (NZD)</th><th>收款状态</th><th>归档</th><th>操作</th></tr></thead><tbody>'+
+  return '<div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>项目 / 客户</th><th>开票日 / 到期日</th><th>金额 (NZD)</th><th>收款状态</th><th>归档</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
     invList.map(inv=>{
       const st = invoiceStatusOf(inv);
       const isOverdue = st==='已发待收' && inv.dueDate && inv.dueDate < today;
       const daysOver = isOverdue ? Math.max(1, Math.round((Date.parse(today+'T00:00:00Z')-Date.parse(inv.dueDate+'T00:00:00Z'))/86400000)) : 0;
       const stCls = st==='已收款'?'green':isOverdue?'red':st==='草稿'?'neutral':'amber';
-      return '<tr><td><strong>'+esc(inv.number)+'</strong></td>'+
-        '<td>'+esc(projectName(inv.project)||inv.projectAddress||U)+'<small>'+esc(inv.clientName||U)+'</small></td>'+
-        '<td class="'+(isOverdue?'attention':'')+'">'+esc(inv.invoiceDate)+'<small>Due '+esc(inv.dueDate)+(isOverdue?' · 逾期 '+daysOver+' 天':'')+'</small></td>'+
-        '<td><strong>'+esc(formatNzdDollar(inv.total))+'</strong><small>'+(inv.includeGst?'含 15% GST':'未注册 GST / 无 GST')+'</small></td>'+
+      return '<tr><td class="num-cell"><strong>'+esc(inv.number)+'</strong></td>'+
+        '<td><strong>'+esc(projectName(inv.project)||inv.projectAddress||U)+'</strong><small>'+esc(inv.clientName||U)+'</small></td>'+
+        '<td class="num-cell '+(isOverdue?'attention':'')+'">'+esc(inv.invoiceDate)+'<small>Due '+esc(inv.dueDate)+(isOverdue?' · 逾期 '+daysOver+' 天':'')+'</small></td>'+
+        '<td class="num-cell"><strong>'+esc(formatNzdDollar(inv.total))+'</strong><small>'+(inv.includeGst?'含 15% GST':'无 GST')+'</small></td>'+
         '<td><select class="inline-status '+stCls+'" data-inv-status="'+attr(inv.id)+'" aria-label="收款状态">'+options(INVOICE_PAY_STATUSES, st)+'</select>'+(inv.paidDate&&st==='已收款'?'<small>实收 '+esc(inv.paidDate)+'</small>':'')+'</td>'+
         '<td>'+(inv.driveUrl?'<a class="text-link" href="'+attr(inv.driveUrl)+'" target="_blank" rel="noopener noreferrer">Drive PDF</a>':'本机')+(inv.draftUrl?' · <a class="text-link" href="'+attr(inv.draftUrl)+'" target="_blank" rel="noopener noreferrer">Gmail 草稿</a>':'')+'</td>'+
-        '<td><div class="row-actions">'+(isOverdue||st==='已发待收'?button('催款草稿','draft-invoice-chase','mail','text',inv.id):'')+(inv.dueDate&&st==='已发待收'?button('日历','cal-invoice','calendar','text',inv.id):'')+button('PDF','reprint-invoice','file','text',inv.id)+button('Word','redocx-invoice','download','text',inv.id)+button('删除','delete-invoice','trash','danger-text',inv.id)+'</div></td></tr>';
+        '<td style="text-align:right"><div class="row-actions">'+(isOverdue||st==='已发待收'?button('催款草稿','draft-invoice-chase','','chip-accent',inv.id):'')+(inv.dueDate&&st==='已发待收'?iconBtn('添加到日历','cal-invoice','calendar','icon-muted',inv.id):'')+button('PDF','reprint-invoice','','ghost-muted',inv.id)+button('Word','redocx-invoice','','ghost-muted',inv.id)+iconBtn('删除发票','delete-invoice','trash','icon-danger',inv.id)+'</div></td></tr>';
     }).join('')+'</tbody></table></div>';
 }
 function renderCashflowDashboard(){
@@ -4112,15 +4450,20 @@ function time(){
   const invList = (state.invoices||[]).filter(inv=>!ui.project||inv.project===ui.project).sort((a,b)=>(b.created||0)-(a.created||0));
   const invSection = section('已开具 Invoice 与收款追踪（1:1 贵司版式）','共 '+invList.length+' 张，支持一键切换收款状态、逾期标红与生成礼貌催款英文草稿',
     renderInvoiceTableHtml(invList),
-    button('生成 Invoice PDF / Word','new-invoice','receipt','primary')
+    button('生成 Invoice PDF / Word','new-invoice','receipt','secondary')
   );
   const cashflowCard = renderCashflowDashboard();
-  return shell('工时、Invoice 与现金流','按项目记录工作时间、追踪收款状态、监控公司现金流与 NZ $60,000 GST 注册线。',button('导出工时 Excel','invoice-export','download')+button('生成 Invoice','new-invoice','receipt','secondary')+button('手动录入工时','new-time','plus','primary'))+
+  const timeKpis = '<section class="kpi-strip cols-3">'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot green"></span>已记录工时</div><div class="kpi-val sm-val">'+formatHours(sum.seconds)+' <span style="font-size:.9rem;font-weight:500;color:var(--muted)">hr</span></div><div class="kpi-sub">当前筛选范围共 '+entries.length+' 条记录</div></div></div>'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot blue"></span>已知工时金额（NZD）</div><div class="kpi-val sm-val">'+money(sum.amount)+'</div><div class="kpi-sub">按项目已设时薪自动汇总</div></div></div>'+
+    '<div class="kpi-cell"><div class="kpi-top"><div class="kpi-label"><span class="kpi-dot '+(sum.unknown>0?'amber':'gray')+'"></span>费率待确认</div><div class="kpi-val sm-val">'+sum.unknown+'</div><div class="kpi-sub">'+(sum.unknown>0?'建议补充项目时薪以便核算':'全部工时均已关联费率')+'</div></div></div>'+
+  '</section>';
+  return shell('工时、Invoice 与现金流','按项目记录工作时间、追踪收款状态、监控公司现金流与 NZ $60,000 GST 注册线。',button('导出工时 Excel','invoice-export','download','secondary')+button('生成 Invoice','new-invoice','receipt','secondary')+button('手动录入工时','new-time','plus','primary'))+
     cashflowCard+
     '<div class="time-banner'+(timer?.paused?' paused':'')+'"><span class="time-symbol">'+icon('clock',32)+'</span><div><p>'+(timer?(timer.paused?'计时已暂停':'正在计时'):'工作计时器')+'</p><strong data-clock>'+clock(timerElapsed(timer))+'</strong><span>'+ (timer?val(projectName(timer.project))+' · '+val(timer.task):'选择项目和工作事项后开始计时，支持随时暂停或放弃。')+'</span></div><div class="time-banner-actions">'+timerBtns+'</div></div>'+
-    '<div class="metrics time-metrics"><div class="stat"><span class="stat-label">已记录工时</span><strong>'+formatHours(sum.seconds)+' <small>hr</small></strong></div><div class="stat"><span class="stat-label">已知金额（NZD）</span><strong>'+money(sum.amount)+'</strong></div><div class="stat"><span class="stat-label">费率待确认</span><strong>'+sum.unknown+'</strong></div></div>'+
-    section('工时明细',entries.length+' 条记录','<form id="time-filter" class="filters">'+control('项目（与顶部同步）','project',pOptions('全部项目'),ui.project)+field('起始日期',input('from',ui.time.from,U,'type="date"'))+field('结束日期',input('to',ui.time.to,U,'type="date"'))+control('Invoice','invoice',[['','全部'],['pending','待开票'],['issued','已记录编号']],ui.time.invoice)+'<button class="btn primary" type="submit">筛选</button>'+button('重置','clear-time','', 'text')+'</form>'+
-    (entries.length?'<div class="table-wrap"><table><thead><tr><th>日期（NZ）</th><th>事项 / 项目</th><th>工时（hr）</th><th>费率（NZD/hr）</th><th>金额（NZD）</th><th>Invoice 编号</th><th>操作</th></tr></thead><tbody>'+entries.map(e=>'<tr><td>'+val(e.date)+'</td><td><button type="button" class="record-link" data-action="edit-time" data-id="'+attr(e.id)+'">'+val(e.task)+'</button><small>'+val(projectName(e.project))+' · '+val(e.method)+'</small></td><td>'+formatHours(e.seconds)+'</td><td>'+(Number.isFinite(e.rate)?money(e.rate):U)+'</td><td>'+(Number.isFinite(e.rate)?money(e.seconds/3600*e.rate):U)+'</td><td>'+val(e.invoice)+'</td><td><div class="row-actions">'+button('编辑','edit-time','edit','text',e.id)+button('删除','delete-time','trash','danger-text',e.id)+'</div></td></tr>').join('')+'</tbody></table></div>':empty('clock','没有匹配的工时','可以使用计时器，也可以手动输入日期和工作时长。'))) + invSection;
+    timeKpis+
+    section('工时明细',entries.length+' 条记录','<form id="time-filter" class="filters">'+control('项目（与顶部同步）','project',pOptions('全部项目'),ui.project)+field('起始日期',input('from',ui.time.from,U,'type="date"'))+field('结束日期',input('to',ui.time.to,U,'type="date"'))+control('Invoice','invoice',[['','全部'],['pending','待开票'],['issued','已记录编号']],ui.time.invoice)+'<button class="btn secondary" type="submit">搜索</button>'+button('重置','clear-time','', 'ghost-muted')+'</form>'+
+    (entries.length?'<div class="table-wrap"><table><thead><tr><th>日期（NZ）</th><th>事项 / 项目</th><th>工时（hr）</th><th>费率（NZD/hr）</th><th>金额（NZD）</th><th>Invoice 编号</th><th style="text-align:right">操作</th></tr></thead><tbody>'+entries.map(e=>'<tr><td class="num-cell">'+val(e.date)+'</td><td><button type="button" class="record-link" data-action="edit-time" data-id="'+attr(e.id)+'">'+val(e.task)+'</button><small>'+val(projectName(e.project))+' · '+val(e.method)+'</small></td><td class="num-cell">'+formatHours(e.seconds)+'</td><td class="num-cell">'+(Number.isFinite(e.rate)?money(e.rate):U)+'</td><td class="num-cell">'+(Number.isFinite(e.rate)?money(e.seconds/3600*e.rate):U)+'</td><td class="num-cell">'+val(e.invoice)+'</td><td style="text-align:right"><div class="row-actions">'+iconBtn('编辑工时','edit-time','edit','icon-muted',e.id)+iconBtn('删除工时','delete-time','trash','icon-danger',e.id)+'</div></td></tr>').join('')+'</tbody></table></div>':empty('clock','没有匹配的工时','可以使用计时器，也可以手动输入日期和工作时长。'))) + invSection;
 }
 function templates(){
   return shell('模板库','延续审图、递交、顾问协调和现场检查的常用工作结构。',button('新建模板','new-template','plus','primary'))+
@@ -4957,12 +5300,14 @@ document.addEventListener('click',async e=>{
     else{const total=Math.round((Number(form.elements.hours.value)||0)*60+(Number(form.elements.minutes.value)||0))+delta;form.elements.hours.value=String(Math.floor(total/60));form.elements.minutes.value=String(total%60);}
     updateTimePreview(); return;
   }
-  // 点击外部自动关闭云端下拉菜单
+  // 点击外部自动关闭下拉菜单
   if(ui.cloudMenu && !e.target.closest('.cloud-menu-wrap')){ ui.cloudMenu=false; render(); }
+  if(ui.expExportMenu && !e.target.closest('.hdr-menu-wrap')){ ui.expExportMenu=false; render(); }
   const el=e.target.closest('[data-action]');
   if(!el) return;
   const a=el.dataset.action, key=el.dataset.id;
   if(ui.cloudMenu && a!=='toggle-cloud-menu'){ ui.cloudMenu=false; }
+  if(ui.expExportMenu && a!=='toggle-exp-export'){ ui.expExportMenu=false; }
   if(quick[a]){ui.filters.register=quick[a];go('register');return;}
   switch(a){
     case 'menu':ui.mobile=!ui.mobile;render();break;
@@ -4972,6 +5317,8 @@ document.addEventListener('click',async e=>{
       break;
     }
     case 'toggle-rail': ui.railCollapsed=!ui.railCollapsed; render(); break;
+    case 'toggle-exp-export': ui.expExportMenu=!ui.expExportMenu; render(); break;
+    case 'toggle-adv-filter':{ const p=key||ui.page; ui.advFilterOpen[p]=!ui.advFilterOpen[p]; render(); break; }
     case 'set-hub-tab': ui.hubTab=key||'overview'; render(); break;
     case 'clear-project-scope': ui.project=''; ui.hubTab='overview'; render(); break;
     case 'set-reg-view': ui.regView=key||'table'; render(); break;
@@ -5268,6 +5615,7 @@ document.addEventListener('click',async e=>{
       const list=filteredExpenses();
       const fyLbl = ui.exp?.fy==='current'?currentNzFy():(ui.exp?.fy||'All');
       download(excelExpenses(list, fyLbl, expenseCategoryTotals(list), state.projects), 'TIA_Expenses_Tax_'+fyLbl+'_'+nowDay()+'.xlsx');
+      render();
       notify('已导出财年报税 Excel（含 IRD 科目汇总与明细）');
       break;
     }
@@ -5280,6 +5628,7 @@ document.addEventListener('click',async e=>{
         ...list.map(ex=>[ex.date,ex.fy||nzFinancialYear(ex.date),ex.vendor,ex.category,ex.desc,ex.receiptNo,ex.payStatus,projectName(ex.project)||'',ex.hasGst?'Yes':'No',(ex.netAmount||0).toFixed(2),(ex.gstAmount||0).toFixed(2),(ex.amount||0).toFixed(2),ex.receiptUrl||''])
       ].map(r=>r.map(csvEsc).join(',')).join('\r\n');
       download(new Blob(['\uFEFF'+rows],{type:'text/csv;charset=utf-8'}), 'TIA_Expenses_Xero_'+fyLbl+'_'+nowDay()+'.csv');
+      render();
       notify('已导出 Xero 兼容 CSV 报税表');
       break;
     }
